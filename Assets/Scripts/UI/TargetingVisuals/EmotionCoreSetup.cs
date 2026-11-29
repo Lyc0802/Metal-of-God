@@ -22,7 +22,8 @@ public class EmotionCoreSetup : MonoBehaviour
     class Core
     {
         public Enemy enemy;
-        public TestEnemy ai;                // 不是 TestEnemy 的敵人：讀不到情緒狀態，維持平靜的顏色
+        public EnemySuspicion sus;          // 有懷疑值系統的敵人：核心顏色 / 心跳直接反映懷疑值
+        public TestEnemy ai;               // 不是 TestEnemy 的敵人：讀不到情緒狀態，維持平靜的顏色
         public Transform root;
         public Material mat;
         public readonly List<Transform> orbiters = new List<Transform>();
@@ -70,7 +71,11 @@ public class EmotionCoreSetup : MonoBehaviour
 
             // 情緒值即使看不到也持續變化，打開鋅 / 黃銅時才不會突然跳色
             float target = 0.1f;
-            if (c.ai)
+            if (c.sus)
+            {
+                target = Mathf.Max(0.1f, c.sus.Level01);
+            }
+            else if (c.ai)
             {
                 if (c.ai.IsZincActive) target = 1f;
                 else if (c.ai.IsBrassActive) target = 0f;
@@ -105,6 +110,7 @@ public class EmotionCoreSetup : MonoBehaviour
         {
             enemy = enemy,
             ai = enemy.GetComponent<TestEnemy>(),
+            sus = enemy.GetComponent<EnemySuspicion>(),
             // 放在這個物件底下、每幀跟到敵人的 TargetPoint：不受敵人模型的縮放和動畫影響
             root = new GameObject($"EmotionCore_{enemy.name}").transform,
             mat = new Material(Shader.Find("Sprites/Default")) { color = Calm },   // 每個敵人一份，顏色才能各自變化

@@ -112,6 +112,12 @@ public class EnemyAmbush : MonoBehaviour
 
         SetGlow(AwakeGlow);
         ai.enabled = true;
+        // 被吵醒 / 被打到：直接鎖定玩家（懷疑值拉滿，進入攻擊）。
+        var suspicion = GetComponent<EnemySuspicion>();
+        if (suspicion)
+        {
+            suspicion.Provoke();
+        }
     }
 
     private void SetGlow(Color color)

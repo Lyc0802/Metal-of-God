@@ -130,6 +130,15 @@ public class TargetingBridge : MonoBehaviour
 
     static string EnemyInfo(Enemy enemy)
     {
+        var sus = enemy.GetComponent<EnemySuspicion>();
+        if (sus)
+        {
+            string state = sus.State == SuspicionState.Aggressive ? "hostile"
+                         : sus.State == SuspicionState.Investigating ? "investigating"
+                         : sus.Level > 1 ? "uneasy" : "unaware";
+            return $"Enemy  —  suspicion {Mathf.RoundToInt(sus.Level)}  ({state})";
+        }
+
         var test = enemy.GetComponent<TestEnemy>();
         if (test && test.IsZincActive) return "Enemy  —  enraged";
         if (test && test.IsBrassActive) return "Enemy  —  soothed";

@@ -2,32 +2,26 @@ using UnityEngine;
 using UnityEngine.AI;
 
 /// <summary>
-/// 敵人的感知與團隊行為（不改動 TestEnemy / EnemyShooter 本身的 AI，只透過它們的公開介面）：
-/// - 聽覺：金屬撞擊、吊燈砸落等聲響會讓閒晃中的敵人過去查看；埋伏者只有聲響很近才會被吵醒。
-/// - 警報：有敵人親眼發現玩家、或同伴被打時，附近的敵人會一起追擊（所以直接衝進去會被圍攻）。
+/// 敵人的感知（只負責「接收」刺激，懷疑值的累積與反應都在 EnemySuspicion）：
+/// - 聽覺：金屬撞擊、吊燈砸落等聲響交給 EnemySuspicion（依距離 / 響度增加懷疑值）；埋伏者只有聲響很近才會被吵醒。
+/// - 警報：同伴發現玩家大喊時，附近的敵人把喊叫位置當成懷疑目標。
 /// - 光線：玩家站在黑暗中時，敵人的視覺偵測範圍縮小；站在火光下則完整。
-/// 吸引仇恨 = 製造聲響把敵人引開；降低仇恨 = 躲進黑暗、用 Brass 安撫。
+/// - 自己走路撞到道具也會發出聲響（其他敵人聽得到，自己聽不到）。
 /// </summary>
-[RequireComponent(typeof(Enemy))]
+[RequireComponent(typeof(Enemy), typeof(EnemySuspicion))]
 public class EnemySenses : MonoBehaviour
 {
     [Header("Hearing")]
-    [Tooltip("訓練有素的哨兵：不會被聲響引開（金幣、撞擊聲都沒用），只能用 Zinc 把他激怒引出來，或用 Brass 讓他冷靜。")]
+    [Tooltip("訓練有素的哨兵：不會被聲響引開（金幣、撞擊聲都沒用），只能用 Zinc 提高他的懷疑值，或用 Brass 降低。")]
     public bool Stoic;
     [Tooltip("聽覺範圍倍率（對金屬撞擊聲等的警覺性）。")]
     [Min(0)] public float HearingScale = 1.7f;
     [Tooltip("埋伏者只有聲響在這個距離內才會被吵醒。")]
     [Min(0)] public float AmbushHearRadius = 9;
-    [Tooltip("到達聲響來源後，停留多久才回去（秒）。")]
-    [Min(0)] public float InvestigateWait = 6;
 
     [Header("Alert")]
-    [Tooltip("發現玩家時，警報傳播的半徑。")]
-    [Min(0)] public float ShoutRadius = 20;
     [Tooltip("自己被打到時，戰鬥聲響傳播的半徑（讓同伴過去查看，不是警報）。")]
     [Min(0)] public float FightNoiseRadius = 12;
-    [Tooltip("收到警報後持續追擊的時間（秒）。")]
-    [Min(0)] public float AlertSeconds = 8;
 
     [Header("Light")]
     [Tooltip("玩家完全在黑暗中時，視覺偵測範圍縮小到這個比例。")]
@@ -37,11 +31,11 @@ public class EnemySenses : MonoBehaviour
     private TestEnemy melee;
     private EnemyShooter shooter;
     private EnemyAmbush ambush;
+    private EnemySuspicion suspicion;
     private NavMeshAgent agent;
     private PlayerHealth player;
     private float baseMeleeRange, baseShooterRange, baseTriggerRange;
-    private float lastHealth, nextShout, investigateUntil, arrivedAt = -1;
-    private bool investigating;
+    private float lastHealth;
 
     private void Awake()
     {
@@ -49,6 +43,7 @@ public class EnemySenses : MonoBehaviour
         melee = GetComponent<TestEnemy>();
         shooter = GetComponent<EnemyShooter>();
         ambush = GetComponent<EnemyAmbush>();
+        suspicion = GetComponent<EnemySuspicion>();
         agent = GetComponent<NavMeshAgent>();
     }
 
@@ -102,11 +97,6 @@ public class EnemySenses : MonoBehaviour
     {
         if (enemy.IsDead)
         {
-            if (shooter)
-            {
-                shooter.Investigating = false;
-            }
-
             enabled = false;
             return;
         }
@@ -125,11 +115,9 @@ public class EnemySenses : MonoBehaviour
         }
 
         UpdateVision();
-        UpdateShout();
-        UpdateInvestigation();
     }
 
-    // --- 自己走路撞到道具（鐵桶、火盆、武器…）：會發出撞擊聲，其他敵人聽到會過來查看（自己不理會自己撞出的聲音）。
+    // --- 自己走路撞到道具（鐵桶、火盆、武器…）：會發出撞擊聲，其他敵人聽到會過來查看（自己不理會自己撞出的聲響）。
     private readonly Collider[] bumpBuffer = new Collider[8];
     private float nextBump;
     private bool selfNoise;
@@ -167,117 +155,21 @@ public class EnemySenses : MonoBehaviour
         var collider = player.GetComponent<Collider>();
         Vector3 point = collider ? collider.bounds.center : player.transform.position;
         float scale = Mathf.Lerp(DarkVisionScale, 1f, StealthLighting.Exposure(point));
+        bool aggressive = suspicion && suspicion.IsAggressive;
         if (melee && baseMeleeRange > 0)
         {
-            bool engaged = melee.isActiveAndEnabled && melee.State != EnemyState.Wander;
+            bool engaged = aggressive || (melee.isActiveAndEnabled && melee.State != EnemyState.Wander);
             melee.DetectionRange = baseMeleeRange * (engaged ? 1f : scale);
         }
 
         if (shooter && baseShooterRange > 0)
         {
-            shooter.DetectionRange = baseShooterRange * (shooter.SeesPlayer ? 1f : scale);
+            shooter.DetectionRange = baseShooterRange * (aggressive || shooter.SeesPlayer ? 1f : scale);
         }
 
         if (ambush && baseTriggerRange > 0 && !ambush.IsAwake)
         {
             ambush.TriggerRange = baseTriggerRange * scale;
-        }
-    }
-
-    // --- 發現玩家：自己看到（不是別人警報或玩家 Zinc 造成的追擊）才發出警報。
-    private void UpdateShout()
-    {
-        if (Time.time < nextShout)
-        {
-            return;
-        }
-
-        bool sawPlayer = false;
-        if (melee && melee.isActiveAndEnabled)
-        {
-            sawPlayer = melee.State != EnemyState.Wander && !melee.IsZincActive && !melee.IsBrassActive;
-        }
-        else if (shooter && shooter.isActiveAndEnabled)
-        {
-            sawPlayer = shooter.SeesPlayer;
-        }
-
-        if (sawPlayer)
-        {
-            nextShout = Time.time + 2f;
-            AlertNetwork.Raise(transform.position, ShoutRadius);
-        }
-    }
-
-    private void UpdateInvestigation()
-    {
-        if (!investigating)
-        {
-            return;
-        }
-
-        // 開始追擊 / 戰鬥就不再查看聲響。
-        bool engaged = melee && melee.isActiveAndEnabled && melee.State != EnemyState.Wander;
-        bool arrived = agent && agent.enabled && agent.isOnNavMesh && !agent.pathPending && agent.remainingDistance <= .6f;
-        if (arrived && arrivedAt < 0)
-        {
-            arrivedAt = Time.time;
-        }
-
-        if (engaged || Time.time >= investigateUntil || (arrivedAt >= 0 && Time.time >= arrivedAt + InvestigateWait))
-        {
-            StopInvestigating();
-        }
-    }
-
-    private void StopInvestigating()
-    {
-        if (investigating)
-        {
-            noInvestigateUntil = Time.time + 10f;
-        }
-
-        investigating = false;
-        arrivedAt = -1;
-        if (shooter)
-        {
-            shooter.Investigating = false;
-        }
-    }
-
-    // 同一個地方的聲響不重複引人過去：正在往那邊走、或剛查看完沒多久，就不再理會附近的新聲響
-    // （否則一群人擠在聲源旁互相碰撞，又製造更多聲響，永遠散不開）。
-    private Vector3 lastInvestigatePosition;
-    private float noInvestigateUntil;
-    private const float SameSpotRadius = 8f;
-
-    private void Investigate(Vector3 position)
-    {
-        if (!agent || !agent.enabled || !agent.isOnNavMesh)
-        {
-            return;
-        }
-
-        bool nearLast = (position - lastInvestigatePosition).sqrMagnitude < SameSpotRadius * SameSpotRadius;
-        if (nearLast && (investigating || Time.time < noInvestigateUntil))
-        {
-            return;
-        }
-
-        lastInvestigatePosition = position;
-        if (!NavMesh.SamplePosition(position, out var hit, 4f, agent.areaMask))
-        {
-            return;
-        }
-
-        agent.isStopped = false;
-        agent.SetDestination(hit.position);
-        investigating = true;
-        arrivedAt = -1;
-        investigateUntil = Time.time + 12f;
-        if (shooter)
-        {
-            shooter.Investigating = true;
         }
     }
 
@@ -288,11 +180,10 @@ public class EnemySenses : MonoBehaviour
             return;
         }
 
-        float distance = Vector3.Distance(transform.position, position);
         if (ambush && !ambush.IsAwake)
         {
             // 埋伏者：只有聲響非常近才會被吵醒，遠處的聲響不影響它。
-            if (distance <= AmbushHearRadius)
+            if (Vector3.Distance(transform.position, position) <= AmbushHearRadius)
             {
                 ambush.Wake();
             }
@@ -300,22 +191,12 @@ public class EnemySenses : MonoBehaviour
             return;
         }
 
-        if (Stoic || distance > radius * HearingScale)
+        if (Stoic || !suspicion)
         {
             return;
         }
 
-        if (melee && melee.isActiveAndEnabled)
-        {
-            if (melee.State == EnemyState.Wander && !melee.IsBrassActive && !melee.IsZincActive)
-            {
-                Investigate(position);
-            }
-        }
-        else if (shooter && shooter.isActiveAndEnabled && !shooter.SeesPlayer && !shooter.IsCalmed)
-        {
-            Investigate(position);
-        }
+        suspicion.Hear(position, radius * HearingScale, loudness);
     }
 
     private void OnAlert(Vector3 position, float radius)
@@ -331,16 +212,9 @@ public class EnemySenses : MonoBehaviour
             return;
         }
 
-        if (melee && melee.isActiveAndEnabled && !melee.IsBrassActive)
+        if (suspicion)
         {
-            StopInvestigating();
-            melee.OnZinc();
-        }
-
-        if (shooter && shooter.isActiveAndEnabled)
-        {
-            StopInvestigating();
-            shooter.Alert(AlertSeconds);
+            suspicion.HearShout(position);
         }
     }
 }

@@ -55,7 +55,27 @@ public class EnemyShooter : MonoBehaviour
     /// <summary>親眼看到玩家（有視線、在偵測範圍內）。</summary>
     public bool SeesPlayer { get; private set; }
     /// <summary>被 Brass 安撫中。</summary>
-    public bool IsCalmed => IsBrass;
+    public bool IsCalmed => Sus ? Sus.RecentlyBrassed : IsBrass;
+
+    private EnemySuspicion suspicion;
+    private bool suspicionResolved;
+    /// <summary>懷疑值系統（沒有這個元件時維持舊的 Zinc / Brass 計時效果）。</summary>
+    public EnemySuspicion Sus
+    {
+        get
+        {
+            if (!suspicionResolved)
+            {
+                suspicion = GetComponent<EnemySuspicion>();
+                suspicionResolved = true;
+            }
+
+            return suspicion;
+        }
+    }
+
+    /// <summary>被 Brass 安撫 / 懷疑值不夠高：不攻擊。</summary>
+    private bool Subdued => Sus ? !Sus.IsAggressive : IsBrass;
     /// <summary>正在走向聲響來源（由 EnemySenses 設定）；此時不會把路徑清掉。</summary>
     public bool Investigating { get; set; }
     private float alertedUntil;
@@ -111,6 +131,12 @@ public class EnemyShooter : MonoBehaviour
 
     private void OnZinc()
     {
+        if (Sus)
+        {
+            enemy.ReportActionResult(Sus.Zinc());
+            return;
+        }
+
         if (ZincDuration <= 0)
         {
             enemy.ReportActionResult(false);
@@ -124,6 +150,12 @@ public class EnemyShooter : MonoBehaviour
 
     private void OnBrass()
     {
+        if (Sus)
+        {
+            enemy.ReportActionResult(Sus.Brass());
+            return;
+        }
+
         if (BrassDuration <= 0)
         {
             enemy.ReportActionResult(false);
@@ -205,8 +237,9 @@ public class EnemyShooter : MonoBehaviour
         float distance = toPlayer.magnitude;
         bool sight = CombatSight.Clear(enemy.TargetPoint, playerPoint, transform, Player.transform);
         SeesPlayer = !IsBrass && distance <= DetectionRange && sight;
-        // 同伴發出警報時（Alert），就算沒親眼看到玩家也會進入戰鬥並靠近。
-        bool aware = !IsBrass && (IsZinc || Time.time < alertedUntil || SeesPlayer);
+        // 有懷疑值系統：懷疑值超過攻擊標準才戰鬥（沒看到玩家時朝最後看到的位置靠近）。
+        // 沒有時：同伴發出警報（Alert）就算沒親眼看到玩家也會進入戰鬥並靠近。
+        bool aware = Sus ? Sus.IsAggressive : !IsBrass && (IsZinc || Time.time < alertedUntil || SeesPlayer);
         if (!aware)
         {
             if (!Investigating)
@@ -220,6 +253,14 @@ public class EnemyShooter : MonoBehaviour
         Investigating = false;
 
         Face(toPlayer);
+        // 看不到玩家時，面向最後看到的位置而不是玩家本人。
+        if (Sus && !sight)
+        {
+            Vector3 toTarget = Sus.ChasePoint - transform.position;
+            toTarget.y = 0;
+            Face(toTarget);
+        }
+
         if (throwing)
         {
             Stop();
@@ -395,7 +436,7 @@ public class EnemyShooter : MonoBehaviour
         else if (distance > MaxDistance || !sight)
         {
             agent.isStopped = false;
-            agent.SetDestination(Player.transform.position);
+            agent.SetDestination(Sus && Sus.HasTarget ? Sus.ChasePoint : Player.transform.position);
         }
         else
         {
@@ -430,7 +471,7 @@ public class EnemyShooter : MonoBehaviour
 
         for (float t = 0; t < Windup; t += Time.deltaTime)
         {
-            if (enemy.IsDead || IsBrass)
+            if (enemy.IsDead || Subdued)
             {
                 ResetPivot();
                 HidePushLine();
@@ -527,7 +568,7 @@ public class EnemyShooter : MonoBehaviour
 
     private void Fire()
     {
-        if (!Projectile || !FindPlayer() || enemy.IsDead || IsBrass)
+        if (!Projectile || !FindPlayer() || enemy.IsDead || Subdued)
         {
             DropHeldShard();
             return;

@@ -44,9 +44,33 @@ public class TestEnemy : MonoBehaviour
     public float ZincDuration = 8, BrassDuration = 6;
     private EnemyActionType? activeEffect;
     private float effectEndsAt;
-    public bool IsZincActive => activeEffect == EnemyActionType.Zinc && Time.time < effectEndsAt;
-    public bool IsBrassActive => activeEffect == EnemyActionType.Brass && Time.time < effectEndsAt;
+    // 有 EnemySuspicion 時，Zinc / Brass 改成「增加 / 降低懷疑值」，這兩個屬性只代表「剛被影響」（給 UI 用）。
+    public bool IsZincActive => Sus ? Sus.RecentlyZinced : activeEffect == EnemyActionType.Zinc && Time.time < effectEndsAt;
+    public bool IsBrassActive => Sus ? Sus.RecentlyBrassed : activeEffect == EnemyActionType.Brass && Time.time < effectEndsAt;
     public float EffectTimeRemaining => Mathf.Max(0, effectEndsAt - Time.time);
+
+    private EnemySuspicion suspicion;
+    private bool suspicionResolved;
+    /// <summary>懷疑值系統（沒有這個元件的敵人維持舊的 Zinc / Brass 計時效果）。</summary>
+    public EnemySuspicion Sus
+    {
+        get
+        {
+            if (!suspicionResolved)
+            {
+                suspicion = GetComponent<EnemySuspicion>();
+                suspicionResolved = true;
+            }
+
+            return suspicion;
+        }
+    }
+
+    /// <summary>正在前往調查地點（由 EnemySuspicion 設定）：閒晃 / 巡邏暫停，不會把路徑清掉。</summary>
+    public bool Investigating { get; set; }
+
+    /// <summary>可以戰鬥：有懷疑值系統時要懷疑值夠高；沒有時只要沒被 Brass 安撫。</summary>
+    private bool CanFight => Sus ? Sus.IsAggressive : !IsBrassActive;
     public EnemyState State { get; private set; }
 
     private bool trackingByAbility;
@@ -125,6 +149,16 @@ public class TestEnemy : MonoBehaviour
             return;
         }
 
+        if (Sus)
+        {
+            if (Sus.Zinc())
+            {
+                enemy.ReportActionResult(true);
+            }
+
+            return;
+        }
+
         FindPlayer();
         if (!Player || Player.IsDead || ZincDuration <= 0)
         {
@@ -145,6 +179,16 @@ public class TestEnemy : MonoBehaviour
         if (enemy) enemy.ReportActionResult(false);
         if (!isActiveAndEnabled || !enemy || enemy.IsDead)
         {
+            return;
+        }
+
+        if (Sus)
+        {
+            if (Sus.Brass())
+            {
+                enemy.ReportActionResult(true);
+            }
+
             return;
         }
 
@@ -247,9 +291,15 @@ public class TestEnemy : MonoBehaviour
         bool hasSight = Player && CombatSight.Clear(enemy.TargetPoint, targetPoint, transform, Player.transform);
         bool detectedByAbility = Player && !Player.IsDead && enemy.HasAbilityDetection(Player.transform);
         bool detectedByVision = Player && !Player.IsDead && distance <= DetectionRange && hasSight;
+        // 懷疑值掉到攻擊標準以下（例如被 Brass 安撫）：揮到一半的攻擊也取消。
+        if (IsAttacking && !CanFight)
+        {
+            CancelAttack();
+        }
+
         if (IsAttacking)
         {
-            if (AttackWhileMoving && Player && !Player.IsDead && !IsBrassActive)
+            if (AttackWhileMoving && Player && !Player.IsDead && CanFight)
             {
                 // 快速移動的近戰敵人：揮擊的同時不停下來，繼續追著玩家跑（玩家衝刺也甩不掉）。
                 TickChase();
@@ -288,7 +338,7 @@ public class TestEnemy : MonoBehaviour
         float duration = Mathf.Max(.1f, AttackDuration);
         for (float elapsed = 0; elapsed < duration; elapsed += Time.deltaTime)
         {
-            if (enemy.IsDead || IsBrassActive || IsKnockedBack)
+            if (enemy.IsDead || !CanFight || IsKnockedBack)
             {
                 break;
             }
@@ -334,7 +384,7 @@ public class TestEnemy : MonoBehaviour
 
     private void DealAttackDamage()
     {
-        if (!isActiveAndEnabled || enemy.IsDead || IsBrassActive || IsKnockedBack || !Player || Player.IsDead)
+        if (!isActiveAndEnabled || enemy.IsDead || !CanFight || IsKnockedBack || !Player || Player.IsDead)
         {
             return;
         }
@@ -410,6 +460,29 @@ public class TestEnemy : MonoBehaviour
 
     private void UpdatePerceptionState(float distance, bool hasSight, bool detectedByAbility, bool detectedByVision)
     {
+        if (Sus)
+        {
+            // 懷疑值系統：只有懷疑值夠高（而且目標是玩家）才進入追擊 / 攻擊，其餘時間閒晃或前往調查。
+            var previous = State;
+            if (Sus.IsAggressive && Player && !Player.IsDead)
+            {
+                State = distance <= AttackRange && hasSight ? EnemyState.Attack : EnemyState.Chase;
+            }
+            else
+            {
+                State = EnemyState.Wander;
+                if (previous != EnemyState.Wander)
+                {
+                    Stop();
+                    nextWander = Time.time;
+                    nextPath = 0;
+                }
+            }
+
+            trackingByAbility = false;
+            return;
+        }
+
         if (IsBrassActive)
         {
             State = EnemyState.Wander;
@@ -488,7 +561,8 @@ public class TestEnemy : MonoBehaviour
         agent.stoppingDistance = AttackRange * .7f;
         if (Time.time >= nextPath)
         {
-            agent.SetDestination(Player.transform.position);
+            // 有懷疑值系統時追向「懷疑目標」：看得到玩家就是玩家，看不到就是最後看到的位置。
+            agent.SetDestination(Sus && Sus.HasTarget ? Sus.ChasePoint : Player.transform.position);
             nextPath = Time.time + .2f;
         }
 
@@ -562,6 +636,13 @@ public class TestEnemy : MonoBehaviour
 
     private void TickWander()
     {
+        if (Investigating)
+        {
+            // 正前往調查地點：路徑由 EnemySuspicion 管理，這裡只負責朝移動方向轉身。
+            Face(agent.desiredVelocity);
+            return;
+        }
+
         if (PatrolPoints != null && PatrolPoints.Length > 1)
         {
             TickPatrol();
