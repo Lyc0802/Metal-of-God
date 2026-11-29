@@ -13,6 +13,37 @@ public class DialogueLine
     [Min(0)] public float Duration;
 }
 
+/// <summary>字幕外觀設定（每個對話觸發點可以各自設定）。</summary>
+[System.Serializable]
+public class DialogueStyle
+{
+    [Header("Text")]
+    public Color TextColor = new Color(1f, .93f, .75f);
+    [Min(8)] public float FontSize = 34;
+    public bool Bold;
+    public bool Italic;
+    [Tooltip("行距（多行台詞用）。")]
+    public float LineSpacing = 6;
+    public TextAlignmentOptions Alignment = TextAlignmentOptions.Center;
+
+    [Header("Outline")]
+    [Tooltip("描邊粗細，0 = 不描邊。")]
+    [Range(0, 1)] public float OutlineWidth = .22f;
+    public Color OutlineColor = new Color(0, 0, 0, .9f);
+
+    [Header("Speaker label")]
+    public Color SpeakerColor = new Color(1f, .93f, .75f, .75f);
+    [Min(8)] public float SpeakerSize = 24;
+
+    [Header("Layout / Timing")]
+    [Tooltip("字幕離畫面底部的距離（像素，以 1440x810 為基準）。")]
+    public float BottomMargin = 64;
+    [Tooltip("字幕區域的寬度（像素，以 1440x810 為基準），超過會自動換行。")]
+    [Min(200)] public float Width = 1000;
+    [Tooltip("淡入 / 淡出時間（秒）。")]
+    [Min(0)] public float FadeTime = .35f;
+}
+
 /// <summary>
 /// 畫面下方的字幕式對話。第一次呼叫 DialogueUI.Show 時自動在場景中建立（不需要預先擺在場景裡），
 /// 依序顯示每一句台詞：淡入 → 停留 → 淡出，全部播完自動消失。
@@ -20,7 +51,6 @@ public class DialogueLine
 /// </summary>
 public class DialogueUI : MonoBehaviour
 {
-    private const float FadeTime = .35f;
     private const float LineGap = .35f;
     private const float AutoSecondsPerChar = .15f;
     private const float AutoMinSeconds = 2.2f;
@@ -29,7 +59,7 @@ public class DialogueUI : MonoBehaviour
     {
         public string Speaker, Text;
         public float Duration;
-        public Color Color;
+        public DialogueStyle Style;
     }
 
     private static DialogueUI instance;
@@ -63,20 +93,20 @@ public class DialogueUI : MonoBehaviour
     }
 
     /// <summary>顯示一組台詞。interrupt 為 true 時立刻取代目前正在播的對話，否則排在後面。</summary>
-    public static void Show(IList<DialogueLine> lines, string speaker, Color color, bool interrupt)
+    public static void Show(IList<DialogueLine> lines, string speaker, DialogueStyle style, bool interrupt)
     {
         if (lines == null || lines.Count == 0)
         {
             return;
         }
 
-        Instance.Enqueue(lines, speaker, color, interrupt);
+        Instance.Enqueue(lines, speaker, style ?? new DialogueStyle(), interrupt);
     }
 
     /// <summary>程式用的快捷：顯示單一句台詞（seconds = 0 自動決定時間）。</summary>
     public static void Say(string text, float seconds = 0, string speaker = null)
     {
-        Show(new[] { new DialogueLine { Text = text, Duration = seconds } }, speaker, Color.white, false);
+        Show(new[] { new DialogueLine { Text = text, Duration = seconds } }, speaker, null, false);
     }
 
     /// <summary>立刻清掉目前與排隊中的對話。</summary>
@@ -88,7 +118,7 @@ public class DialogueUI : MonoBehaviour
         }
     }
 
-    private void Enqueue(IList<DialogueLine> lines, string speaker, Color color, bool interrupt)
+    private void Enqueue(IList<DialogueLine> lines, string speaker, DialogueStyle style, bool interrupt)
     {
         if (interrupt)
         {
@@ -108,7 +138,7 @@ public class DialogueUI : MonoBehaviour
             }
 
             float seconds = line.Duration > 0 ? line.Duration : Mathf.Max(AutoMinSeconds, line.Text.Length * AutoSecondsPerChar);
-            queue.Enqueue(new Entry { Speaker = speaker, Text = line.Text, Duration = seconds, Color = color });
+            queue.Enqueue(new Entry { Speaker = speaker, Text = line.Text, Duration = seconds, Style = style });
         }
 
         if (runner == null && queue.Count > 0)
@@ -134,13 +164,18 @@ public class DialogueUI : MonoBehaviour
         while (queue.Count > 0)
         {
             var entry = queue.Dequeue();
+            var style = entry.Style;
             bool hasSpeaker = !string.IsNullOrEmpty(entry.Speaker);
             speakerText.gameObject.SetActive(hasSpeaker);
             speakerText.text = entry.Speaker;
-            speakerText.color = new Color(entry.Color.r, entry.Color.g, entry.Color.b, .75f);
+            ApplyStyle(speakerText, style.SpeakerSize, style.SpeakerColor, style, false);
             bodyText.text = entry.Text;
-            bodyText.color = entry.Color;
-            LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)group.transform);
+            ApplyStyle(bodyText, style.FontSize, style.TextColor, style, true);
+            var rect = (RectTransform)group.transform;
+            rect.anchoredPosition = new Vector2(0, style.BottomMargin);
+            rect.sizeDelta = new Vector2(style.Width, 0);
+            fadeTime = style.FadeTime;
+            LayoutRebuilder.ForceRebuildLayoutImmediate(rect);
 
             yield return Fade(1);
             yield return Wait(entry.Duration);
@@ -154,12 +189,36 @@ public class DialogueUI : MonoBehaviour
         runner = null;
     }
 
+    private float fadeTime = .35f;
+
+    private static void ApplyStyle(TMP_Text text, float size, Color color, DialogueStyle style, bool body)
+    {
+        text.fontSize = size;
+        text.color = color;
+        text.alignment = style.Alignment;
+        text.lineSpacing = style.LineSpacing;
+        var fontStyle = FontStyles.Normal;
+        if (style.Bold)
+        {
+            fontStyle |= FontStyles.Bold;
+        }
+
+        if (style.Italic)
+        {
+            fontStyle |= FontStyles.Italic;
+        }
+
+        text.fontStyle = fontStyle;
+        text.outlineWidth = style.OutlineWidth;
+        text.outlineColor = (Color32)style.OutlineColor;
+    }
+
     private IEnumerator Fade(float target)
     {
         float start = group.alpha;
-        for (float t = 0; t < FadeTime; t += Time.deltaTime)
+        for (float t = 0; t < fadeTime; t += Time.deltaTime)
         {
-            group.alpha = Mathf.Lerp(start, target, Mathf.SmoothStep(0, 1, t / FadeTime));
+            group.alpha = Mathf.Lerp(start, target, fadeTime > 0 ? Mathf.SmoothStep(0, 1, t / fadeTime) : 1f);
             yield return null;
         }
 
@@ -186,7 +245,7 @@ public class DialogueUI : MonoBehaviour
         scaler.referenceResolution = new Vector2(1440, 810);
         scaler.matchWidthOrHeight = .5f;
 
-        var panel = new GameObject("Subtitle Panel", typeof(RectTransform), typeof(Image), typeof(CanvasGroup),
+        var panel = new GameObject("Subtitle Panel", typeof(RectTransform), typeof(CanvasGroup),
             typeof(VerticalLayoutGroup), typeof(ContentSizeFitter));
         panel.transform.SetParent(transform, false);
         var rect = (RectTransform)panel.transform;
@@ -194,9 +253,6 @@ public class DialogueUI : MonoBehaviour
         rect.pivot = new Vector2(.5f, 0);
         rect.anchoredPosition = new Vector2(0, 64);
         rect.sizeDelta = new Vector2(1000, 0);
-        var background = panel.GetComponent<Image>();
-        background.color = new Color(0, 0, 0, .55f);
-        background.raycastTarget = false;
         var layout = panel.GetComponent<VerticalLayoutGroup>();
         layout.padding = new RectOffset(40, 40, 16, 18);
         layout.spacing = 4;

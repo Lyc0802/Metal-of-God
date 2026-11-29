@@ -9,8 +9,8 @@ public class DialogueTrigger : MonoBehaviour
 {
     [Tooltip("說話者名稱（顯示在台詞上方的小字）。留空就不顯示。")]
     public string Speaker = "神";
-    [Tooltip("字幕文字顏色。")]
-    public Color TextColor = new Color(1f, .93f, .75f);
+    [Tooltip("字幕外觀：顏色、大小、粗體 / 斜體、描邊、位置、淡入淡出時間等。")]
+    public DialogueStyle Style = new DialogueStyle();
     [Tooltip("依序顯示的台詞。每句可以單獨設定顯示秒數（0 = 依字數自動決定）。")]
     public DialogueLine[] Lines =
     {
@@ -73,7 +73,7 @@ public class DialogueTrigger : MonoBehaviour
     /// <summary>直接播放這組台詞（也可以從其他腳本 / UnityEvent 呼叫）。</summary>
     public void Play()
     {
-        DialogueUI.Show(Lines, Speaker, TextColor, Interrupt);
+        DialogueUI.Show(Lines, Speaker, Style, Interrupt);
     }
 
     private void OnDrawGizmos()
