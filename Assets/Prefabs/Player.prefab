@@ -9684,6 +9684,30 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4041021747438488654, guid: cb63807b4c5568b4ab20f2fcfebced80, type: 3}
+      propertyPath: m_AABB.m_Center.x
+      value: NaN
+      objectReference: {fileID: 0}
+    - target: {fileID: 4041021747438488654, guid: cb63807b4c5568b4ab20f2fcfebced80, type: 3}
+      propertyPath: m_AABB.m_Center.y
+      value: NaN
+      objectReference: {fileID: 0}
+    - target: {fileID: 4041021747438488654, guid: cb63807b4c5568b4ab20f2fcfebced80, type: 3}
+      propertyPath: m_AABB.m_Center.z
+      value: NaN
+      objectReference: {fileID: 0}
+    - target: {fileID: 4041021747438488654, guid: cb63807b4c5568b4ab20f2fcfebced80, type: 3}
+      propertyPath: m_AABB.m_Extent.x
+      value: NaN
+      objectReference: {fileID: 0}
+    - target: {fileID: 4041021747438488654, guid: cb63807b4c5568b4ab20f2fcfebced80, type: 3}
+      propertyPath: m_AABB.m_Extent.y
+      value: NaN
+      objectReference: {fileID: 0}
+    - target: {fileID: 4041021747438488654, guid: cb63807b4c5568b4ab20f2fcfebced80, type: 3}
+      propertyPath: m_AABB.m_Extent.z
+      value: NaN
+      objectReference: {fileID: 0}
+    - target: {fileID: 4041021747438488654, guid: cb63807b4c5568b4ab20f2fcfebced80, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: cf458cd5b5919a94f905e47cedeb6f91, type: 2}
