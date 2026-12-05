@@ -65,6 +65,7 @@ public class MetalBurningWheel : MonoBehaviour
         sel.defaultFixedDelta = Time.fixedDeltaTime;
         reserves.Toggled += sel.OnToggled;
         reserves.Empty += m => SoundFx.Play(SoundFx.Kind.Empty);
+        reserves.Locked += m => SoundFx.Play(SoundFx.Kind.Empty);
         return sel;
     }
 

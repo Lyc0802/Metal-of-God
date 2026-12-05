@@ -17,11 +17,15 @@ public enum MetalType
 
 /// <summary>
 /// 單一金屬的開關、剩餘量與容量；Clamp 用於維持有效範圍。
+/// IsUnlocked：玩家是否已經解鎖這種金屬（關卡開頭的酒瓶解鎖）；沒解鎖就不能燃燒。
+/// IsEnabled ：是否正在燃燒（中鍵輪盤切換的就是它）。
 /// </summary>
 [Serializable]
 public class MetalReserve
 {
     public MetalType Type;
+    [Tooltip("已解鎖。預設 true：沒有放 LevelScene 的測試場景、敵人的金屬都維持原本的行為")]
+    public bool IsUnlocked = true;
     public bool IsEnabled = true;
     [Min(0)]
     public float CurrentAmount = 100;
@@ -41,6 +45,10 @@ public class PlayerMetalInventory : MonoBehaviour, IMetalAbilityStatus
 {
     public MetalReserve[] Metals = CreateDefaults();
     private PlayerHealth health;
+
+    [Header("燃燒消耗")]
+    [Tooltip("燃燒中的金屬持續消耗：一整份存量可以燒幾秒。0 = 燃燒時不消耗（只靠能力自己呼叫 Consume 扣）")]
+    [Min(0f)] public float secondsPerFullReserve = 60f;
     public Transform MetalOwner => this ? transform : null;
 
     public Vector3 MetalSignalPosition
@@ -83,8 +91,8 @@ public class PlayerMetalInventory : MonoBehaviour, IMetalAbilityStatus
 
             foreach (var reserve in Metals)
             {
-                if (reserve != null && MetalAbilitySignals.IsRealMetal(reserve.Type) && reserve.IsEnabled
-                    && reserve.CurrentAmount > 0)
+                if (reserve != null && MetalAbilitySignals.IsRealMetal(reserve.Type) && reserve.IsUnlocked
+                    && reserve.IsEnabled && reserve.CurrentAmount > 0)
                 {
                     return true;
                 }
@@ -104,6 +112,27 @@ public class PlayerMetalInventory : MonoBehaviour, IMetalAbilityStatus
         MetalAbilitySignals.Register(this);
     }
 
+    /// 燃燒中的金屬每秒消耗 MaxAmount / secondsPerFullReserve；燒到 0 就自動熄滅（輪盤會播熄滅效果）
+    private void Update()
+    {
+        if (secondsPerFullReserve <= 0f || !IsMetalStatusActive || Metals == null)
+        {
+            return;
+        }
+
+        foreach (var reserve in Metals)
+        {
+            if (reserve == null || !MetalAbilitySignals.IsRealMetal(reserve.Type) || !reserve.IsUnlocked
+                || !reserve.IsEnabled || reserve.CurrentAmount <= 0f)
+            {
+                continue;
+            }
+
+            reserve.CurrentAmount -= reserve.MaxAmount / secondsPerFullReserve * Time.deltaTime;
+            reserve.Clamp();
+        }
+    }
+
     private void OnDisable()
     {
         MetalAbilitySignals.Unregister(this);
@@ -112,7 +141,27 @@ public class PlayerMetalInventory : MonoBehaviour, IMetalAbilityStatus
     public bool CanUse(MetalType type)
     {
         var reserve = Get(type);
-        return reserve != null && reserve.IsEnabled && reserve.CurrentAmount > 0;
+        return reserve != null && reserve.IsUnlocked && reserve.IsEnabled && reserve.CurrentAmount > 0;
+    }
+
+    public bool IsUnlocked(MetalType type)
+    {
+        var reserve = Get(type);
+        return reserve != null && reserve.IsUnlocked;
+    }
+
+    /// <summary>解鎖並把存量補到至少 fill（0–1，佔容量的比例）。酒瓶用。</summary>
+    public void Unlock(MetalType type, float fill = 1f)
+    {
+        var reserve = Get(type);
+        if (reserve == null)
+        {
+            return;
+        }
+
+        reserve.IsUnlocked = true;
+        reserve.CurrentAmount = Mathf.Max(reserve.CurrentAmount, Mathf.Clamp01(fill) * reserve.MaxAmount);
+        reserve.Clamp();
     }
 
     public void Add(MetalType type, float amount)

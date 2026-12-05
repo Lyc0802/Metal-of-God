@@ -47,6 +47,8 @@ public class SceneLoadTrigger : MonoBehaviour
 
     private IEnumerator Load()
     {
+        // 把玩家目前的狀態（金屬解鎖、存量、血量、角色）帶到下一個場景，由那邊的 LevelScene 套用
+        LevelScene.CarryCurrentStateTo(SceneName);
         var fader = Fader.Create(0f);
         yield return fader.Fade(1f, FadeSeconds, false);
         fadeInNext = true;
