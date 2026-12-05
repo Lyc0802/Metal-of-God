@@ -8,7 +8,7 @@ using UnityEngine.UI;
 /// 3D 版的金屬輪盤：用程式生成有厚度的立體物件，再套上材質（MetalWheelSkin 指定）。
 ///   最底下：一個大圓（鐵輪盤底座）
 ///   每一塊（8 塊）：外圈（例如皮革）+ 疊在前面的內圈（比較黑）+ 中間一張金屬的圖片
-///     內圈的長度 = 存量；燃燒中內圈發出金屬色的光（呼吸閃爍）；滑鼠指到時整塊往外、往前浮起；用完時外圈變暗紅
+///     內圈的長度 = 存量；燃燒中外圈發出銅色的光（呼吸閃爍）；滑鼠指到時整塊往外、往前浮起；用完時外圈變暗紅
 ///   正中央：一個圓（胃）
 ///
 /// 怎麼畫在畫面上：
@@ -17,6 +17,13 @@ using UnityEngine.UI;
 ///   每幀把 3D 輪盤對齊到這個 UI 物件在螢幕上的位置與大小，所以 MetalBurningWheel 的指標、火花、文字都不用改。
 ///
 /// 對外的介面跟原本的 MetalWheel 一樣：Create / hovered / Rect / Radius / SectorPoint。
+///
+/// 同一個輪盤可以建立好幾個（中鍵的大輪盤、HUD 右下角的小輪盤）：
+///   每個輪盤的 3D 物件各自放在不同的位置（RigOrigin 往 x 方向錯開 RigSpacing），
+///   各自的攝影機只拍得到自己那一個，所以畫面、材質、動畫完全一樣，只是大小、位置不同。
+///   hud = true（給 HUD 用）：不顯示金屬名稱與中央文字、不把畫面變暗；
+///     而且攝影機改成畫到 RenderTexture，再用 RawImage 放進 UI，
+///     這樣小輪盤就是一般的 UI 元素：可以和頭像等 UI 互相疊放、跟著 CanvasGroup 淡入淡出。
 /// 
 public class WheelConstruction : MonoBehaviour
 {
@@ -27,7 +34,15 @@ public class WheelConstruction : MonoBehaviour
     const float InnerRatio = 0.38f;       // 扇形內半徑 / 輪盤半徑（跟原本的輪盤一樣）
     const float CenterRatio = 0.30f;      // 中央圓的半徑
     static readonly Vector3 RigOrigin = new Vector3(0f, -20000f, 0f);
+    const float RigSpacing = 200f;                      // 不同輪盤之間的距離：遠超過攝影機的視野與燈光範圍
+    static readonly HashSet<int> usedSlots = new HashSet<int>();
+    int slot = -1;
+    bool hud;
+    RenderTexture hudTexture;
+    const float HudMargin = 1.05f;        // HUD 模式：RenderTexture 比輪盤（含底座）再大一點，邊緣不會被切到
     const float CamDistance = 10f, CamFov = 20f;
+    const float ReferenceRadius = 260f;   // 燈光強度是照中鍵大輪盤（半徑 260）調的；其他大小的輪盤照比例換算
+    const float KeyIntensity = 3f, FillIntensity = 1.2f;
 
     MetalWheelSkin skin;
     CanvasGroup group;
@@ -47,17 +62,20 @@ public class WheelConstruction : MonoBehaviour
     readonly Material[] iconMats = new Material[MetalInfo.Count];
     readonly float[] builtAmount = new float[MetalInfo.Count];
     readonly Color[] outerBase = new Color[MetalInfo.Count];
+    readonly Color[] outerEmissionBase = new Color[MetalInfo.Count];   // 外圈材質原本的發光（熄滅時還原）
+    static readonly Color BurnGlow = new Color(0.95f, 0.48f, 0.2f);    // 燃燒中外圈的發光：銅色
 
     public RectTransform Rect => (RectTransform)transform;
     public float Radius => radius;
 
-    public static WheelConstruction Create(Transform parent, MetalReserves reserves, float radius)
+    public static WheelConstruction Create(Transform parent, MetalReserves reserves, float radius, bool hud = false)
     {
         var go = new GameObject("WheelConstruction", typeof(RectTransform));
         go.transform.SetParent(parent, false);
         var w = go.AddComponent<WheelConstruction>();
         w.reserves = reserves;
         w.radius = radius;
+        w.hud = hud;
         w.skin = FindAnyObjectByType<MetalWheelSkin>();
         if (!w.skin) Debug.LogWarning("[WheelConstruction] 場景裡沒有 MetalWheelSkin，先用預設的純色材質");
 
@@ -65,7 +83,7 @@ public class WheelConstruction : MonoBehaviour
         var dim = parent.Find("Dim");
         if (dim) dim.gameObject.SetActive(false);
 
-        w.BuildLabels();
+        if (!hud) w.BuildLabels();
         w.BuildRig();
         return w;
     }
@@ -110,8 +128,12 @@ public class WheelConstruction : MonoBehaviour
 
     void BuildRig()
     {
-        rig = new GameObject("WheelConstruction_Rig").transform;
-        rig.position = RigOrigin;
+        // 找一個還沒被其他輪盤用的位置
+        slot = 0;
+        while (usedSlots.Contains(slot)) slot++;
+        usedSlots.Add(slot);
+        rig = new GameObject(hud ? "WheelConstruction_Rig_HUD" : "WheelConstruction_Rig").transform;
+        rig.position = RigOrigin + Vector3.right * (RigSpacing * slot);
 
         // 攝影機：在輪盤前方 CamDistance 公尺，往 +z 看；只看前後 3 公尺
         cam = new GameObject("WheelCamera").AddComponent<Camera>();
@@ -121,16 +143,20 @@ public class WheelConstruction : MonoBehaviour
         cam.nearClipPlane = CamDistance - 3f;
         cam.farClipPlane = CamDistance + 3f;
         var data = cam.GetUniversalAdditionalCameraData();
-        data.renderType = CameraRenderType.Overlay;
         data.renderPostProcessing = false;
         data.renderShadows = false;
-        var main = Camera.main;
-        if (main) main.GetUniversalAdditionalCameraData().cameraStack.Add(cam);
-        else Debug.LogError("[WheelConstruction] 找不到 Main Camera，輪盤不會顯示");
+        if (hud) BuildHudTarget(data);
+        else
+        {
+            data.renderType = CameraRenderType.Overlay;
+            var main = Camera.main;
+            if (main) main.GetUniversalAdditionalCameraData().cameraStack.Add(cam);
+            else Debug.LogError("[WheelConstruction] 找不到 Main Camera，輪盤不會顯示");
+        }
 
         // 燈：主光從左上前方、補光從右下，範圍只到輪盤附近
-        keyLight = NewLight("KeyLight", 3f);
-        fillLight = NewLight("FillLight", 1.2f);
+        keyLight = NewLight("KeyLight", KeyIntensity);
+        fillLight = NewLight("FillLight", FillIntensity);
 
         wheelRoot = new GameObject("Wheel").transform;
         wheelRoot.SetParent(rig, false);
@@ -169,6 +195,8 @@ public class WheelConstruction : MonoBehaviour
             outerMats[i] = Mat(PickMaterial(skin ? skin.outerMaterials : null, i, skin ? skin.outerMaterial : null),
                                new Color(0.45f, 0.30f, 0.18f));
             outerBase[i] = GetColor(outerMats[i]);
+            outerEmissionBase[i] = outerMats[i].HasProperty("_EmissionColor") && outerMats[i].IsKeywordEnabled("_EMISSION")
+                ? outerMats[i].GetColor("_EmissionColor") : Color.black;
             floorMats[i] = new Material(outerMats[i]);                         // 凹槽底面：同材質但暗一點
             var floorCol = outerBase[i] * 0.45f;
             floorCol.a = outerBase[i].a;
@@ -304,7 +332,7 @@ public class WheelConstruction : MonoBehaviour
         if (!visible) return;
 
         AlignToScreen();
-        dimMat.color = new Color(0, 0, 0, 0.45f * alpha);
+        dimMat.color = new Color(0, 0, 0, hud ? 0f : 0.45f * alpha);   // HUD 的小輪盤不把畫面變暗
 
         float t = Time.unscaledTime;
         float tInner = skin ? skin.innerThickness : 0.03f;
@@ -312,9 +340,10 @@ public class WheelConstruction : MonoBehaviour
 
         for (int i = 0; i < MetalInfo.Count; i++)
         {
-            float amount = reserves ? reserves.amount[i] : 1f;
+            bool locked = reserves && !reserves.unlocked[i];
+            float amount = locked ? 0f : reserves ? reserves.amount[i] : 1f;   // 鎖住：不顯示存量
             bool burning = reserves && reserves.burning[i];
-            bool hover = i == hovered;
+            bool hover = i == hovered && !locked;                                // 鎖住：指到也不浮起、不變亮
             var col = MetalInfo.Colors[i];
 
             // 內圈長度 = 存量（變化夠大才重建網格）
@@ -331,14 +360,18 @@ public class WheelConstruction : MonoBehaviour
                 }
             }
 
-            // 燃燒中：內圈發出金屬色的光，呼吸閃爍（每種金屬相位錯開）
+            // 燃燒中：外圈發出銅色的光，呼吸閃爍（每種金屬相位錯開）；內圈不發光
             float pulse = 0.5f + 0.5f * Mathf.Sin(t * 5f + i);
-            SetEmission(innerMats[i], burning ? col * Mathf.Lerp(0.6f, 2.2f, pulse) : Color.black);
-            if (iconMats[i]) iconMats[i].color = burning ? Color.Lerp(Color.white, col, 0.25f) : new Color(0.75f, 0.75f, 0.75f, hover ? 1f : 0.85f);
+            SetEmission(outerMats[i], burning ? BurnGlow * Mathf.Lerp(0.6f, 2.2f, pulse) : outerEmissionBase[i]);
+            SetEmission(innerMats[i], Color.black);
+            if (iconMats[i]) iconMats[i].color = locked ? new Color(0.2f, 0.2f, 0.22f, 0.6f)
+                                              : burning ? Color.Lerp(Color.white, col, 0.25f) : new Color(0.75f, 0.75f, 0.75f, hover ? 1f : 0.85f);
 
             // 用完：外圈偏暗紅；指到：外圈稍微變亮
             var baseCol = outerBase[i];
-            var outerCol = amount <= 0f ? Color.Lerp(baseCol, new Color(0.45f, 0.06f, 0.06f), 0.6f)
+            // 鎖住：外圈變成暗灰色
+            var outerCol = locked ? Color.Lerp(baseCol, new Color(0.12f, 0.12f, 0.14f), 0.8f)
+                         : amount <= 0f ? Color.Lerp(baseCol, new Color(0.45f, 0.06f, 0.06f), 0.6f)
                          : hover ? baseCol * 1.25f : baseCol;
             outerCol.a = baseCol.a;
             SetColor(outerMats[i], outerCol);
@@ -351,13 +384,16 @@ public class WheelConstruction : MonoBehaviour
             if (labels[i])
             {
                 labels[i].fontSize = hover ? 32 : 26;
-                labels[i].color = burning ? Color.Lerp(col, Color.white, 0.5f) : Color.white;
+                labels[i].text = locked ? "???" : MetalInfo.Names[i];
+                labels[i].color = locked ? new Color(1f, 1f, 1f, 0.35f)
+                                : burning ? Color.Lerp(col, Color.white, 0.5f) : Color.white;
             }
         }
 
         if (centerText)
         {
             if (hovered < 0 || !reserves) centerText.text = "Drag to a metal";
+            else if (!reserves.unlocked[hovered]) centerText.text = "Locked";
             else
             {
                 string action = reserves.amount[hovered] <= 0f ? "EMPTY"
@@ -368,8 +404,40 @@ public class WheelConstruction : MonoBehaviour
     }
 
     /// 讓 3D 輪盤在螢幕上的位置、大小，剛好等於這個 UI 物件（含 MetalBurningWheel 的放大動畫）
+    /// HUD 模式：攝影機畫到透明背景的 RenderTexture，在這個 UI 物件底下放一張 RawImage 顯示它
+    void BuildHudTarget(UniversalAdditionalCameraData data)
+    {
+        float bgR = skin ? skin.backgroundRadius : 1.12f;
+        float uiSize = 2f * radius * bgR * HudMargin;                    // RawImage 的大小（UI 像素）
+        int px = Mathf.Clamp(Mathf.NextPowerOfTwo(Mathf.CeilToInt(uiSize * 2f)), 128, 1024);   // 2 倍解析度，邊緣比較細
+        hudTexture = new RenderTexture(px, px, 24, RenderTextureFormat.ARGB32) { name = "HudWheelRT", antiAliasing = 4 };
+        data.renderType = CameraRenderType.Base;
+        data.antialiasing = AntialiasingMode.None;
+        cam.targetTexture = hudTexture;
+        cam.clearFlags = CameraClearFlags.SolidColor;
+        cam.backgroundColor = new Color(0, 0, 0, 0);                      // 透明背景：只留下輪盤本身
+        cam.depth = -20;
+
+        var img = new GameObject("WheelImage", typeof(RectTransform), typeof(CanvasRenderer)).AddComponent<RawImage>();
+        img.transform.SetParent(transform, false);
+        img.transform.SetAsFirstSibling();                               // 火花等其他子物件畫在輪盤上面
+        img.texture = hudTexture;
+        img.raycastTarget = false;
+        img.rectTransform.anchorMin = img.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
+        img.rectTransform.sizeDelta = new Vector2(uiSize, uiSize);
+    }
+
     void AlignToScreen()
     {
+        if (hud)
+        {
+            // HUD 模式：輪盤固定在攝影機正中央，大小剛好填滿 RenderTexture
+            float halfView = CamDistance * Mathf.Tan(CamFov * 0.5f * Mathf.Deg2Rad);
+            float bgR = skin ? skin.backgroundRadius : 1.12f;
+            PlaceWheel(halfView / (bgR * HudMargin));
+            return;
+        }
+
         Vector2 screenCenter = RectTransformUtility.WorldToScreenPoint(null, transform.position);   // Overlay Canvas → camera = null
         float radiusPx = radius * transform.lossyScale.x;
 
@@ -377,9 +445,28 @@ public class WheelConstruction : MonoBehaviour
         float pixelsPerUnit = Screen.height / worldHeight;
         float worldRadius = radiusPx / pixelsPerUnit;
 
-        wheelRoot.position = cam.ScreenToWorldPoint(new Vector3(screenCenter.x, screenCenter.y, CamDistance));
+        // 輪盤永遠放在攝影機正前方，再用投影矩陣把畫面平移到 UI 的位置：
+        // 不在畫面中央的輪盤（例如 HUD 右下角）也是從正面看，不會因為透視而看到側面、各層錯開
+        var ndc = new Vector2(screenCenter.x / Screen.width * 2f - 1f, screenCenter.y / Screen.height * 2f - 1f);
+        cam.projectionMatrix = Matrix4x4.Translate(new Vector3(ndc.x, ndc.y, 0f))
+                             * Matrix4x4.Perspective(CamFov, (float)Screen.width / Screen.height, cam.nearClipPlane, cam.farClipPlane);
+        PlaceWheel(worldRadius);
+    }
+
+    /// 把輪盤放在攝影機正前方、縮放成 worldRadius，並讓燈跟著輪盤
+    void PlaceWheel(float worldRadius)
+    {
+        wheelRoot.position = cam.transform.position + cam.transform.forward * CamDistance;
         wheelRoot.rotation = Quaternion.identity;
         wheelRoot.localScale = Vector3.one * worldRadius;
+
+        // 點光源的亮度隨距離平方衰減，燈的位置又跟著輪盤大小縮放：輪盤在 3D 裡越小，燈越近、越亮。
+        // 中鍵大輪盤（半徑 260、1080p）的燈光強度就是原本調好的值；其他大小照 (3D 半徑比)² 換算，亮度才會一樣
+        float worldHeight = 2f * CamDistance * Mathf.Tan(CamFov * 0.5f * Mathf.Deg2Rad);
+        float referenceWorldRadius = ReferenceRadius / 1080f * worldHeight;
+        float k = hud ? Mathf.Pow(worldRadius / referenceWorldRadius, 2f) : 1f;
+        keyLight.intensity = KeyIntensity * k;
+        fillLight.intensity = FillIntensity * k;
 
         // 燈跟著輪盤：主光左上前方、補光右下前方
         keyLight.transform.position = wheelRoot.position + new Vector3(-0.7f, 0.9f, -1.6f) * worldRadius;
@@ -396,7 +483,12 @@ public class WheelConstruction : MonoBehaviour
         var main = Camera.main;
         if (main && cam) main.GetUniversalAdditionalCameraData().cameraStack.Remove(cam);
         if (rig) Destroy(rig.gameObject);
+        if (slot >= 0) usedSlots.Remove(slot);
+        if (hudTexture) hudTexture.Release();
     }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetSlots() => usedSlots.Clear();
 
     /// 中間挖空的扇形框：外輪廓 (rIn..rOut, a0..a1)，凹槽 (hIn..hOut, h0..h1)。
     /// submesh 0 = 框的正面與外側面、凹槽側壁；submesh 1 = 凹槽底面（在 FloorZ 附近，朝攝影機）。

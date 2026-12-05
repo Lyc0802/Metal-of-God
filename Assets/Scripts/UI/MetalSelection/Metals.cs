@@ -69,6 +69,7 @@ public class MetalReserves : MonoBehaviour
 {
     public readonly float[] amount = new float[MetalInfo.Count];
     public readonly bool[] burning = new bool[MetalInfo.Count];
+    public readonly bool[] unlocked = new bool[MetalInfo.Count];   // 還沒解鎖的金屬：輪盤上顯示鎖住、不能燒
     
     static public readonly MetalType[] ToGame =
     {
@@ -83,6 +84,8 @@ public class MetalReserves : MonoBehaviour
     public event Action<Metal, bool> Toggled;
     /// 想燒但已經沒有存量。
     public event Action<Metal> Empty;
+    /// 想燒但還沒解鎖。
+    public event Action<Metal> Locked;
     public PlayerMetalInventory inventory;
 
     void Awake()
@@ -104,9 +107,10 @@ public class MetalReserves : MonoBehaviour
         int i = (int)m;
         var r = inventory ? inventory.Get(ToGame[i]) : null;
         if (r == null) return;
+        if (!r.IsUnlocked) { Locked?.Invoke(m); return; }
         if (!r.IsEnabled && r.CurrentAmount <= 0) { Empty?.Invoke(m); return; }
         r.IsEnabled = !r.IsEnabled;
-        burning[i] = r.IsEnabled && r.CurrentAmount > 0;
+        burning[i] = r.IsUnlocked && r.IsEnabled && r.CurrentAmount > 0;
         Toggled?.Invoke(m, burning[i]);
     }
 
@@ -124,7 +128,8 @@ public class MetalReserves : MonoBehaviour
             var r = inventory.Get(ToGame[i]);
             bool wasBurning = burning[i];
             amount[i]  = r != null && r.MaxAmount > 0 ? r.CurrentAmount / r.MaxAmount : 0f;
-            burning[i] = r != null && r.IsEnabled && r.CurrentAmount > 0;
+            unlocked[i] = r != null && r.IsUnlocked;
+            burning[i] = r != null && r.IsUnlocked && r.IsEnabled && r.CurrentAmount > 0;
             if (wasBurning && !burning[i]) Toggled?.Invoke((Metal)i, false);   // 燒完了，輪盤播熄滅音效
         }
     }
