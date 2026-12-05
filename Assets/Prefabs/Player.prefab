@@ -1367,7 +1367,7 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.5
+  m_Radius: 0.4
   m_Height: 2
   m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
@@ -3971,7 +3971,7 @@ MonoBehaviour:
   MaximumRunRate: 2.5
   RunSpeedThreshold: 4.5
   ReturnBlendTime: 0.12
-  AirborneDelay: 0.15
+  AirborneDelay: 0.5
   MetalAnimations: []
 --- !u!114 &1836030668948990118
 MonoBehaviour:
