@@ -62,11 +62,17 @@ public class MetalVial : MonoBehaviour
         if (bobHeight != 0f) visual.localPosition = visualBase + Vector3.up * (bobHeight * Mathf.Sin(Time.time * 2f));
     }
 
+    bool taken;
+
     void OnTriggerEnter(Collider other)
     {
+        // 玩家身上有很多個 Collider，每一個進入觸發範圍都會呼叫一次；SetActive(false) 擋不住同一幀已排隊的呼叫，
+        // 沒有這個旗標的話，一瓶藥水會被撿 10 幾次（Add 模式會重複加量、撿取音效也疊 10 幾層）。
+        if (taken) return;
         var inv = other.GetComponentInParent<PlayerMetalInventory>();
         if (!inv || !other.GetComponentInParent<PlayerHealth>()) return;   // 只有玩家能撿（敵人沒有 PlayerHealth）
 
+        taken = true;
         foreach (var m in metals)
         {
             var r = inv.Get(m);

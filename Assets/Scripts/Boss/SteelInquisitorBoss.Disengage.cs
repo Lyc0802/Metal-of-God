@@ -72,6 +72,7 @@ public partial class SteelInquisitorBoss
         }
 
         DustPuff.Play(start + Vector3.up * .1f, Vector3.up, 14f);
+        BossAudio.Play(BossAudio.Kind.Retreat, start);
         // 面向玩家倒退著跳走，上半身後仰。
         float flight = Mathf.Clamp(jump / 24f, .6f, 1.2f);
         for (float t = 0; t < flight; t += Time.deltaTime)
@@ -93,6 +94,7 @@ public partial class SteelInquisitorBoss
         transform.position = landing;
         DustPuff.Play(landing + Vector3.up * .1f, Vector3.up, 16f);
         ScreenShake.Play(.25f, .4f);
+        BossAudio.Play(BossAudio.Kind.RetreatLand, landing);
         SetPose(.7f, AxeRest, 0);
         yield return Recover(.3f, .7f, AxeRest);
 

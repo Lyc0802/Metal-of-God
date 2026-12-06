@@ -55,7 +55,7 @@ public class SoundFx : MonoBehaviour
         // 以前沒有任何地方呼叫 Create，instance 永遠是 null，所以輪盤的音效從來沒響過。
         // 第一次要播時（或換場景後 instance 被銷毀時）自己建立。
         if (instance == null) Create(null);
-        instance.source.PlayOneShot(instance.clips[(int)k], volume);
+        instance.source.PlayOneShot(instance.clips[(int)k], volume * MasterVolume.Other);
     }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]

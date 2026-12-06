@@ -27,6 +27,20 @@ public class PlayerActionEffects : MonoBehaviour
     private PlayerHealth health;
     private float slashRemaining;
     private bool pewterPlaying;
+    private void Awake()
+    {
+        // 跳躍、白鑞光環是揮砍以外的音效，混音上再降一層（揮砍 SwordAudio 不動）。
+        if (JumpAudio)
+        {
+            JumpAudio.volume *= MasterVolume.Other;
+        }
+
+        if (PewterAudio)
+        {
+            PewterAudio.volume *= MasterVolume.Other;
+        }
+    }
+
     private void OnEnable()
     {
         movement = GetComponent<PlayerMovement>();

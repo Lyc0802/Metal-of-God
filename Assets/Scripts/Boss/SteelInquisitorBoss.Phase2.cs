@@ -232,6 +232,8 @@ public partial class SteelInquisitorBoss
         CurrentAttack = "Phase2";
         // 戰吼期間無敵。
         enemy.Invulnerable = true;
+        BossAudio.Play(BossAudio.Kind.PhaseRoar, transform.position);
+        BossMusic.EnterPhase2();
         Quaternion raised = Quaternion.Euler(-60, 0, 0);
         bool shook = false;
         for (float t = 0; t < TransitionTime; t += Time.deltaTime)
@@ -248,6 +250,7 @@ public partial class SteelInquisitorBoss
             {
                 shook = true;
                 ScreenShake.Play(.5f, 1.2f);
+                BossAudio.Play(BossAudio.Kind.ShoutBlast, transform.position);
                 // 戰吼衝擊：把玩家大幅擊退（遠離 Boss）。
                 if (FindPlayer())
                 {
@@ -328,6 +331,7 @@ public partial class SteelInquisitorBoss
         }
 
         // 施放：握拳。
+        BossAudio.Play(BossAudio.Kind.HookCast, transform.position);
         SetLeftArm(-125, true);
         bool linked = FindPlayer() && HookClear();
         if (linked)
@@ -420,6 +424,7 @@ public partial class SteelInquisitorBoss
     private IEnumerator ReclaimShots(List<BossProjectile> shots, List<Vector3> directions, float speed, float crouch,
         Quaternion axeStart, ReclaimLaunch launch = ReclaimLaunch.Original)
     {
+        BossAudio.Play(BossAudio.Kind.Reclaim, transform.position);
         for (float t = 0; t < ReclaimDelay; t += Time.deltaTime)
         {
             float k = Mathf.SmoothStep(0, 1, t / ReclaimDelay);
@@ -743,6 +748,7 @@ public partial class SteelInquisitorBoss
             if (!released && k >= .6f)
             {
                 released = true;
+                BossAudio.Play(BossAudio.Kind.AxeThrow, AxeRoot.position);
                 StartCoroutine(AxeFlight(dir));
             }
 
@@ -850,6 +856,7 @@ public partial class SteelInquisitorBoss
         // 插進牆 / 柱子：劍柄朝飛行方向、斧刃朝下，斧頭尖端剛好在接觸點。
         axe.SetPositionAndRotation(contact - dir * AxeHeadOffset, facing);
         ScreenShake.Play(.35f, .5f);
+        BossAudio.Play(BossAudio.Kind.AxeStick, contact);
         CombatFeedbackEvents.PublishMetalImpact(contact, -dir, 12);
         axeStuck = true;
     }
@@ -883,6 +890,7 @@ public partial class SteelInquisitorBoss
 
         // 飛行：身體前傾成水平，右臂沿飛行方向伸直。
         // 先以最高速度巡航，接近時線性減速到 0，使總飛行時間多出約 DiveExtraFlight 秒。
+        BossAudio.Play(BossAudio.Kind.DiveFlight, transform.position);
         float distance = Mathf.Max(.1f, Vector3.Distance(new Vector3(start.x, 0, start.z), end));
         float v0 = Mathf.Max(1, DiveTopSpeed);
         float decelDistance = Mathf.Min(distance * .6f, v0 * Mathf.Max(0, DiveExtraFlight));
@@ -942,6 +950,7 @@ public partial class SteelInquisitorBoss
         SetPose(0, AxeRest, 0);
         axeDetached = false;
         ScreenShake.Play(.4f, .6f);
+        BossAudio.Play(BossAudio.Kind.DiveLand, transform.position);
         CombatFeedbackEvents.PublishMetalImpact(AxeRoot.position, Vector3.up, 12);
         if (FindPlayer())
         {

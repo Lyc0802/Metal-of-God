@@ -20,6 +20,11 @@ public class LevelScene : MonoBehaviour
              "同一關裡的後續場景（例如城堡入口 → Boss 房的 Boss 房）不要勾。")]
     public bool isLevelStart = true;
 
+    [Tooltip("從前一個場景走進來時補滿血量與「已解鎖金屬」的存量（不寫硬碟存檔）。\n" +
+             "給 Boss 房這種「同一關、但進場前要整備好」的場景用；死亡重來時也會回到這個補滿的狀態。\n" +
+             "isLevelStart 已經勾的場景不需要再勾（它本來就補滿血，但不補金屬）。")]
+    public bool refillOnArrival = false;
+
     [Header("直接開這個場景測試時（沒有從前面的場景帶狀態過來）")]
     [Tooltip("已經解鎖的金屬，例如第 3 關測試時填 Iron、Steel、Zinc、Brass")]
     public MetalType[] testUnlocked = { MetalType.Iron, MetalType.Steel };
@@ -56,6 +61,14 @@ public class LevelScene : MonoBehaviour
         }
 
         if (isLevelStart && arrived) data.health = 1f;    // 新的一關從滿血開始
+        if (refillOnArrival && arrived)
+        {
+            data.health = 1f;
+            foreach (var m in data.metals)
+            {
+                if (m.unlocked) m.amount = 1f;
+            }
+        }
         data.scene = scene;
         data.ApplyTo(player);
         SaveSystem.Session = data.Clone();

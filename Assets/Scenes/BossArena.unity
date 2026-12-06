@@ -71255,7 +71255,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a8e35e6326006cb45b77bd996e4d386a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelScene
-  isLevelStart: 1
+  isLevelStart: 0
+  refillOnArrival: 1
   testUnlocked: 000000000200000004000000060000000100000003000000
   testAmount: 1
 --- !u!4 &1748802188

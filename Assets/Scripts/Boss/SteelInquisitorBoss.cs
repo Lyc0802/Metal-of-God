@@ -133,6 +133,7 @@ public partial class SteelInquisitorBoss : MonoBehaviour
         }
 
         SetPose(0, AxeRest, 0);
+        BossMusic.Begin();
         StartCoroutine(Brain());
     }
 
@@ -146,6 +147,8 @@ public partial class SteelInquisitorBoss : MonoBehaviour
 
     private void OnDeath(Enemy dead)
     {
+        BossAudio.Play(BossAudio.Kind.Death, transform.position);
+        BossMusic.Stop();
         StopAllCoroutines();
         CleanupTemporaries();
         ShowIndicators(false, false);
@@ -242,6 +245,9 @@ public partial class SteelInquisitorBoss : MonoBehaviour
             AxePivot.localRotation = axeRotation;
         }
     }
+
+    // 紅圈的高度：要高過場地中央的地毯（頂面約 0.05），否則兩個面深度太接近會互相閃爍（z-fighting）。
+    private const float SlamIndicatorHeight = .1f;
 
     private void ShowIndicators(bool spin, bool slash)
     {
@@ -384,6 +390,7 @@ public partial class SteelInquisitorBoss : MonoBehaviour
         rotations = Mathf.Max(1, rotations);
         CurrentAttack = "Spin";
         ShowIndicators(true, false);
+        BossAudio.Play(BossAudio.Kind.SpinWindup, transform.position);
         Quaternion windAxe = WindAxe;
         float windup = windupOverride > 0 ? windupOverride : SpinWindup;
         for (float t = 0; t < windup; t += Time.deltaTime)
@@ -395,6 +402,7 @@ public partial class SteelInquisitorBoss : MonoBehaviour
 
         // 多圈時整體時間拉長（每圈約 0.75 倍的單圈時間），每一圈各判定一次。
         var hitTurns = new bool[rotations];
+        int soundTurn = -1;
         float strike = SpinStrike * (rotations > 1 ? rotations * .75f : 1f);
         Quaternion swingAxe = SwingAxe;
         for (float t = 0; t < strike; t += Time.deltaTime)
@@ -403,6 +411,12 @@ public partial class SteelInquisitorBoss : MonoBehaviour
             float yaw = SpinYaw(k) * rotations;
             SetPose(1 - k * .5f, swingAxe, yaw);
             int turn = Mathf.Clamp((int)(Mathf.Abs(yaw) / 360f), 0, rotations - 1);
+            if (turn != soundTurn)
+            {
+                soundTurn = turn;
+                BossAudio.Play(BossAudio.Kind.SpinSwing, transform.position);
+            }
+
             // 命中判定持續整段揮擊（不是單一瞬間），範圍內的玩家（包含跳起來的）都會被打中。
             if (!hitTurns[turn] && k >= .05f && FindPlayer())
             {
@@ -447,6 +461,7 @@ public partial class SteelInquisitorBoss : MonoBehaviour
     {
         CurrentAttack = "Slash";
         ShowIndicators(false, true);
+        BossAudio.Play(BossAudio.Kind.SlashWindup, transform.position);
         Quaternion raised = Quaternion.Euler(-125, 0, 0);
         for (float t = 0; t < SlashWindup; t += Time.deltaTime)
         {
@@ -463,6 +478,7 @@ public partial class SteelInquisitorBoss : MonoBehaviour
         }
 
         bool hit = false;
+        BossAudio.Play(BossAudio.Kind.SlashSwing, transform.position);
         Quaternion down = Quaternion.Euler(60, 0, 0);
         for (float t = 0; t < SlashStrike; t += Time.deltaTime)
         {
@@ -591,6 +607,7 @@ public partial class SteelInquisitorBoss : MonoBehaviour
 
         SetPose(1, raised, 0, 0);
         ScreenShake.Play(.3f, .5f);
+        BossAudio.Play(BossAudio.Kind.StompSlam, transform.position);
 
         var drops = new List<BossProjectile>();
         // 只落到發射高度（仍在空中）就射出，不等落地。
@@ -720,7 +737,7 @@ public partial class SteelInquisitorBoss : MonoBehaviour
 
         if (SlamIndicator)
         {
-            SlamIndicator.transform.position = new Vector3(target.x, .04f, target.z);
+            SlamIndicator.transform.position = new Vector3(target.x, SlamIndicatorHeight, target.z);
             SlamIndicator.transform.localScale = new Vector3(SlamRadius * 2, .005f, SlamRadius * 2);
             SlamIndicator.SetActive(true);
         }
@@ -738,6 +755,7 @@ public partial class SteelInquisitorBoss : MonoBehaviour
             yield return null;
         }
 
+        BossAudio.Play(BossAudio.Kind.JumpLaunch, transform.position);
         // 起跳 + 滯空（水平移動到目標上空）。
         const float rise = .6f, hang = .25f, drop = .18f;
         for (float t = 0; t < rise + hang; t += Time.deltaTime)
@@ -766,6 +784,7 @@ public partial class SteelInquisitorBoss : MonoBehaviour
         }
 
         ScreenShake.Play(.6f, 1.6f);
+        BossAudio.Play(BossAudio.Kind.JumpSlam, target);
         if (FindPlayer())
         {
             Vector3 d = PlayerPoint() - target;

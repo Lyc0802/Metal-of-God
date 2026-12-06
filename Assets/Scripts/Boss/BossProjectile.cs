@@ -19,6 +19,7 @@ public static class BossHit
         }
 
         player.TakeDamage(damage);
+        BossAudio.Play(BossAudio.Kind.PlayerHit, player.transform.position);
         var body = player.GetComponent<Rigidbody>();
         if (!body || player.IsDead)
         {
@@ -225,6 +226,8 @@ public class BossProjectile : MonoBehaviour
             nextDustTime = Time.time + .12f;
             var contact = collision.GetContact(0);
             DustPuff.Play(contact.point, contact.normal, collision.relativeVelocity.magnitude);
+            BossAudio.Play(BossAudio.Kind.ProjectileHit, contact.point,
+                Mathf.Clamp01(collision.relativeVelocity.magnitude / 20f));
         }
 
         // 擊中地面（朝上的表面）的瞬間消失（石頭與金屬皆是）；打到玩家或敵人仍照常結算。

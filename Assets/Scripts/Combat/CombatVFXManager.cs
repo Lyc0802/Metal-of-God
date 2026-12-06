@@ -20,6 +20,8 @@ public class CombatVFXManager : MonoBehaviour
     public CombatEffectSettings MetalImpact = new CombatEffectSettings();
     public CombatEffectSettings SwordHit = new CombatEffectSettings();
     public CombatEffectSettings EmotionalInfluence = new CombatEffectSettings();
+    [Tooltip("取消勾選 = 玩家揮砍命中敵人（含 Boss）時只有特效、沒有聲音（想暫時關掉命中音效時用）。")]
+    public bool PlaySwordHitSound = true;
     [ColorUsage(true, true)] public Color ZincColor = new Color(2, .18f, .035f, 1);
     [ColorUsage(true, true)] public Color BrassColor = new Color(.03f, .8f, 2, 1);
     [Range(.5f, 2)] public float ZincSpeed = 1.2f, BrassSpeed = .85f;
@@ -51,7 +53,7 @@ public class CombatVFXManager : MonoBehaviour
     }
     private void OnSword(Vector3 position, Vector3 normal)
     {
-        Play(SwordHit, CombatEffectKind.SwordHit, position, normal);
+        Play(SwordHit, CombatEffectKind.SwordHit, position, normal, silent: !PlaySwordHitSound);
         SwordPlayCount++;
     }
     private void OnEmotion(Vector3 position, EnemyActionType type)
@@ -62,7 +64,7 @@ public class CombatVFXManager : MonoBehaviour
         EmotionalPlayCount++;
     }
     private void Play(CombatEffectSettings settings, CombatEffectKind kind, Vector3 position, Vector3 normal,
-        float scale = 1, float pitch = 1, float volume = 1, Color? tint = null, float speed = 1)
+        float scale = 1, float pitch = 1, float volume = 1, Color? tint = null, float speed = 1, bool silent = false)
     {
         if (!settings.Prefab) return;
         var instance = Instantiate(settings.Prefab, position,
@@ -88,8 +90,8 @@ public class CombatVFXManager : MonoBehaviour
         var emitter = instance.AddComponent<SoundEmitter>();
         emitter.Source = source;
         emitter.LocalOffset = Vector3.zero;
-        emitter.Play(settings.Clip, settings.Volume * volume);
-        if (settings.Clip) lifetime = Mathf.Max(lifetime, settings.Clip.length / source.pitch);
+        if (!silent) emitter.Play(settings.Clip, settings.Volume * volume);
+        if (settings.Clip && !silent) lifetime = Mathf.Max(lifetime, settings.Clip.length / source.pitch);
         foreach (var ps in instance.GetComponentsInChildren<ParticleSystem>()) ps.Play(false);
         Destroy(instance, lifetime + .15f);
         EffectPlayed?.Invoke(kind, instance);

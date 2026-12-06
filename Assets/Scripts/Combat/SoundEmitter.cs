@@ -53,7 +53,8 @@ public class SoundEmitter : MonoBehaviour
             return;
         }
 
-        Source.PlayOneShot(clip, Mathf.Clamp01(volume));
+        // 揮砍以外的音效統一再降一層（揮砍不走 SoundEmitter）。
+        Source.PlayOneShot(clip, Mathf.Clamp01(volume) * MasterVolume.Other);
     }
 
     private void Update()
@@ -87,7 +88,8 @@ public class SoundEmitter : MonoBehaviour
             sum += samples[i] * samples[i];
         }
 
-        LastOutputLevel = Mathf.Sqrt(sum / samples.Length);
+        // Play 會把音量乘上 MasterVolume.Other；Tin 感知看的是「這個聲音本來有多大」，所以在這裡補回去，不受混音影響。
+        LastOutputLevel = Mathf.Sqrt(sum / samples.Length) / Mathf.Max(.01f, MasterVolume.Other);
         if (LastOutputLevel <= Mathf.Max(0, SilenceThreshold))
         {
             return false;
