@@ -12,7 +12,9 @@ public sealed class ObstacleLifecycle : MonoBehaviour
         var other = collision.rigidbody
             ? collision.rigidbody.GetComponent<ObstacleLifecycle>() : null;
         bool player = collision.rigidbody && collision.rigidbody.GetComponent<PlayerMovement>();
-        if (!player && !(other && other.IsHit)) return;
+        bool metal = collision.collider.GetComponentInParent<MetalDisplayer>();
+        if (!player && !metal && !(other && other.IsHit)) return;
+
         if (!IsHit)
         {
             IsHit = true;

@@ -653,6 +653,7 @@ MonoBehaviour:
   MovementSpeed: 2.1
   RotationSpeed: 540
   JumpForce: 10
+  UprightRecoverySpeed: 720
   SprintSpeed: 5.2
   GroundAcceleration: 22
   AttackMovementMultiplier: 1
@@ -668,6 +669,9 @@ MonoBehaviour:
     m_Bits: 4294967295
   MovementMaterial: {fileID: 13400000, guid: 37e5b2fb0da84584fbad92e1c9c34d77, type: 2}
   WallSkin: 0.03
+  StepHeight: 0.35
+  StepCheckDistance: 0.2
+  StepClimbSpeed: 4
 --- !u!114 &4908904023818054134
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -682,37 +686,46 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMetalInventory
   Metals:
   - Type: 0
+    IsUnlocked: 1
     IsEnabled: 1
     CurrentAmount: 100
     MaxAmount: 100
   - Type: 1
+    IsUnlocked: 1
     IsEnabled: 1
     CurrentAmount: 100
     MaxAmount: 100
   - Type: 2
+    IsUnlocked: 1
     IsEnabled: 1
     CurrentAmount: 100
     MaxAmount: 100
   - Type: 3
+    IsUnlocked: 1
     IsEnabled: 1
     CurrentAmount: 100
     MaxAmount: 100
   - Type: 4
+    IsUnlocked: 1
     IsEnabled: 1
     CurrentAmount: 100
     MaxAmount: 100
   - Type: 5
+    IsUnlocked: 1
     IsEnabled: 1
     CurrentAmount: 100
     MaxAmount: 100
   - Type: 6
+    IsUnlocked: 1
     IsEnabled: 1
     CurrentAmount: 100
     MaxAmount: 100
   - Type: 7
+    IsUnlocked: 1
     IsEnabled: 1
     CurrentAmount: 100
     MaxAmount: 100
+  secondsPerFullReserve: 60
 --- !u!114 &6655456431619681519
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -750,6 +763,12 @@ MonoBehaviour:
   WallFacingSpeed: 540
   WallTurnSmoothTime: 0.3
   WallTurnDistance: 5
+  PulseVisualTime: 0.08
+  CarryContactDistance: 1.1
+  CarryHoldTime: 0.2
+  LaunchSpeed: 38
+  AimCamera: {fileID: 0}
+  CarryShoulderOffset: {x: 0.6, y: 0.75, z: 0.1}
 --- !u!114 &83435043816284068
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3191,7 +3210,9 @@ MonoBehaviour:
   RunReferenceSpeed: 5.1
   MaximumWalkRate: 2.5
   MaximumRunRate: 2.5
+  RunSpeedThreshold: 4.5
   ReturnBlendTime: 0.12
+  AirborneDelay: 0.15
   MetalAnimations: []
 --- !u!114 &424974718542380126
 MonoBehaviour:
@@ -3237,7 +3258,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ActionFootPlacement
   Animator: {fileID: 7441170516671652169}
   Weight: 0.8
-  MaximumCorrection: 0.16
+  MaxStepUp: 0.35
+  MaxStepDown: 0.35
+  FootSmoothTime: 0.06
+  PelvisSmoothTime: 0.1
+  SlopeAlignWeight: 0.7
+  MaxSlopeAngle: 25
+  BlendTime: 0.15
 --- !u!1 &1832539845450778981
 GameObject:
   m_ObjectHideFlags: 0
@@ -9074,6 +9101,30 @@ PrefabInstance:
     - target: {fileID: 3362228083823093719, guid: cb63807b4c5568b4ab20f2fcfebced80, type: 3}
       propertyPath: m_Height
       value: 0.10497065
+      objectReference: {fileID: 0}
+    - target: {fileID: 4041021747438488654, guid: cb63807b4c5568b4ab20f2fcfebced80, type: 3}
+      propertyPath: m_AABB.m_Center.x
+      value: NaN
+      objectReference: {fileID: 0}
+    - target: {fileID: 4041021747438488654, guid: cb63807b4c5568b4ab20f2fcfebced80, type: 3}
+      propertyPath: m_AABB.m_Center.y
+      value: NaN
+      objectReference: {fileID: 0}
+    - target: {fileID: 4041021747438488654, guid: cb63807b4c5568b4ab20f2fcfebced80, type: 3}
+      propertyPath: m_AABB.m_Center.z
+      value: NaN
+      objectReference: {fileID: 0}
+    - target: {fileID: 4041021747438488654, guid: cb63807b4c5568b4ab20f2fcfebced80, type: 3}
+      propertyPath: m_AABB.m_Extent.x
+      value: NaN
+      objectReference: {fileID: 0}
+    - target: {fileID: 4041021747438488654, guid: cb63807b4c5568b4ab20f2fcfebced80, type: 3}
+      propertyPath: m_AABB.m_Extent.y
+      value: NaN
+      objectReference: {fileID: 0}
+    - target: {fileID: 4041021747438488654, guid: cb63807b4c5568b4ab20f2fcfebced80, type: 3}
+      propertyPath: m_AABB.m_Extent.z
+      value: NaN
       objectReference: {fileID: 0}
     - target: {fileID: 4041021747438488654, guid: cb63807b4c5568b4ab20f2fcfebced80, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
