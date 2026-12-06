@@ -288,7 +288,7 @@ public static partial class CastleEntranceBuilder
     private static void BuildCorridor()
     {
         // 中央走道（z 48~94，x ±5）：地毯、火盆、雕像。前半段有守衛來回巡邏，後半段是典獄長的大門前。
-        Box("Carpet", props, new Vector3(0, .02f, 71), new Vector3(2.4f, .04f, 46), Mat("CastleCarpet", new Color(.25f, .04f, .05f), .1f, 0), false);
+        Box("Carpet", props, new Vector3(0, .02f, 71), new Vector3(2.4f, .04f, 46), carpetMat, false);
         MetalBrazier(new Vector3(-3.6f, 0, 52));
         MetalBrazier(new Vector3(3.6f, 0, 52));
         MetalBrazier(new Vector3(-3.6f, 0, 64));

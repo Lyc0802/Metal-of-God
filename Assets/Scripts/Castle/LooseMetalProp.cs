@@ -472,13 +472,81 @@ public class LooseMetalProp : MonoBehaviour
             return;
         }
 
-        if (!clangClip)
+        // 太輕的碰撞不出聲；同一個道具 0.5 秒內只響一次，全場景 0.2 秒內也只響一次（一堆東西同時撞在一起才不會吵成一片）。
+        // 這裡只限制「聽得到的聲音」，敵人聽到的聲響（NoiseSystem）不受影響。
+        if (speed < ClangMinSpeed || Time.time < nextClang || Time.time - lastClangTime < ClangGlobalGap)
         {
-            clangClip = MakeClang();
+            return;
+        }
+
+        // 全場景的「聲音預算」：滑動窗口內最多 ClangBudget 聲，再多就直接略過（拖著、堆疊、抖動的道具不會連環響）。
+        while (clangTimes.Count > 0 && Time.time - clangTimes.Peek() > ClangWindow)
+        {
+            clangTimes.Dequeue();
+        }
+
+        if (clangTimes.Count >= ClangBudget)
+        {
+            return;
+        }
+
+        clangTimes.Enqueue(Time.time);
+        nextClang = Time.time + ClangPerPropGap;
+        lastClangTime = Time.time;
+
+        // 錄音素材（Resources/Sfx/Clang*.wav，小森平音效）隨機挑一個；沒有素材才用合成的備用音。
+        if (clangClips == null)
+        {
+            var all = Resources.LoadAll<AudioClip>("Sfx");
+            var list = new System.Collections.Generic.List<AudioClip>();
+            foreach (var c in all)
+            {
+                if (c.name.StartsWith("Clang"))
+                {
+                    list.Add(c);
+                }
+            }
+
+            clangClips = list.ToArray();
+        }
+
+        AudioClip clip;
+        if (clangClips.Length > 0)
+        {
+            clip = clangClips[Random.Range(0, clangClips.Length)];
+        }
+        else
+        {
+            if (!clangClip)
+            {
+                clangClip = MakeClang();
+            }
+
+            clip = clangClip;
         }
 
         audioSource.pitch = Pitch * Random.Range(.88f, 1.15f);
-        soundEmitter.Play(clangClip, Volume * Mathf.Clamp(.35f + speed / 12f, .35f, 1f));
+        soundEmitter.Play(clip, Volume * Mathf.Clamp(.35f + speed / 12f, .35f, 1f));
+    }
+
+    private static AudioClip[] clangClips;
+    private static float lastClangTime = -10f;
+    private float nextClang;
+
+    // 只限制「聽得到的聲音」；敵人聽到的聲響（NoiseSystem）不受影響。
+    private const float ClangMinSpeed = 3.5f;   // 低於此撞擊速度不出聲
+    private const float ClangPerPropGap = 1.5f; // 同一個道具的最短間隔
+    private const float ClangGlobalGap = .45f;  // 全場景任兩聲的最短間隔
+    private const float ClangWindow = 3f;       // 預算窗口（秒）
+    private const int ClangBudget = 3;          // 窗口內最多幾聲
+    private static readonly System.Collections.Generic.Queue<float> clangTimes = new System.Collections.Generic.Queue<float>();
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetClangStatics()
+    {
+        clangClips = null;
+        lastClangTime = -10f;
+        clangTimes.Clear();
     }
 
     /// <summary>程式合成的金屬撞擊聲：幾個不和諧的正弦波 + 開頭的一小段雜訊，指數衰減。</summary>

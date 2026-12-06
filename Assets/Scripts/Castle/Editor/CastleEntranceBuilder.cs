@@ -80,16 +80,11 @@ public static partial class CastleEntranceBuilder
 
     private static void CreateMaterials()
     {
-        stone = Mat("CastleStone", new Color(.3f, .3f, .33f), .1f, 0);
-        floorMat = Mat("CastleFloor", new Color(.24f, .24f, .27f), .3f, 0);
-        trim = Mat("CastleTrim", new Color(.38f, .37f, .4f), .15f, 0);
+        // 石牆 / 地板 / 木頭 / 門 / 黑鐵 / 地毯用貼圖（見 CastleTextures.cs）；乾淨的鋼、金、火焰維持純色。
+        CreateTexturedMaterials();
         steel = Mat("CastleSteel", new Color(.5f, .54f, .6f), .5f, .45f);
-        darkSteel = Mat("CastleDarkSteel", new Color(.28f, .3f, .35f), .45f, .35f);
-        wood = Mat("CastleWood", new Color(.32f, .21f, .13f), .1f, 0);
         flame = Mat("CastleFlame", new Color(1f, .5f, .15f), .2f, 0, new Color(3.2f, 1.3f, .35f));
-        doorMat = Mat("CastleDoor", new Color(.34f, .34f, .4f), .45f, .4f);
         gold = Mat("CastleGold", new Color(.85f, .66f, .2f), .5f, .4f);
-        barrelMat = Mat("CastleBarrel", new Color(.34f, .32f, .38f), .4f, .4f);
         glowGold = Mat("CastleDoorGlow", new Color(.9f, .7f, .3f), .3f, .5f, new Color(1.6f, 1.05f, .4f));
     }
 
@@ -577,6 +572,8 @@ public static partial class CastleEntranceBuilder
         BuildEastWing();
         BuildCorridor();
         BuildDoor();
+        AddSaveSetup(new[] { MetalType.Iron, MetalType.Steel, MetalType.Zinc, MetalType.Brass });
+        AddMetalPotions();
         ConfigureAtmosphere(scene);
         BakeNavMesh(corridor.gameObject);
         PlaceEnemies(ambusher, guard, thrower);
@@ -597,6 +594,8 @@ public static partial class CastleEntranceBuilder
         go.transform.localScale = size;
         go.transform.rotation = Quaternion.Euler(0, yaw, 0);
         go.GetComponent<Renderer>().sharedMaterial = material;
+        // 貼圖材質：換成以公尺計 UV 的網格（沒有旋轉的方塊用世界座標，紋路跨牆連續）。
+        ApplyTiledUV(go, material, center, size, Mathf.Abs(yaw) < .01f);
         if (!collider)
         {
             Object.DestroyImmediate(go.GetComponent<Collider>());
@@ -687,6 +686,11 @@ public static partial class CastleEntranceBuilder
         go.transform.localPosition = localPosition;
         go.transform.localScale = localScale;
         go.GetComponent<Renderer>().sharedMaterial = material;
+        if (type == PrimitiveType.Cube)
+        {
+            ApplyTiledUV(go, material, go.transform.position, localScale, false);
+        }
+
         if (!collider)
         {
             Object.DestroyImmediate(go.GetComponent<Collider>());
@@ -1110,8 +1114,11 @@ public static partial class CastleEntranceBuilder
         var box = trigger.AddComponent<BoxCollider>();
         box.isTrigger = true;
         box.size = new Vector3(9f, 6f, 2f);
-        var load = trigger.AddComponent<SceneLoadTrigger>();
-        load.SceneName = "BossArena";
+        // 遠端的存檔系統：走 LevelExitTrigger 才會把金屬解鎖/存量帶到下一關（SceneLoadTrigger 不會）。
+        var exit = trigger.AddComponent<LevelExitTrigger>();
+        exit.nextScene = "BossArena";
+        exit.fadeOut = .8f;
+        exit.fadeIn = .8f;
 
         var scenes = new System.Collections.Generic.List<EditorBuildSettingsScene>(EditorBuildSettings.scenes);
         foreach (string path in new[] { ScenePath, "Assets/Scenes/BossArena.unity" })
@@ -1123,6 +1130,66 @@ public static partial class CastleEntranceBuilder
         }
 
         EditorBuildSettings.scenes = scenes.ToArray();
+    }
+
+    /// <summary>關卡存檔點（LevelScene）：進入關卡時依 testUnlocked 解鎖金屬並存檔。已存在就不重複建立。</summary>
+    public static void AddSaveSetup(MetalType[] unlocked)
+    {
+        var existing = GameObject.Find("SaveSetup");
+        if (existing)
+        {
+            Object.DestroyImmediate(existing);
+        }
+
+        var go = new GameObject("SaveSetup");
+        go.transform.position = new Vector3(5.89795f, 0f, 9.01613f);
+        var level = go.AddComponent<LevelScene>();
+        level.isLevelStart = true;
+        level.testUnlocked = unlocked;
+        level.testAmount = 1f;
+    }
+
+    /// <summary>入口附近的兩瓶金屬藥水（錫、鉑），撿起來補滿該金屬存量。</summary>
+    public static void AddMetalPotions()
+    {
+        string prefabPath = AssetDatabase.GUIDToAssetPath("f50fd651b837173498737f9ed34ba927");
+        var prefab = string.IsNullOrEmpty(prefabPath) ? null : AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);
+        AddPotion("Potion_Pewter", MetalType.Pewter, new Vector3(4.26f, .002114859f, 6.49f), prefab);
+        AddPotion("Potion_Tin", MetalType.Tin, new Vector3(4.26f, .002114859f, 4.929f), prefab);
+    }
+
+    private static void AddPotion(string name, MetalType metal, Vector3 position, GameObject modelPrefab)
+    {
+        var existing = GameObject.Find(name);
+        if (existing)
+        {
+            Object.DestroyImmediate(existing);
+        }
+
+        var go = new GameObject(name);
+        go.transform.position = position;
+        go.transform.localScale = Vector3.one * 3f;
+        var vial = go.AddComponent<MetalVial>();
+        vial.metals = new[] { metal };
+        vial.mode = (MetalVial.RefillMode)1;
+        vial.amount = 1f;
+        vial.spinSpeed = 45f;
+        vial.bobHeight = .08f;
+        vial.buildPlaceholder = true;
+        vial.placeholderHeight = .45f;
+
+        var sphere = go.GetComponent<SphereCollider>();
+        sphere.isTrigger = true;
+        sphere.radius = .6f;
+        sphere.center = new Vector3(0, .5f, 0);
+
+        if (modelPrefab)
+        {
+            var model = (GameObject)PrefabUtility.InstantiatePrefab(modelPrefab, go.transform);
+            model.name = "Potion_Black";
+            model.transform.localPosition = Vector3.zero;
+            model.transform.localRotation = Quaternion.identity;
+        }
     }
 
     // --- atmosphere, navigation, placement

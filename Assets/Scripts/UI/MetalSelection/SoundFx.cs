@@ -16,10 +16,12 @@ public class SoundFx : MonoBehaviour
     public static void Create(Transform parent)
     {
         var go = new GameObject("SoundFx");
-        go.transform.SetParent(parent, false);
+        if (parent) go.transform.SetParent(parent, false);
         instance = go.AddComponent<SoundFx>();
         instance.source = go.AddComponent<AudioSource>();
         instance.source.playOnAwake = false;
+        instance.source.spatialBlend = 0f;     // 2D：UI 音效不受位置影響
+        instance.source.ignoreListenerPause = true;
         instance.clips = new[]
         {
             Tone(0.18f, t => Mathf.Lerp(300f, 700f, t), 0.25f, noise: 0.3f),     // Open：往上滑
@@ -35,12 +37,31 @@ public class SoundFx : MonoBehaviour
             Tone(0.4f, t => 300f + 120f * Mathf.Sin(t * 60f), 0.35f, square: true), // Riot：刺耳的顫音
             Tone(0.5f, t => Mathf.Lerp(520f, 390f, t), 0.3f),                     // Soothe：柔和下降
         };
+
+        // 有錄音素材（Resources/Sfx/UI_*.wav，小森平音效）的就用素材，沒有才用上面的合成音當備用。
+        string[] files = { "UI_Open", "UI_Close", "UI_Tick", "UI_Burn", "UI_Extinguish", "UI_Empty" };
+        for (int i = 0; i < files.Length; i++)
+        {
+            var recorded = Resources.Load<AudioClip>("Sfx/" + files[i]);
+            if (recorded)
+            {
+                instance.clips[i] = recorded;
+            }
+        }
     }
 
     public static void Play(Kind k, float volume = 1f)
     {
-        if (instance == null) return;
+        // 以前沒有任何地方呼叫 Create，instance 永遠是 null，所以輪盤的音效從來沒響過。
+        // 第一次要播時（或換場景後 instance 被銷毀時）自己建立。
+        if (instance == null) Create(null);
         instance.source.PlayOneShot(instance.clips[(int)k], volume);
+    }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetStatics()
+    {
+        instance = null;
     }
 
     /// 

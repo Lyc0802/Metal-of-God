@@ -166,12 +166,15 @@ public partial class SteelInquisitorBoss : MonoBehaviour
 
     private bool FindPlayer()
     {
-        if (!Player)
+        // 場景裡存的玩家參考可能指向已停用 / 被換掉的舊玩家物件：停用中就改找目前有效的玩家。
+        if (!Player || !Player.isActiveAndEnabled)
         {
             var p = GameObject.FindGameObjectWithTag("Player");
-            if (p)
+            var found = p ? p.GetComponent<PlayerHealth>() : null;
+            if (found && found != Player)
             {
-                Player = p.GetComponent<PlayerHealth>();
+                Player = found;
+                axeIgnoresPlayer = false;
             }
         }
 
