@@ -49,6 +49,8 @@ public class PlayerMetalInventory : MonoBehaviour, IMetalAbilityStatus
     [Header("燃燒消耗")]
     [Tooltip("燃燒中的金屬持續消耗：一整份存量可以燒幾秒。0 = 燃燒時不消耗（只靠能力自己呼叫 Consume 扣）")]
     [Min(0f)] public float secondsPerFullReserve = 60f;
+    [Tooltip("無限金屬（展示 / 測試用）：已解鎖的金屬永遠是滿的，燃燒與能力都不消耗。")]
+    public bool Infinite;
     public Transform MetalOwner => this ? transform : null;
 
     public Vector3 MetalSignalPosition
@@ -115,6 +117,19 @@ public class PlayerMetalInventory : MonoBehaviour, IMetalAbilityStatus
     /// 燃燒中的金屬每秒消耗 MaxAmount / secondsPerFullReserve；燒到 0 就自動熄滅（輪盤會播熄滅效果）
     private void Update()
     {
+        if (Infinite && Metals != null)
+        {
+            foreach (var reserve in Metals)
+            {
+                if (reserve != null && reserve.IsUnlocked)
+                {
+                    reserve.CurrentAmount = reserve.MaxAmount;
+                }
+            }
+
+            return;
+        }
+
         if (secondsPerFullReserve <= 0f || !IsMetalStatusActive || Metals == null)
         {
             return;
@@ -182,7 +197,11 @@ public class PlayerMetalInventory : MonoBehaviour, IMetalAbilityStatus
             return false;
         }
 
-        reserve.CurrentAmount -= amount;
+        if (!Infinite)
+        {
+            reserve.CurrentAmount -= amount;
+        }
+
         return true;
     }
 

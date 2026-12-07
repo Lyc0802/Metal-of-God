@@ -131,6 +131,7 @@ MonoBehaviour:
   UsingMetal: 8
   MetalAbilities:
   - Type: 0
+    IsUnlocked: 1
     IsEnabled: 1
     CurrentAmount: 100
     MaxAmount: 100
@@ -584,7 +585,7 @@ Animator:
   m_Enabled: 1
   m_Avatar: {fileID: 0}
   m_Controller: {fileID: 9100000, guid: 7167d2df5432496418019100d1889e1d, type: 2}
-  m_CullingMode: 0
+  m_CullingMode: 1
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0

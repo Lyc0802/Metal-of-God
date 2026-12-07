@@ -1485,6 +1485,8 @@ MonoBehaviour:
     IsEnabled: 1
     CurrentAmount: 100
     MaxAmount: 100
+  secondsPerFullReserve: 60
+  Infinite: 0
 --- !u!114 &3824176586045397486
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -20,6 +20,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/BossArena.unity
     guid: 726cfac209ac1ff46ac4c850821e0ff5
+  - enabled: 1
+    path: Assets/Scenes/ShowcaseDemo.unity
+    guid: bd4de9524f3093949914d9570dc6188b
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

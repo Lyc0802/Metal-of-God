@@ -41,6 +41,20 @@ public class DialogueTrigger : MonoBehaviour
         box.isTrigger = true;
     }
 
+    // 玩家身上有很多個 Collider，每一個進入都會呼叫一次 OnTriggerEnter。
+    // Once 關閉（可重複觸發）時，沒有這個集合的話一次走進來會排進好幾份一樣的台詞：只在「第一個」碰撞器進入時播放。
+    private readonly System.Collections.Generic.HashSet<Collider> inside = new System.Collections.Generic.HashSet<Collider>();
+
+    private void OnTriggerExit(Collider other)
+    {
+        inside.Remove(other);
+    }
+
+    private void OnDisable()
+    {
+        inside.Clear();
+    }
+
     private void OnTriggerEnter(Collider other)
     {
         if (played && Once)
@@ -49,6 +63,14 @@ public class DialogueTrigger : MonoBehaviour
         }
 
         if (!other.GetComponentInParent<PlayerHealth>())
+        {
+            return;
+        }
+
+        // 已經有別的碰撞器在裡面了（同一次進入）：不重複播放。
+        bool alreadyInside = inside.Count > 0;
+        inside.Add(other);
+        if (alreadyInside)
         {
             return;
         }

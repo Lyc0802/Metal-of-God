@@ -41,6 +41,8 @@ public class EnemySuspicion : MonoBehaviour
     [Min(0)] public float NoiseGain = 70;
     [Tooltip("聲響剛好在聽覺範圍邊緣時，只能增加 NoiseGain 的這個比例。")]
     [Range(0, 1)] public float NoiseFarFactor = .35f;
+    [Tooltip("單靠聲響最多能把懷疑值推到多高。預設 100 = 不限制；設在調查門檻以下，就是「聽到了但還沒到會去查」的敵人（要再有 Zinc 之類的刺激才會動）。")]
+    [Range(0, 100)] public float NoiseLevelCap = 100;
     [Tooltip("兩個聲響距離小於這個值，視為同一個地方（同一個懷疑目標）。")]
     [Min(0)] public float SameSpotRadius = 6;
     [Tooltip("調查完一個地方沒發現東西後，這段時間內不再被那附近的聲響吸引（避免一群人反覆擠在同一處）。")]
@@ -235,7 +237,7 @@ public class EnemySuspicion : MonoBehaviour
         if (!HasTarget)
         {
             SetTarget(position, false);
-            Level = Mathf.Min(100, Level + gain);
+            Level = NoiseRaise(gain);
             return;
         }
 
@@ -249,7 +251,7 @@ public class EnemySuspicion : MonoBehaviour
         if (sameSpot)
         {
             TargetPosition = position;
-            Level = Mathf.Min(100, Level + gain);
+            Level = NoiseRaise(gain);
             return;
         }
 
@@ -257,8 +259,15 @@ public class EnemySuspicion : MonoBehaviour
         if (Level < RetargetBelow || gain > Level)
         {
             SetTarget(position, false);
-            Level = Mathf.Min(100, Level + gain);
+            Level = NoiseRaise(gain);
         }
+    }
+
+    /// <summary>聲響造成的懷疑值：加上 gain，但單靠聲響最多推到 NoiseLevelCap（已經比它高的不會被拉低）。</summary>
+    private float NoiseRaise(float gain)
+    {
+        float raised = Mathf.Min(100, Level + gain);
+        return Mathf.Min(raised, Mathf.Max(Level, NoiseLevelCap));
     }
 
     private void SetTarget(Vector3 position, bool isPlayer)
@@ -407,7 +416,10 @@ public class EnemySuspicion : MonoBehaviour
         else
         {
             State = SuspicionState.Calm;
-            if (HasTarget && Level < InvestigateExit)
+            // 正親眼看著玩家時不能清掉目標：ClearTarget 會把懷疑值歸零，
+            // 懷疑值每幀只增加一點點（低於 InvestigateExit），每幀都被清零就永遠累積不到調查門檻，
+            // 結果敵人站在玩家面前也不會發現（只有聲響、Zinc、同伴喊叫這種一次加很多的來源才有用）。
+            if (HasTarget && !SeesPlayer && Level < InvestigateExit)
             {
                 ClearTarget();
             }

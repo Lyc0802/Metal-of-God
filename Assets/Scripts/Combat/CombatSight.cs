@@ -14,18 +14,25 @@ public static class CombatSight
             return true;
         }
 
-        var hits = Physics.RaycastAll(origin, delta.normalized, delta.magnitude, ~0, QueryTriggerInteraction.Ignore);
-        Array.Sort(hits, (a, b) => a.distance.CompareTo(b.distance));
-        foreach (var hit in hits)
+        // 每個敵人每幀都會檢查（TestEnemy 與 EnemySuspicion 各一次）：用固定緩衝區、不排序，
+        // 只找「最近的一個不屬於自己的碰撞器」，避免 RaycastAll + Sort 每幀產生大量垃圾。
+        int count = Physics.RaycastNonAlloc(origin, delta.normalized, buffer, delta.magnitude, ~0, QueryTriggerInteraction.Ignore);
+        float nearest = float.PositiveInfinity;
+        Collider first = null;
+        for (int i = 0; i < count; i++)
         {
-            if (hit.collider.transform.IsChildOf(source))
+            var hit = buffer[i];
+            if (hit.distance >= nearest || hit.collider.transform.IsChildOf(source))
             {
                 continue;
             }
 
-            return hit.collider.transform.IsChildOf(target);
+            nearest = hit.distance;
+            first = hit.collider;
         }
 
-        return true;
+        return !first || first.transform.IsChildOf(target);
     }
+
+    private static readonly RaycastHit[] buffer = new RaycastHit[64];
 }
