@@ -8,10 +8,13 @@ public class MetalLock : MonoBehaviour
     public Transform platformPivot;
 
     [Header("Lock")]
-    public Vector3 unlockOffset = new Vector3(0f, 0.25f, 0f);
-    public float unlockDuration = 0.15f;
+    public Vector3 localHinge = new Vector3(0f, 0.36f, -0.42f);
+    public float unlockAngle = 108f;
+    public float unlockDuration = 0.42f;
+    [SerializeField] private AudioClip breakClip;
+    [SerializeField, Range(0f, 1f)] private float breakVolume = 0.9f;
 
-   [Header("Platform")]
+    [Header("Platform")]
     public Vector3 rotationAxis = Vector3.right;
     public float openAngle = 90f;
     public float openDuration = 0.6f;
@@ -37,24 +40,65 @@ public class MetalLock : MonoBehaviour
         unlocked = true;
         lockMetal.enabled = false;
         manipulator.Release();
-        StartCoroutine(Unlock());
+        StartCoroutine(Unlock(isPull));
     }
 
-    private IEnumerator Unlock()
+    private void PlayBreakSound()
     {
-        Transform lockTransform = lockMetal.transform;
-        Vector3 startPosition = lockTransform.localPosition;
-        Vector3 endPosition = startPosition + unlockOffset;
-        float elapsed = 0f;
+        if (!breakClip || breakVolume <= 0f) return;
 
+        var source = gameObject.AddComponent<AudioSource>();
+        source.playOnAwake = false;
+        source.spatialBlend = 0.8f;
+        source.dopplerLevel = 0f;
+        source.rolloffMode = AudioRolloffMode.Linear;
+        source.minDistance = 5f;
+        source.maxDistance = 40f;
+        source.PlayOneShot(breakClip, breakVolume * MasterVolume.Other);
+    }
+
+    private IEnumerator Unlock(bool isPull)
+    {
+        Transform hook = lockMetal.transform;
+        Quaternion closed = hook.localRotation;
+        Vector3 arm = Vector3.Scale(localHinge, hook.localScale);
+        Vector3 hinge = hook.localPosition + closed * arm;
+
+        void SetHookAngle(float angle)
+        {
+            Quaternion rotation = closed * Quaternion.AngleAxis(-angle, Vector3.right);
+            hook.SetLocalPositionAndRotation(hinge - rotation * arm, rotation);
+        }
+
+        // Pull takes up the slack. A push loads the catch before it snaps free.
+        const float releasePoint = 0.2f;
+        bool soundPlayed = false;
+        float elapsed = 0f;
         while (elapsed < unlockDuration)
         {
             elapsed += Time.deltaTime;
-            float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / unlockDuration));
-            lockTransform.localPosition = Vector3.Lerp(startPosition, endPosition, t);
+            float t = Mathf.Clamp01(elapsed / unlockDuration);
+            float preload = isPull ? 8f : -2f;
+            float peak = unlockAngle + (isPull ? 9f : 15f);
+            float angle;
+            if (!soundPlayed && t >= releasePoint)
+            {
+                PlayBreakSound();
+                soundPlayed = true;
+            }
+
+            if (t < releasePoint)
+                angle = Mathf.SmoothStep(0f, preload, t / releasePoint);
+            else if (t < 0.72f)
+                angle = Mathf.SmoothStep(preload, peak, (t - releasePoint) / (0.72f - releasePoint));
+            else
+                angle = Mathf.SmoothStep(peak, unlockAngle, (t - 0.72f) / 0.28f);
+
+            SetHookAngle(angle);
             yield return null;
         }
-        lockTransform.localPosition = endPosition;
+        if (!soundPlayed) PlayBreakSound();
+        SetHookAngle(unlockAngle);
 
         Quaternion startRotation = platformPivot.localRotation;
         Vector3 axis = rotationAxis.normalized;

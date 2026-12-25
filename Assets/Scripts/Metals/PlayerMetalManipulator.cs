@@ -11,6 +11,8 @@ public class PlayerMetalManipulator : MonoBehaviour
 
     [Min(0)]
     public float PushSpeed = 20, PullSpeed = 20;
+    private const double HeavyPushLimit = 0.8;
+    private double heavyPushTime;
     [Range(0, 1)]
     public float ReleaseSpeedMultiplier = .5f;
     [Min(.01f)]
@@ -256,6 +258,7 @@ public class PlayerMetalManipulator : MonoBehaviour
 
     public void Release()
     {
+        heavyPushTime = 0;
         carryTime = 0;
         if (carryIgnoring)
         {
@@ -401,6 +404,20 @@ public class PlayerMetalManipulator : MonoBehaviour
         }
         else
         {
+            // Only pushing a heavier target drives the player away from it.
+            if (!IsPull)
+            {
+                if (heavyPushTime + Time.fixedDeltaTime > HeavyPushLimit)
+                {
+                    // FixedUpdate already processed queued brakes for this step.
+                    if (motor.IsMetalDriven)
+                        body.linearVelocity *= Mathf.Clamp01(ReleaseSpeedMultiplier);
+                    Release();
+                    return false;
+                }
+                heavyPushTime += Time.fixedDeltaTime;
+            }
+
             Quaternion? rotation = null;
             // While locked, hold the arrival position through zero velocity and natural collision.
             bool arrived = IsPull && remaining <= ArrivalDistance;
