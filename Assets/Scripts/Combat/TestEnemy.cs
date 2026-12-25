@@ -75,6 +75,7 @@ public class TestEnemy : MonoBehaviour
 
     private bool trackingByAbility;
     private Enemy enemy;
+    internal KingOrders Orders { get; set; }
     private NavMeshAgent agent;
     private Vector3 spawn;
     private float nextWander, nextAttack, nextPath;
@@ -276,6 +277,12 @@ public class TestEnemy : MonoBehaviour
             Stop();
             agent.Move(knockbackVelocity * (knockbackRemaining / knockbackDuration) * Time.deltaTime);
             knockbackRemaining = Mathf.Max(0, knockbackRemaining - Time.deltaTime);
+            return;
+        }
+
+        if (Orders && !IsAttacking && Orders.TickMarch())
+        {
+            Face(agent.desiredVelocity);
             return;
         }
 

@@ -44,6 +44,7 @@ public class EnemyShooter : MonoBehaviour
     private Material pushLineMaterial;
 
     private Enemy enemy;
+    internal KingOrders Orders { get; set; }
     private NavMeshAgent agent;
     private Quaternion pivotRest = Quaternion.identity;
     private bool throwing;
@@ -227,6 +228,12 @@ public class EnemyShooter : MonoBehaviour
         if (!FindPlayer())
         {
             Stop();
+            return;
+        }
+
+        if (Orders && !throwing && Orders.TickMarch())
+        {
+            Face(agent.desiredVelocity);
             return;
         }
 

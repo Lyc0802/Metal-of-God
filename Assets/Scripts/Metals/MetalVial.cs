@@ -73,20 +73,29 @@ public class MetalVial : MonoBehaviour
         if (!inv || !other.GetComponentInParent<PlayerHealth>()) return;   // 只有玩家能撿（敵人沒有 PlayerHealth）
 
         taken = true;
-        foreach (var m in metals)
+        if (System.Array.IndexOf(metals, MetalType.All) >= 0)
         {
-            var r = inv.Get(m);
-            if (r == null) continue;
-            if (mode == RefillMode.FillTo) inv.Unlock(m, amount);                  // 解鎖 + 補到至少 amount
-            else
-            {
-                inv.Unlock(m, 0f);                                                // 只解鎖
-                inv.Add(m, amount * r.MaxAmount);                                 // 再加上 amount
-            }
+            foreach (var reserve in inv.Metals)
+                if (reserve != null && MetalAbilitySignals.IsRealMetal(reserve.Type))
+                    Refill(inv, reserve.Type);
         }
+        else
+            foreach (var m in metals) Refill(inv, m);
         SoundFx.Play(SoundFx.Kind.Pickup);
         Debug.Log($"[MetalVial] 解鎖：{string.Join(", ", metals)}");
         gameObject.SetActive(false);
+    }
+
+    void Refill(PlayerMetalInventory inv, MetalType metal)
+    {
+        var reserve = inv.Get(metal);
+        if (reserve == null) return;
+        if (mode == RefillMode.FillTo) inv.Unlock(metal, amount);
+        else
+        {
+            inv.Unlock(metal, 0f);
+            inv.Add(metal, amount * reserve.MaxAmount);
+        }
     }
 
     void OnDrawGizmos()

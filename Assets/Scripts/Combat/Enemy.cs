@@ -338,6 +338,9 @@ public class Enemy : MonoBehaviour, IMetalAbilityStatus
         CurrentHealth = 0;
         Died?.Invoke(this);
         actions.Clear();
-        Destroy(gameObject, DestroyDelay);
+        if(DestroyDelay >= 0)
+        {
+            Destroy(gameObject, DestroyDelay);
+        }
     }
 }

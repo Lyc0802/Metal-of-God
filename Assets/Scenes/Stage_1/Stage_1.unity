@@ -45272,7 +45272,7 @@ GameObject:
   - component: {fileID: 538352300}
   - component: {fileID: 538352299}
   m_Layer: 5
-  m_Name: Metal Inventory Overlay
+  m_Name: aimer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

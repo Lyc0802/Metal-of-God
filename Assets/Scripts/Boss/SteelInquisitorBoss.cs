@@ -13,6 +13,7 @@ using UnityEngine;
 public partial class SteelInquisitorBoss : MonoBehaviour
 {
     public PlayerHealth Player;
+    [SerializeField] private GameObject finalStageExit;
 
     [Header("Rig")]
     public Transform Spinner;
@@ -147,6 +148,7 @@ public partial class SteelInquisitorBoss : MonoBehaviour
 
     private void OnDeath(Enemy dead)
     {
+        if (finalStageExit) finalStageExit.SetActive(true);
         BossAudio.Play(BossAudio.Kind.Death, transform.position);
         BossMusic.Stop();
         StopAllCoroutines();

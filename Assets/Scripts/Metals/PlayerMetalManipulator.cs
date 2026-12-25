@@ -57,6 +57,7 @@ public class PlayerMetalManipulator : MonoBehaviour
     public Camera AimCamera;
     /// <summary>累計射出次數（給動畫 / 音效判斷是否剛射出）。</summary>
     public int LaunchCount { get; private set; }
+    public event System.Action<Rigidbody> Launched;
 
     [Tooltip("攜帶時物體懸浮的位置（相對玩家中心；x = 右、y = 上、z = 前，方向跟著鏡頭的水平朝向）。")]
     public Vector3 CarryShoulderOffset = new Vector3(.6f, .75f, .1f);
@@ -254,6 +255,7 @@ public class PlayerMetalManipulator : MonoBehaviour
 
         LaunchCount++;
         Release();
+        Launched?.Invoke(metalBody);
     }
 
     public void Release()
