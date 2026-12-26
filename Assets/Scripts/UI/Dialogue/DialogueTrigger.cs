@@ -1,9 +1,9 @@
 using UnityEngine;
 
-/// <summary>
+/// 
 /// 對話觸發點：玩家走進這個區域，就在畫面下方以字幕方式顯示設定好的台詞（神單方面對玩家說話）。
 /// 使用方式：把 Prefabs/DialogueTrigger 拖進場景 → 調整位置與 Box Collider 範圍（或直接縮放物件）→ 在 Inspector 填台詞。
-/// </summary>
+/// 
 [RequireComponent(typeof(BoxCollider))]
 public class DialogueTrigger : MonoBehaviour
 {
@@ -92,7 +92,7 @@ public class DialogueTrigger : MonoBehaviour
         Play();
     }
 
-    /// <summary>直接播放這組台詞（也可以從其他腳本 / UnityEvent 呼叫）。</summary>
+    /// 直接播放這組台詞（也可以從其他腳本 / UnityEvent 呼叫）。
     public void Play()
     {
         DialogueUI.Show(Lines, Speaker, Style, Interrupt);

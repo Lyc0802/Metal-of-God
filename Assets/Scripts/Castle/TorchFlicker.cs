@@ -1,6 +1,6 @@
 using UnityEngine;
 
-/// <summary>火把 / 火盆的燈光閃爍。</summary>
+/// 火把 / 火盆的燈光閃爍。
 [RequireComponent(typeof(Light))]
 public class TorchFlicker : MonoBehaviour
 {

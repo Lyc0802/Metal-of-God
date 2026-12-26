@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
 
-/// <summary>
+/// 
 /// 遊玩時的 HUD：
 ///   左下角（角色）
 ///   - 圓形頭像：依玩家選的角色（PlayerCharacter.Current）顯示男版或女版；
@@ -17,7 +17,7 @@ using UnityEngine.UI;
 ///   - 小地圖標記：敵人（紅）、燒鐵 / 鋼時的金屬物件（藍）、燒鋅 / 黃銅時敵人身上的情緒（橘）
 /// 受傷時的全螢幕紅暈由原本的 DamageVignette 負責，這裡不重複做。
 /// 由 MetalWheelSetup 在建立中鍵輪盤時一起建立（同一個 Canvas、同一份 MetalReserves）。
-/// </summary>
+/// 
 public class GameHud : MonoBehaviour
 {
     // 版面（單位：參考解析度 1920x1080 的 UI 像素）
@@ -337,12 +337,12 @@ public class GameHud : MonoBehaviour
                 if (kv.Value[i].gameObject.activeSelf) kv.Value[i].gameObject.SetActive(false);
     }
 
-    /// <summary>
+    /// 
     /// 世界座標 → 小地圖上的位置：
     ///   d = 目標 − 玩家（只看 x、z）；ψ = 地圖的 yaw
     ///   右 = (cos ψ, −sin ψ)、前 = (sin ψ, cos ψ)
     ///   地圖 x = d·右，y = d·前，再乘上「每公尺幾個像素」
-    /// </summary>
+    /// 
     void PlaceMarker(Vector3 world, float yawDeg, Color color, float size)
     {
         var d = world - player.position;

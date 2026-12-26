@@ -1,13 +1,13 @@
 using System;
 using UnityEngine;
 
-/// <summary>
+/// 
 /// 玩家選的角色（男 / 女）。只存在記憶體裡，跟著存檔走（SaveData.gender）：
 ///   新遊戲時由選角畫面決定 → SaveSystem.NewGame(第一關, 性別)
 ///   繼續遊戲、換關、死亡重來時由 LevelScene 從存檔還原
 /// 設定改變時會發出 Changed 事件，正在顯示的 HUD 頭像會立刻換掉。
 /// 還沒有選角畫面前，可以用 Unity 上方選單 Tools ▸ Player Character 決定「直接開場景測試」時用哪一個。
-/// </summary>
+/// 
 public static class PlayerCharacter
 {
     public enum Gender { Male, Female }

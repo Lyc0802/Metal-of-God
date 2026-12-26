@@ -1,9 +1,9 @@
 using UnityEngine;
 
-/// <summary>
+/// 
 /// 吊燈：玩家對它發動推 / 拉時，鎖鏈會斷掉，吊燈直接往下砸（推拉會立刻被中斷，所以是「垂直砸落」）。
 /// 砸到的敵人受到重傷，聲響很大；蠟燭熄滅，那一帶變暗。落地後它就是一般的可推拉金屬，可以再推去撞別人。
-/// </summary>
+/// 
 [RequireComponent(typeof(Rigidbody), typeof(MetalDisplayer), typeof(LooseMetalProp))]
 public class DroppableChandelier : MonoBehaviour
 {

@@ -1,8 +1,8 @@
 using UnityEngine;
 
-/// <summary>
+/// 
 /// 大門被敲擊會發出聲響（附近守衛過來查看）；被打破的瞬間全場警報，所有敵人一起衝來。
-/// </summary>
+/// 
 [RequireComponent(typeof(BreakableObstacle))]
 public class BreakableNoise : MonoBehaviour
 {

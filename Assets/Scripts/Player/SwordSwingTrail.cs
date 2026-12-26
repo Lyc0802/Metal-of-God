@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>
+/// 
 /// 依照有效揮劍窗口更新劍刃拖尾，只負責視覺呈現。
-/// </summary>
+/// 
 [RequireComponent(typeof(MeshFilter), typeof(MeshRenderer))]
 public class SwordSwingTrail : MonoBehaviour
 {

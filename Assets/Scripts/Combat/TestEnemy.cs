@@ -9,9 +9,9 @@ public enum EnemyState
     Attack
 }
 
-/// <summary>
+/// 
 /// 以 NavMesh 執行巡邏、追擊與攻擊，並整合視線、Bronze 與 Zinc/Brass 反應。
-/// </summary>
+/// 
 [RequireComponent(typeof(Enemy), typeof(NavMeshAgent))]
 [RequireComponent(typeof(SoundEmitter))]
 public class TestEnemy : MonoBehaviour
@@ -51,7 +51,7 @@ public class TestEnemy : MonoBehaviour
 
     private EnemySuspicion suspicion;
     private bool suspicionResolved;
-    /// <summary>懷疑值系統（沒有這個元件的敵人維持舊的 Zinc / Brass 計時效果）。</summary>
+    /// 懷疑值系統（沒有這個元件的敵人維持舊的 Zinc / Brass 計時效果）。
     public EnemySuspicion Sus
     {
         get
@@ -66,10 +66,10 @@ public class TestEnemy : MonoBehaviour
         }
     }
 
-    /// <summary>正在前往調查地點（由 EnemySuspicion 設定）：閒晃 / 巡邏暫停，不會把路徑清掉。</summary>
+    /// 正在前往調查地點（由 EnemySuspicion 設定）：閒晃 / 巡邏暫停，不會把路徑清掉。
     public bool Investigating { get; set; }
 
-    /// <summary>可以戰鬥：有懷疑值系統時要懷疑值夠高；沒有時只要沒被 Brass 安撫。</summary>
+    /// 可以戰鬥：有懷疑值系統時要懷疑值夠高；沒有時只要沒被 Brass 安撫。
     private bool CanFight => Sus ? Sus.IsAggressive : !IsBrassActive;
     public EnemyState State { get; private set; }
 
@@ -141,7 +141,7 @@ public class TestEnemy : MonoBehaviour
         effectEndsAt = 0;
     }
 
-    /// <summary>Inspector 的 On Zinc Affected 預設反應：在持續時間內追擊玩家。</summary>
+    /// Inspector 的 On Zinc Affected 預設反應：在持續時間內追擊玩家。
     public void OnZinc()
     {
         if (enemy) enemy.ReportActionResult(false);
@@ -174,7 +174,7 @@ public class TestEnemy : MonoBehaviour
         enemy.ReportActionResult(true);
     }
 
-    /// <summary>Inspector 的 On Brass Affected 預設反應：取消攻擊並暫停追擊。</summary>
+    /// Inspector 的 On Brass Affected 預設反應：取消攻擊並暫停追擊。
     public void OnBrass()
     {
         if (enemy) enemy.ReportActionResult(false);

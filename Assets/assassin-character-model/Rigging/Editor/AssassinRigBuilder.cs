@@ -9,9 +9,9 @@ using UnityEditor.SceneManagement;
 
 // One-time, repeatable editor authoring tool for this model's A-pose and proportions.
 // Weights, bind poses and animation curves are baked assets; no runtime procedural skinning.
-/// <summary>
+/// 
 /// Editor 工具：建立角色骨架、蒙皮與動畫整合所需的視覺階層。
-/// </summary>
+/// 
 public static class AssassinRigBuilder
 {
     private const string Source = "Assets/assassin-character-model/Assassin Model.prefab";

@@ -1,9 +1,9 @@
 using UnityEngine;
 
-/// <summary>
+/// 
 /// 鏡頭震動。在 PlayerController 更新鏡頭之後套用偏移，下一幀開頭還原；用 ScreenShake.Play 呼叫。
 /// 玩家瞄準金屬時，幅度與頻率都大幅降低，避免影響瞄準。
-/// </summary>
+/// 
 [DefaultExecutionOrder(1000)]
 public class ScreenShake : MonoBehaviour
 {

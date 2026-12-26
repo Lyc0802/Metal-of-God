@@ -9,9 +9,9 @@ public enum EnemyActionType
     Brass
 }
 
-/// <summary>
+/// 
 /// 共用的敵人生命、金屬狀態與反應事件；AI 狀態由個別敵人腳本維護。
-/// </summary>
+/// 
 public class Enemy : MonoBehaviour, IMetalAbilityStatus
 {
     public static readonly HashSet<Enemy> ActiveEnemies = new HashSet<Enemy>();

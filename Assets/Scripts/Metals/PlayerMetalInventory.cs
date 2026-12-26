@@ -15,11 +15,11 @@ public enum MetalType
     All
 }
 
-/// <summary>
+/// 
 /// 單一金屬的開關、剩餘量與容量；Clamp 用於維持有效範圍。
 /// IsUnlocked：玩家是否已經解鎖這種金屬（關卡開頭的酒瓶解鎖）；沒解鎖就不能燃燒。
 /// IsEnabled ：是否正在燃燒（中鍵輪盤切換的就是它）。
-/// </summary>
+/// 
 [Serializable]
 public class MetalReserve
 {
@@ -38,9 +38,9 @@ public class MetalReserve
     }
 }
 
-/// <summary>
+/// 
 /// 保存玩家金屬存量與開關，並提供所有能力共用的使用狀態查詢。
-/// </summary>
+/// 
 public class PlayerMetalInventory : MonoBehaviour, IMetalAbilityStatus
 {
     public MetalReserve[] Metals = CreateDefaults();
@@ -165,7 +165,7 @@ public class PlayerMetalInventory : MonoBehaviour, IMetalAbilityStatus
         return reserve != null && reserve.IsUnlocked;
     }
 
-    /// <summary>解鎖並把存量補到至少 fill（0–1，佔容量的比例）。酒瓶用。</summary>
+    /// 解鎖並把存量補到至少 fill（0–1，佔容量的比例）。酒瓶用。
     public void Unlock(MetalType type, float fill = 1f)
     {
         var reserve = Get(type);

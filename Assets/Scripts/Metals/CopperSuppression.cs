@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>
+/// 
 /// 以所有啟用中的 Copper 範圍聯集，遮蔽角色的 Bronze 能力訊號。
-/// </summary>
+/// 
 [DisallowMultipleComponent]
 public sealed class CopperSuppression : MonoBehaviour
 {

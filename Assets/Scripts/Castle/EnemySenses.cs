@@ -1,13 +1,13 @@
 using UnityEngine;
 using UnityEngine.AI;
 
-/// <summary>
+/// 
 /// 敵人的感知（只負責「接收」刺激，懷疑值的累積與反應都在 EnemySuspicion）：
 /// - 聽覺：金屬撞擊、吊燈砸落等聲響交給 EnemySuspicion（依距離 / 響度增加懷疑值）；埋伏者只有聲響很近才會被吵醒。
 /// - 警報：同伴發現玩家大喊時，附近的敵人把喊叫位置當成懷疑目標。
 /// - 光線：玩家站在黑暗中時，敵人的視覺偵測範圍縮小；站在火光下則完整。
 /// - 自己走路撞到道具也會發出聲響（其他敵人聽得到，自己聽不到）。
-/// </summary>
+/// 
 [RequireComponent(typeof(Enemy), typeof(EnemySuspicion))]
 public class EnemySenses : MonoBehaviour
 {

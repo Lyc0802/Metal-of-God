@@ -1,8 +1,8 @@
 using UnityEngine;
 
-/// <summary>
+/// 
 /// 把玩家選取敵人時的輸入轉成 Zinc 或 Brass Action；反應由敵人決定。
-/// </summary>
+/// 
 [RequireComponent(typeof(PlayerMetalInventory), typeof(PlayerMetalSelector))]
 public class PlayerEnemyManipulator : MonoBehaviour
 {

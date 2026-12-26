@@ -2,9 +2,9 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 // Preview-only controls. Does not replace or modify the gameplay Player controller.
-/// <summary>
+/// 
 /// 既有預覽場景的動畫操作元件；正式遊戲使用 PlayerCharacterAnimation。
-/// </summary>
+/// 
 public sealed class AssassinAnimationPreview : MonoBehaviour
 {
     public Animator Character;

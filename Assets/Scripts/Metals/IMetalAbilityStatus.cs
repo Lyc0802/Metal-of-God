@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>
+/// 
 /// Player 與 Enemy 共用的金屬訊號查詢契約。
-/// </summary>
+/// 
 public interface IMetalAbilityStatus
 {
     Transform MetalOwner { get; }
@@ -17,17 +17,17 @@ public interface IMetalAbilityStatus
 }
 
 // Detection providers report a signal; the AI retains ownership of its state.
-/// <summary>
+/// 
 /// 能力偵測只回報能否感知目標，讓敵人 AI 自行決定後續行為。
-/// </summary>
+/// 
 public interface IEnemyDetectionSource
 {
     bool CanDetect(IMetalAbilityStatus target);
 }
 
-/// <summary>
+/// 
 /// 維護啟用角色的訊號登錄，並確保角色具備 Copper/Bronze 共用服務。
-/// </summary>
+/// 
 public static class MetalAbilitySignals
 {
     private static readonly HashSet<IMetalAbilityStatus> actors = new HashSet<IMetalAbilityStatus>();

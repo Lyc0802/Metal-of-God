@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>Attach to a floor with a Collider. Supports solid floors and trigger areas.</summary>
+/// Attach to a floor with a Collider. Supports solid floors and trigger areas.
 public abstract class BaseFloorEffect : MonoBehaviour
 {
     private readonly Dictionary<Collider, PlayerMovement> contacts = new Dictionary<Collider, PlayerMovement>();

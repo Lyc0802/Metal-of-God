@@ -2,13 +2,13 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-/// <summary>
+/// 
 /// 遠距離敵人不繪製。城堡裡沒有遮擋剔除（場景物件都不是 Static），攝影機朝長走廊看過去時，
 /// 視錐內所有敵人（每個約 2 萬～4 萬面、幾十個蒙皮網格）全都會被送去繪製，佔了整個場景可見面數的八成。
 /// 這裡每 0.25 秒檢查一次：離攝影機太遠就把該敵人的 Renderer 關掉，走近再打開。
 /// 只動 Renderer：AI、碰撞、動畫、聲音完全不受影響（敵人在遠處照樣會看到你、追你）。
 /// 不需要在場景裡放任何東西，遊戲啟動時會自己建立；Boss 不會被隱藏。
-/// </summary>
+/// 
 public class EnemyRenderCuller : MonoBehaviour
 {
     [Tooltip("超過這個距離（公尺）就不繪製。要比敵人的偵測 / 射擊距離（最遠約 26）大。")]

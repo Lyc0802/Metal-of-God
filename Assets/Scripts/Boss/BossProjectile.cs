@@ -2,13 +2,13 @@ using UnityEngine;
 
 public enum BossProjectileKind
 {
-    /// <summary>帶有 MetalDisplayer，可被 Iron 拉 / Steel 推。</summary>
+    /// 帶有 MetalDisplayer，可被 Iron 拉 / Steel 推。
     Metal,
-    /// <summary>沒有 MetalDisplayer（石頭、木頭等），無法被選取或推拉。</summary>
+    /// 沒有 MetalDisplayer（石頭、木頭等），無法被選取或推拉。
     NonMetal
 }
 
-/// <summary>Boss 攻擊共用的玩家傷害與擊退。</summary>
+/// Boss 攻擊共用的玩家傷害與擊退。
 public static class BossHit
 {
     public static void DamageAndKnockback(PlayerHealth player, float damage, Vector3 direction, float speed, float up)
@@ -54,9 +54,9 @@ public static class BossHit
     }
 }
 
-/// <summary>
+/// 
 /// Boss 發射的投射物。命中玩家造成傷害與擊退；被玩家推拉過的金屬投射物擊中 Boss 時反過來傷害 Boss。
-/// </summary>
+/// 
 [RequireComponent(typeof(Rigidbody))]
 public class BossProjectile : MonoBehaviour
 {
@@ -121,7 +121,7 @@ public class BossProjectile : MonoBehaviour
         }
     }
 
-    /// <summary>發射。gravity=false 表示直線飛行，撞到牆或其他物體後才開始下墜。</summary>
+    /// 發射。gravity=false 表示直線飛行，撞到牆或其他物體後才開始下墜。
     public void Launch(Vector3 velocity, Collider[] ignore = null, bool gravity = false)
     {
         if (!body)
@@ -153,28 +153,28 @@ public class BossProjectile : MonoBehaviour
 
     private int groundBouncesLeft;
 
-    /// <summary>接下來前 count 次碰到地面時反彈（而不是消失）。</summary>
+    /// 接下來前 count 次碰到地面時反彈（而不是消失）。
     public void AllowGroundBounces(int count)
     {
         groundBouncesLeft = Mathf.Max(0, count);
     }
 
-    /// <summary>接下來 seconds 秒內，碰到地面不會消失（奪回 / 重新射出金屬時使用）。</summary>
+    /// 接下來 seconds 秒內，碰到地面不會消失（奪回 / 重新射出金屬時使用）。
     public void SuppressGroundVanish(float seconds)
     {
         groundArmTime = Time.time + seconds;
     }
 
-    /// <summary>是否正被玩家推拉驅動。</summary>
+    /// 是否正被玩家推拉驅動。
     public bool IsDrivenByPlayer => IsDriven();
 
     private bool takenByPlayer;
     private static PlayerMetalManipulator cachedManipulator;
 
-    /// <summary>
+    /// 
     /// 玩家曾對這顆金屬發動推 / 拉（含訊號飛行中、已鎖定、被驅動）後永遠為 true：
     /// Boss 會主動移動金屬的技能（射出、奪回、重新射出）從此不再控制它。
-    /// </summary>
+    /// 
     public bool IsPlayerControlled
     {
         get

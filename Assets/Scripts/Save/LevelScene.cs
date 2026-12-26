@@ -1,6 +1,6 @@
 using UnityEngine;
 
-/// <summary>
+/// 
 /// 每個遊玩場景放一個（空物件掛上即可）。進場時決定玩家的狀態從哪裡來，並在一關的開頭存檔：
 ///
 ///   1. 從上一個場景走過來（LevelExitTrigger / SceneLoadTrigger）、主選單的新遊戲／繼續
@@ -13,7 +13,7 @@ using UnityEngine;
 ///        → 用下面的「測試用狀態」，不存檔，不會蓋掉真正的存檔
 ///
 /// 沒有放 LevelScene 的場景（例如測試場景）完全不受影響：金屬維持 Player prefab 的預設（全部解鎖）。
-/// </summary>
+/// 
 public class LevelScene : MonoBehaviour
 {
     [Tooltip("這個場景是一關的開頭：從上一關進來時補滿血並存檔。\n" +
@@ -87,10 +87,10 @@ public class LevelScene : MonoBehaviour
         return d;
     }
 
-    /// <summary>
+    /// 
     /// 換場景前呼叫：把玩家現在的狀態帶到 nextScene。
     /// LevelExitTrigger 會自動呼叫；其他換場景的程式（例如 SceneLoadTrigger）也要在 LoadScene 前呼叫。
-    /// </summary>
+    /// 
     public static void CarryCurrentStateTo(string nextScene)
     {
         var player = GameObject.FindGameObjectWithTag("Player");

@@ -3,15 +3,15 @@ using UnityEngine.AI;
 
 public enum SuspicionState
 {
-    /// <summary>沒有警覺：照常巡邏 / 閒晃。</summary>
+    /// 沒有警覺：照常巡邏 / 閒晃。
     Calm,
-    /// <summary>懷疑值超過第一個標準：前往懷疑目標（聲響位置 / 最後看到玩家的位置）調查。</summary>
+    /// 懷疑值超過第一個標準：前往懷疑目標（聲響位置 / 最後看到玩家的位置）調查。
     Investigating,
-    /// <summary>懷疑值超過第二個標準，而且目標是玩家：發動攻擊。</summary>
+    /// 懷疑值超過第二個標準，而且目標是玩家：發動攻擊。
     Aggressive
 }
 
-/// <summary>
+/// 
 /// 敵人的「懷疑值」與「懷疑目標」。
 /// - 聽到聲響：懷疑目標改成聲響位置，懷疑值依聲響大小 / 距離上升；超過 InvestigateThreshold 就前往調查，
 ///   到了之後沒發現東西，懷疑值隨時間下降，降到 InvestigateExit 以下就回去巡邏。
@@ -20,7 +20,7 @@ public enum SuspicionState
 ///   追著玩家時（懷疑值還高於 RetargetBelow）不會被其他聲響轉移目標。
 /// - 玩家的 Zinc 直接增加懷疑值、Brass 直接降低懷疑值（取代原本的「激怒 / 冷靜」計時效果）。
 /// 實際的移動 / 戰鬥仍由 TestEnemy / EnemyShooter 執行，它們只看 IsAggressive 與 ChasePoint。
-/// </summary>
+/// 
 [RequireComponent(typeof(Enemy))]
 public class EnemySuspicion : MonoBehaviour
 {
@@ -95,11 +95,11 @@ public class EnemySuspicion : MonoBehaviour
     public Vector3 TargetPosition { get; private set; }
     public bool IsAggressive => State == SuspicionState.Aggressive;
     public bool IsInvestigating => State == SuspicionState.Investigating;
-    /// <summary>此刻親眼看到玩家（或被金屬感應偵測到）。</summary>
+    /// 此刻親眼看到玩家（或被金屬感應偵測到）。
     public bool SeesPlayer { get; private set; }
-    /// <summary>追擊時要走向的位置：看得到玩家就是玩家，看不到就是最後看到玩家的位置。</summary>
+    /// 追擊時要走向的位置：看得到玩家就是玩家，看不到就是最後看到玩家的位置。
     public Vector3 ChasePoint => HasTarget ? TargetPosition : transform.position;
-    /// <summary>剛被 Zinc / Brass 影響（給 UI 顯示用）。</summary>
+    /// 剛被 Zinc / Brass 影響（給 UI 顯示用）。
     public bool RecentlyZinced => Time.time - lastZinc < 1.5f;
     public bool RecentlyBrassed => Time.time - lastBrass < 1.5f;
 
@@ -152,7 +152,7 @@ public class EnemySuspicion : MonoBehaviour
 
     // ── 外部介面 ─────────────────────────────────────────────
 
-    /// <summary>聽到聲響（EnemySenses 傳進來，audibleRange 已含聽覺倍率）。</summary>
+    /// 聽到聲響（EnemySenses 傳進來，audibleRange 已含聽覺倍率）。
     public void Hear(Vector3 position, float audibleRange, float loudness)
     {
         if (!CanReact || audibleRange <= 0)
@@ -176,7 +176,7 @@ public class EnemySuspicion : MonoBehaviour
         Stimulate(position, gain);
     }
 
-    /// <summary>同伴大喊：把喊叫者的位置當成懷疑目標。</summary>
+    /// 同伴大喊：把喊叫者的位置當成懷疑目標。
     public void HearShout(Vector3 position)
     {
         if (CanReact)
@@ -185,7 +185,7 @@ public class EnemySuspicion : MonoBehaviour
         }
     }
 
-    /// <summary>被打到 / 被伏擊喚醒：立刻知道玩家在哪，進入攻擊。</summary>
+    /// 被打到 / 被伏擊喚醒：立刻知道玩家在哪，進入攻擊。
     public void Provoke()
     {
         if (!FindPlayer() || enemy.IsDead)
@@ -198,7 +198,7 @@ public class EnemySuspicion : MonoBehaviour
         lastSeen = Time.time;
     }
 
-    /// <summary>玩家的 Zinc：增加懷疑值。沒有懷疑目標時，目標會是玩家目前的位置。</summary>
+    /// 玩家的 Zinc：增加懷疑值。沒有懷疑目標時，目標會是玩家目前的位置。
     public bool Zinc()
     {
         if (!CanReact || !FindPlayer())
@@ -217,7 +217,7 @@ public class EnemySuspicion : MonoBehaviour
         return true;
     }
 
-    /// <summary>玩家的 Brass：降低懷疑值，並讓敵人短時間內比較難再起疑。</summary>
+    /// 玩家的 Brass：降低懷疑值，並讓敵人短時間內比較難再起疑。
     public bool Brass()
     {
         if (!CanReact || (!HasTarget && Level <= 0))
@@ -231,7 +231,7 @@ public class EnemySuspicion : MonoBehaviour
         return true;
     }
 
-    /// <summary>目標是玩家時：看到玩家 → 目標一律改成玩家。一般聲響 / 警報：依規則決定要不要轉移目標。</summary>
+    /// 目標是玩家時：看到玩家 → 目標一律改成玩家。一般聲響 / 警報：依規則決定要不要轉移目標。
     private void Stimulate(Vector3 position, float gain)
     {
         if (!HasTarget)
@@ -263,7 +263,7 @@ public class EnemySuspicion : MonoBehaviour
         }
     }
 
-    /// <summary>聲響造成的懷疑值：加上 gain，但單靠聲響最多推到 NoiseLevelCap（已經比它高的不會被拉低）。</summary>
+    /// 聲響造成的懷疑值：加上 gain，但單靠聲響最多推到 NoiseLevelCap（已經比它高的不會被拉低）。
     private float NoiseRaise(float gain)
     {
         float raised = Mathf.Min(100, Level + gain);

@@ -1,8 +1,8 @@
 using UnityEngine;
 
-/// <summary>
+/// 
 /// 處理 Iron 拉與 Steel 推的物理作用、重量差異及釋放後的慣性。
-/// </summary>
+/// 
 [RequireComponent(typeof(Rigidbody), typeof(PlayerMetalInventory), typeof(PlayerMovement))]
 public class PlayerMetalManipulator : MonoBehaviour
 {
@@ -27,12 +27,12 @@ public class PlayerMetalManipulator : MonoBehaviour
     public float WallTurnDistance = 5;
     private float wallTurnVelocity;
     public bool IsLocked { get; private set; }
-    /// <summary>拉到抵達點、正停在目標表面上（例如黏在牆上）。</summary>
+    /// 拉到抵達點、正停在目標表面上（例如黏在牆上）。
     public bool IsHoldingSurface { get; private set; }
-    /// <summary>
+    /// 
     /// 鎖定瞬間決定的牆面轉身方向（+1 = 向右 / 順時針，-1 = 向左，0 = 不確定時走最短路徑）。
     /// 接近 180° 時最短路徑不唯一，固定方向才能讓轉身與伸手的那隻手一致。
-    /// </summary>
+    /// 
     public float PlannedWallTurnSign { get; private set; }
     public bool IsPull { get; private set; }
     public MetalSurface Target { get; private set; }
@@ -41,7 +41,7 @@ public class PlayerMetalManipulator : MonoBehaviour
     [Tooltip("推 / 拉的線特效播放時間（秒）。只是視覺回饋，施力不會等它。")]
     [Min(.01f)]
     public float PulseVisualTime = .08f;
-    /// <summary>發出推 / 拉時觸發：目標、是否為拉、線特效播放時間（秒）。施力與此事件同時開始。</summary>
+    /// 發出推 / 拉時觸發：目標、是否為拉、線特效播放時間（秒）。施力與此事件同時開始。
     public event System.Action<MetalSurface, bool, float> Fired;
 
     [Header("Carry & Launch")]
@@ -53,9 +53,9 @@ public class PlayerMetalManipulator : MonoBehaviour
     public float CarryHoldTime = .2f;
     [Min(0)]
     public float LaunchSpeed = 38;
-    /// <summary>瞄準用的相機（由 PlayerController 每幀設定）；沒設定就用主相機。</summary>
+    /// 瞄準用的相機（由 PlayerController 每幀設定）；沒設定就用主相機。
     public Camera AimCamera;
-    /// <summary>累計射出次數（給動畫 / 音效判斷是否剛射出）。</summary>
+    /// 累計射出次數（給動畫 / 音效判斷是否剛射出）。
     public int LaunchCount { get; private set; }
     public event System.Action<Rigidbody> Launched;
 
@@ -65,7 +65,7 @@ public class PlayerMetalManipulator : MonoBehaviour
     private Rigidbody carriedBody;
     private bool carryIgnoring;
 
-    /// <summary>攜帶時物體懸浮的世界座標：玩家右肩上方，隨鏡頭水平朝向轉動。</summary>
+    /// 攜帶時物體懸浮的世界座標：玩家右肩上方，隨鏡頭水平朝向轉動。
     public Vector3 CarryPoint
     {
         get
@@ -80,7 +80,7 @@ public class PlayerMetalManipulator : MonoBehaviour
         }
     }
 
-    /// <summary>攜帶期間忽略物體與玩家自己的碰撞（它懸浮在肩上、射出時也從那裡出發，不該撞到玩家）。</summary>
+    /// 攜帶期間忽略物體與玩家自己的碰撞（它懸浮在肩上、射出時也從那裡出發，不該撞到玩家）。
     private void SetCarryCollisionIgnored(Rigidbody metalBody, bool ignored)
     {
         if (ignored == carryIgnoring && carriedBody == metalBody)
@@ -119,7 +119,7 @@ public class PlayerMetalManipulator : MonoBehaviour
         carryIgnoring = ignored;
         carriedBody = ignored ? metalBody : null;
     }
-    /// <summary>按住右鍵拉著輕金屬、並且它已經貼在身上一段時間：可以用推（滾輪向前）把它射出去。</summary>
+    /// 按住右鍵拉著輕金屬、並且它已經貼在身上一段時間：可以用推（滾輪向前）把它射出去。
     public bool IsCarrying => IsLocked && IsPull && Target.Valid && carryTime >= CarryHoldTime && Target.Metal.weight < Weight;
 
     private Rigidbody body;
@@ -186,7 +186,7 @@ public class PlayerMetalManipulator : MonoBehaviour
             : (surface.Point - body.worldCenterOfMass).sqrMagnitude <= 30f * 30f;
     }
 
-    /// <summary>從 from 朝準心瞄準點的方向（準心射線打到的第一個東西；忽略玩家自己與被攜帶的金屬）。</summary>
+    /// 從 from 朝準心瞄準點的方向（準心射線打到的第一個東西；忽略玩家自己與被攜帶的金屬）。
     public Vector3 AimDirection(Vector3 from)
     {
         var cam = AimCamera ? AimCamera : Camera.main;
@@ -306,13 +306,13 @@ public class PlayerMetalManipulator : MonoBehaviour
         return direction * speed;
     }
 
-    /// <summary>
+    /// 
     /// 鎖定的拉力會移動玩家（金屬比玩家重）。只有這種情況下，接近牆面時玩家會轉身背對牆。
-    /// </summary>
+    /// 
     public bool MovesPlayer => IsLocked && Target.Valid && Target.Metal.weight > Weight
         && !Mathf.Approximately(Weight, Target.Metal.weight);
 
-    /// <summary>接近牆面時要轉向的朝向：沿目標表面法線朝外。</summary>
+    /// 接近牆面時要轉向的朝向：沿目標表面法線朝外。
     public Quaternion WallFacingRotation
     {
         get
@@ -323,10 +323,10 @@ public class PlayerMetalManipulator : MonoBehaviour
         }
     }
 
-    /// <summary>
+    /// 
     /// 以目前身體朝向計算，接近牆面時的轉身方向（水平角度，正 = 向右 / 順時針）。
     /// 與 TickPhysics 的 RotateTowards 使用同一個目標朝向（取最短路徑）。
-    /// </summary>
+    /// 
     public float WallTurnYaw
     {
         get

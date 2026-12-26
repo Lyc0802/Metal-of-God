@@ -3,7 +3,7 @@ using System.IO;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-/// <summary>
+/// 
 /// 存檔系統：只在「一關的開頭」寫進硬碟，關卡中途不存。
 ///
 ///   硬碟存檔（save.json）：最後一次進入某一關開頭時的狀態。繼續遊戲 = 回到那一關的開頭。
@@ -13,7 +13,7 @@ using UnityEngine.SceneManagement;
 ///
 /// 每個遊玩場景放一個 LevelScene，由它在進場時決定要用哪一份狀態、要不要寫硬碟。
 /// 主選單之後可以呼叫 NewGame / Continue / HasSave。
-/// </summary>
+/// 
 public static class SaveSystem
 {
     const string FileName = "save.json";

@@ -2,10 +2,10 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>
+/// 
 /// 一份存檔／一個場景進場時的玩家狀態：在哪個場景、選的角色、血量、每種金屬有沒有解鎖與存量。
 /// 用 JsonUtility 存成 JSON。金屬種類存成名稱字串（"Iron"…），以後 MetalType 調整順序也讀得回來。
-/// </summary>
+/// 
 [Serializable]
 public class SaveData
 {

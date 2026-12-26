@@ -1,10 +1,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>
+/// 
 /// 可被推拉的金屬道具（金幣袋、武器、盾牌、鐵桶、吊燈…）。
 /// 撞到東西會發出聲響（吸引敵人過來查看，Tin 也看得到方向）；被玩家推拉過（或剛被砸下）時撞到敵人會造成傷害與擊退。
-/// </summary>
+/// 
 [RequireComponent(typeof(Rigidbody))]
 public class LooseMetalProp : MonoBehaviour
 {
@@ -45,7 +45,7 @@ public class LooseMetalProp : MonoBehaviour
     private readonly Dictionary<Enemy, float> nextHit = new Dictionary<Enemy, float>();
     private static AudioClip clangClip;
 
-    /// <summary>被敵人走路撞到（NavMeshAgent 不會產生真正的碰撞速度）：發出撞擊聲並傳播給其他敵人。</summary>
+    /// 被敵人走路撞到（NavMeshAgent 不會產生真正的碰撞速度）：發出撞擊聲並傳播給其他敵人。
     private PlayerMetalManipulator manipulator;
     private MetalDisplayer metalDisplayer;
 
@@ -67,7 +67,7 @@ public class LooseMetalProp : MonoBehaviour
         }
     }
 
-    /// <summary>正被玩家攜帶（懸浮在肩上）。</summary>
+    /// 正被玩家攜帶（懸浮在肩上）。
     public bool IsCarried => IsHeldByPlayer && manipulator.IsCarrying;
 
     private float nextBumpNoise;
@@ -89,13 +89,13 @@ public class LooseMetalProp : MonoBehaviour
     private float thrownUntil, hurledUntil;
     private bool hurled;
 
-    /// <summary>被玩家攜帶後投擲出去：接下來這段時間內命中敵人享有 ThrownDamageMultiplier 傷害加成。</summary>
+    /// 被玩家攜帶後投擲出去：接下來這段時間內命中敵人享有 ThrownDamageMultiplier 傷害加成。
     public void MarkThrown(float seconds = 4f)
     {
         thrownUntil = Time.time + seconds;
     }
 
-    /// <summary>敵人的金屬能力：把道具往上浮空（關掉重力）並懸停在指定高度，準備砸向玩家。</summary>
+    /// 敵人的金屬能力：把道具往上浮空（關掉重力）並懸停在指定高度，準備砸向玩家。
     [Tooltip("刀、劍這類長條形的道具：被敵人浮空 / 砸出去時，長軸（+Z）永遠對準前進方向。")]
     public bool AlignToTravel;
     private WallBlade wallBlade;
@@ -112,7 +112,7 @@ public class LooseMetalProp : MonoBehaviour
         return wallBlade;
     }
 
-    /// <summary>aim：浮空時，長條形道具的刀尖對準這個點（玩家），之後砸出去的方向就是這個方向。</summary>
+    /// aim：浮空時，長條形道具的刀尖對準這個點（玩家），之後砸出去的方向就是這個方向。
     public void LevitateStep(float targetY, Vector3? aim = null)
     {
         if (!body)
@@ -140,7 +140,7 @@ public class LooseMetalProp : MonoBehaviour
         }
     }
 
-    /// <summary>浮空被取消（蓄力被打斷）：還給道具重力。</summary>
+    /// 浮空被取消（蓄力被打斷）：還給道具重力。
     public void EndLevitate()
     {
         if (body && !hurled)
@@ -153,7 +153,7 @@ public class LooseMetalProp : MonoBehaviour
         }
     }
 
-    /// <summary>直接以指定速度砸出去：飛行中不受重力（直線），撞到任何東西或過了幾秒才恢復重力。</summary>
+    /// 直接以指定速度砸出去：飛行中不受重力（直線），撞到任何東西或過了幾秒才恢復重力。
     public void Hurl(Vector3 velocity, float maxSeconds = 4f)
     {
         if (!body)
@@ -188,14 +188,14 @@ public class LooseMetalProp : MonoBehaviour
         }
     }
 
-    /// <summary>重新計算「剛開始有殺傷力」的寬限時間（玩家把攜帶的道具射出去時用，避免剛離手就撞到自己）。</summary>
+    /// 重新計算「剛開始有殺傷力」的寬限時間（玩家把攜帶的道具射出去時用，避免剛離手就撞到自己）。
     public void ResetPlayerGrace()
     {
         lethalSince = Time.time;
         nextPlayerHit = Mathf.Max(nextPlayerHit, Time.time);
     }
 
-    /// <summary>場景上所有可被推拉的道具（敵人的金屬能力用它找可以推的東西）。</summary>
+    /// 場景上所有可被推拉的道具（敵人的金屬能力用它找可以推的東西）。
     public static readonly List<LooseMetalProp> All = new List<LooseMetalProp>();
     private float enemyThrownUntil;
 
@@ -215,7 +215,7 @@ public class LooseMetalProp : MonoBehaviour
         All.Remove(this);
     }
 
-    /// <summary>被砸下（不是被玩家推拉）時，在這段時間內也算有殺傷力。enemyThrown：敵人推出來的，只會傷到玩家（不傷敵人）。</summary>
+    /// 被砸下（不是被玩家推拉）時，在這段時間內也算有殺傷力。enemyThrown：敵人推出來的，只會傷到玩家（不傷敵人）。
     public void Arm(float seconds, bool enemyThrown = false)
     {
         armedUntil = Mathf.Max(armedUntil, Time.time + seconds);
@@ -225,10 +225,10 @@ public class LooseMetalProp : MonoBehaviour
         }
     }
 
-    /// <summary>目前是敵人用能力砸出來的（還沒被玩家接手推拉）。</summary>
+    /// 目前是敵人用能力砸出來的（還沒被玩家接手推拉）。
     public bool IsEnemyThrown => Time.time < enemyThrownUntil && !HarmsEnemies;
 
-    /// <summary>敵人推出來的道具飛行中不會傷到敵人；但被玩家推拉過（推回去）就會。</summary>
+    /// 敵人推出來的道具飛行中不會傷到敵人；但被玩家推拉過（推回去）就會。
     private bool HarmsEnemies
     {
         get
@@ -388,7 +388,7 @@ public class LooseMetalProp : MonoBehaviour
         }
     }
 
-    /// <summary>飛行方向與敵人面向大致相同 = 從背後打中他。</summary>
+    /// 飛行方向與敵人面向大致相同 = 從背後打中他。
     private bool IsBackstab(Enemy enemy)
     {
         if (BackstabMultiplier <= 1)
@@ -403,7 +403,7 @@ public class LooseMetalProp : MonoBehaviour
         return flight.sqrMagnitude > .25f && facing.sqrMagnitude > .01f && Vector3.Dot(flight.normalized, facing.normalized) > .25f;
     }
 
-    /// <summary>玩家用能力推拉的物體不會傷到玩家自己（只有敵人推出來的、或砸落的吊燈才會）。</summary>
+    /// 玩家用能力推拉的物體不會傷到玩家自己（只有敵人推出來的、或砸落的吊燈才會）。
     private bool HarmsPlayer
     {
         get
@@ -549,7 +549,7 @@ public class LooseMetalProp : MonoBehaviour
         clangTimes.Clear();
     }
 
-    /// <summary>程式合成的金屬撞擊聲：幾個不和諧的正弦波 + 開頭的一小段雜訊，指數衰減。</summary>
+    /// 程式合成的金屬撞擊聲：幾個不和諧的正弦波 + 開頭的一小段雜訊，指數衰減。
     private static AudioClip MakeClang()
     {
         const int rate = 22050;

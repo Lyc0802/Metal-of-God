@@ -4,17 +4,17 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
-/// <summary>
+/// 
 /// 城堡的貼圖材質（Poly Haven CC0，放在 Assets/Castle/Textures）：
 /// - TexMat：建立 URP Lit 材質（Diffuse + 法線 + AO + 由 Roughness 轉出的 Smoothness 遮罩）。
 /// - TiledCube：Unity 內建方塊的 UV 每一面都是 0~1，牆越大貼圖被拉得越糊；
 ///   這裡替每個方塊產生「以公尺為單位」的 UV（貼圖密度固定），而且軸向對齊的方塊用世界座標當 UV，相鄰的牆 / 地板紋路會連續、沒有接縫。
-/// </summary>
+/// 
 public static partial class CastleEntranceBuilder
 {
     private const string TextureRoot = "Assets/Castle/Textures";
 
-    /// <summary>材質名稱 → 貼圖每一張涵蓋的公尺數。</summary>
+    /// 材質名稱 → 貼圖每一張涵蓋的公尺數。
     private static readonly Dictionary<string, float> TileMeters = new Dictionary<string, float>
     {
         { "CastleStone", 4f },
@@ -68,7 +68,7 @@ public static partial class CastleEntranceBuilder
         }
     }
 
-    /// <summary>用 Roughness 轉出 URP Lit 要的遮罩圖：R = 金屬度（整張固定）、A = Smoothness (1 - Roughness)。</summary>
+    /// 用 Roughness 轉出 URP Lit 要的遮罩圖：R = 金屬度（整張固定）、A = Smoothness (1 - Roughness)。
     private static Texture2D BuildMask(string id, float metallic)
     {
         string dir = TextureRoot + "/" + id;
@@ -102,7 +102,7 @@ public static partial class CastleEntranceBuilder
         return AssetDatabase.LoadAssetAtPath<Texture2D>(maskPath);
     }
 
-    /// <summary>建立（或更新）一個貼圖材質。smoothness 是遮罩的倍率；tint 用來把整體壓暗 / 調色，配合陰暗的氣氛。</summary>
+    /// 建立（或更新）一個貼圖材質。smoothness 是遮罩的倍率；tint 用來把整體壓暗 / 調色，配合陰暗的氣氛。
     private static Material TexMat(string name, string id, Color tint, float smoothness, float metallic)
     {
         string dir = TextureRoot + "/" + id;
@@ -148,10 +148,10 @@ public static partial class CastleEntranceBuilder
 
     // ------------------------------------------------------------------ tiled cube mesh
 
-    /// <summary>
+    /// 
     /// 單位方塊（-0.5~0.5）的網格，UV 以公尺計（每 tile 公尺一張貼圖）。
     /// worldUV：軸向對齊、沒有旋轉的方塊用世界座標當 UV，紋路跨物件連續；否則用物件本身座標再加一點偏移，避免每個方塊都長一樣。
-    /// </summary>
+    /// 
     private static Mesh TiledCube(Vector3 center, Vector3 size, bool worldUV, float tile)
     {
         var vertices = new List<Vector3>(24);
@@ -189,7 +189,7 @@ public static partial class CastleEntranceBuilder
         return mesh;
     }
 
-    /// <summary>如果這個材質有貼圖，就把方塊換成公尺 UV 的網格（center / size 是世界座標與縮放）。</summary>
+    /// 如果這個材質有貼圖，就把方塊換成公尺 UV 的網格（center / size 是世界座標與縮放）。
     private static void ApplyTiledUV(GameObject go, Material material, Vector3 center, Vector3 size, bool axisAligned)
     {
         float tile = TileOf(material);
@@ -202,9 +202,9 @@ public static partial class CastleEntranceBuilder
         filter.sharedMesh = TiledCube(center, size, axisAligned, tile);
     }
 
-    /// <summary>
+    /// 
     /// 圓柱（大圓盤地板 / 天花板）：上下兩個圓面用世界座標的 XZ 當 UV（貼圖密度固定），側面依圓周與高度（公尺）換算。
-    /// </summary>
+    /// 
     private static Mesh TiledCylinder(Mesh source, Transform t, float tile)
     {
         var mesh = Object.Instantiate(source);

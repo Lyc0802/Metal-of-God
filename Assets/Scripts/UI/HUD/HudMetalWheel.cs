@@ -1,6 +1,6 @@
 using UnityEngine;
 
-/// <summary>
+/// 
 /// 遊玩時畫面右下角的小金屬輪盤（2D，只負責顯示，不能操作；選金屬用中鍵的 MetalBurningWheel）。
 ///   - 中央是「胃」：深色底 + 兩圈歪扭的輪廓
 ///   - 外圈 8 個扇形，順序與顏色跟中鍵輪盤相同（MetalInfo）；扇形由內往外填色 = 存量
@@ -9,7 +9,7 @@ using UnityEngine;
 /// 資料只讀 MetalReserves（amount / burning），和中鍵輪盤看的是同一份。
 /// 中鍵輪盤是 3D 的（WheelConstruction，用專用的 Overlay 攝影機拍），同時只能有一個，
 /// 所以 HUD 的小輪盤改用 RingSectorGraphic 畫的 2D 版本。
-/// </summary>
+/// 
 public class HudMetalWheel : MonoBehaviour
 {
     public MetalReserves reserves;

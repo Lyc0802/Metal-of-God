@@ -1,14 +1,14 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>
+/// 
 /// 燃燒鐵或鋼時：從玩家胸口拉出藍線，指向視野範圍內每個金屬物件（組員的 MetalDisplayer）。
 ///   「視野範圍內」= 距離不超過 range，而且在鏡頭畫面裡
 ///   顏色：比玩家重（或固定不動）→ 深藍；比玩家輕 → 淺藍；正在瞄準或推拉中的那條 → 接近白色、變粗
 ///   粗細：越重越粗、越遠越細，並微微閃爍
 /// 只在瞄準（按住右鍵）或推拉進行中顯示，平常不畫線。
 /// 只負責畫線；金屬清單、重量、瞄準目標都讀組員的程式。由 TargetingSetup 加到 Player 上。
-/// </summary>
+/// 
 public class IronSteelSight : MonoBehaviour
 {
     [Tooltip("線的起點；留空會自動找胸口的骨頭")]

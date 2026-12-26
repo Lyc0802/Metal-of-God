@@ -1,8 +1,8 @@
 using UnityEngine;
 
-/// <summary>
+/// 
 /// 將 Pewter 的啟用狀態轉成移動、跳躍、力量與重量倍率。
-/// </summary>
+/// 
 [RequireComponent(typeof(PlayerMetalInventory), typeof(PlayerHealth))]
 public class PlayerPewterAbility : MonoBehaviour
 {

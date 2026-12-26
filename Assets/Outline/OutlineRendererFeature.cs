@@ -5,9 +5,9 @@ using UnityEngine.Rendering.Universal;
 
 namespace SimpleOutline
 {
-    /// <summary>
+    /// 
     /// 分開繪製一般金屬 Outline 與 Bronze 穿牆 Outline，避免互相覆寫顯示狀態。
-    /// </summary>
+    /// 
     public sealed class OutlineRendererFeature : ScriptableRendererFeature
     {
         [SerializeField]

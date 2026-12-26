@@ -4,9 +4,9 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using System.Collections.Generic;
 
-/// <summary>
+/// 
 /// 協調玩家輸入與目標選取；鏡頭、移動及攻擊由各自元件執行。
-/// </summary>
+/// 
 [RequireComponent(typeof(PlayerMovement), typeof(PlayerMetalInventory), typeof(PlayerMetalSelector))]
 [RequireComponent(typeof(PlayerMetalManipulator), typeof(MetalTargetIndicator))]
 [RequireComponent(typeof(PlayerHealth), typeof(PlayerTargetLockOn), typeof(PlayerCombat))]
@@ -156,7 +156,7 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    /// <summary>被擊中時中斷專注：結束金屬瞄準 / 推拉，必須放開右鍵再重新按下才能再次瞄準。</summary>
+    /// 被擊中時中斷專注：結束金屬瞄準 / 推拉，必須放開右鍵再重新按下才能再次瞄準。
     private void OnDamaged(float damage)
     {
         if (abilityHeld || IsSelectingMetal || (manipulator && manipulator.IsLocked))

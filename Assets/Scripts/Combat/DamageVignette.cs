@@ -1,10 +1,10 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>
+/// 
 /// 玩家受傷時，畫面邊緣泛紅（中央透明、四周紅色的暈影），依傷害量決定強度並快速淡出。
 /// 血量偏低時邊緣會保留微弱的紅暈。UI 由程式在執行時建立。
-/// </summary>
+/// 
 [RequireComponent(typeof(PlayerHealth))]
 public class DamageVignette : MonoBehaviour
 {
@@ -57,7 +57,7 @@ public class DamageVignette : MonoBehaviour
         image.color = new Color(Color.r, Color.g, Color.b, 0);
     }
 
-    /// <summary>中央完全透明、愈靠邊緣愈紅的暈影貼圖。</summary>
+    /// 中央完全透明、愈靠邊緣愈紅的暈影貼圖。
     private void BuildTexture()
     {
         const int size = 256;

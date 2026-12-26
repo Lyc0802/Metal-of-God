@@ -73388,6 +73388,8 @@ MonoBehaviour:
   bobHeight: 0.08
   buildPlaceholder: 1
   placeholderHeight: 0.45
+  respawnDelay: 10
+  respawnPopTime: 0.3
 --- !u!135 &658311316
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -153337,6 +153339,8 @@ MonoBehaviour:
   bobHeight: 0.08
   buildPlaceholder: 1
   placeholderHeight: 0.45
+  respawnDelay: 10
+  respawnPopTime: 0.3
 --- !u!135 &1416438983
 SphereCollider:
   m_ObjectHideFlags: 0

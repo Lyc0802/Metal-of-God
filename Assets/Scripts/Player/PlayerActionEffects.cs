@@ -1,8 +1,8 @@
 using UnityEngine;
 
-/// <summary>
+/// 
 /// 依照移動與戰鬥事件播放玩家音效及視覺特效。
-/// </summary>
+/// 
 [RequireComponent(typeof(PlayerMovement), typeof(PlayerCombat), typeof(PlayerPewterAbility))]
 public class PlayerActionEffects : MonoBehaviour
 {

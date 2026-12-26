@@ -4,7 +4,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem.UI;
 using UnityEngine.UI;
 
-/// <summary>
+/// 
 /// 開始介面：新遊戲、繼續遊戲、退出。
 ///   新遊戲 → 選角色（男 / 女，顯示 HUD 用的同一組頭像）→ SaveSystem.NewGame 從第一關開始
 ///   繼續遊戲 → SaveSystem.Continue 回到存檔那一關的開頭；沒有存檔時按鈕變灰
@@ -12,7 +12,7 @@ using UnityEngine.UI;
 /// 用法：新增一個場景（例如 MainMenu），放一個空物件掛上這個元件，填 First Scene；
 ///      把這個場景加進 Build Profiles 的場景清單，並排在第一個（打包後的遊戲會從清單第一個場景開始）。
 /// 介面全部由程式產生，場景裡不需要放 Canvas、按鈕或 EventSystem。
-/// </summary>
+/// 
 public class MainMenu : MonoBehaviour
 {
     [Tooltip("新遊戲從哪個場景開始（場景名稱，不含 .unity；要在 Build Profiles 的場景清單裡）")]

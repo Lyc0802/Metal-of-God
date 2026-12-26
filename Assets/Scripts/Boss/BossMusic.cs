@@ -1,16 +1,16 @@
 using UnityEngine;
 
-/// <summary>
+/// 
 /// Boss 戰背景音樂：兩段（一階段 / 二階段）循環播放，階段切換時交叉淡入淡出，Boss 死亡時淡出。
 /// 音樂檔放在 Resources/Bgm/（Boss_Phase1.ogg、Boss_Phase2.ogg），缺檔時安靜略過。
 /// 掛在場景裡的暫時物件上，換場景或死亡重載時會跟著消失，下一次 Start 會重新建立。
 ///   BossMusic.Begin()          進場：一階段曲目淡入
 ///   BossMusic.EnterPhase2()    二階段：交叉淡入二階段曲目
 ///   BossMusic.Stop()           Boss 死亡：淡出
-/// </summary>
+/// 
 public class BossMusic : MonoBehaviour
 {
-    /// <summary>音樂基準音量（再乘上 MasterVolume.Other 與全域音量）。</summary>
+    /// 音樂基準音量（再乘上 MasterVolume.Other 與全域音量）。
     public const float BaseVolume = .8f;
     public const float FadeInSeconds = 2.5f;
     public const float CrossfadeSeconds = 1.8f;

@@ -1,11 +1,11 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>
+/// 
 /// 依敵人的實際狀態驅動模型：移動速度（待機 / 跑）、攻擊或投擲、受傷、死亡。
 /// 有骨架動畫的模型走 Animator；缺少的動作（或沒有骨架的模型）由 EnemyProceduralMotion 補上。
 /// 不改動 AI；只讀 TestEnemy / EnemyShooter / Enemy 的狀態。
-/// </summary>
+/// 
 [RequireComponent(typeof(Enemy))]
 public class EnemyAnimationDriver : MonoBehaviour
 {

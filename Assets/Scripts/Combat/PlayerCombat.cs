@@ -2,9 +2,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>
+/// 
 /// 管理揮劍時序、命中窗口與每次攻擊的去重；命中仍須通過視線檢查。
-/// </summary>
+/// 
 public class PlayerCombat : MonoBehaviour
 {
     public Transform SwordPivot;

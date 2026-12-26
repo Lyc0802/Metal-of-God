@@ -1,9 +1,9 @@
 using UnityEngine;
 
-/// <summary>
+/// 
 /// 埋伏型敵人：平時蹲伏在暗處完全不動（關閉 TestEnemy AI），玩家靠近或先被打到時，
 /// 燃燒 Pewter 爆發——移動與傷害大幅提升，並且立刻鎖定玩家追擊。
-/// </summary>
+/// 
 [RequireComponent(typeof(Enemy), typeof(TestEnemy))]
 public class EnemyAmbush : MonoBehaviour
 {

@@ -1,9 +1,9 @@
 using UnityEngine;
 using SimpleOutline;
 
-/// <summary>
+/// 
 /// 管理實體金屬的範圍註冊、顯示與選取 Outline；與 Bronze 偵測獨立。
-/// </summary>
+/// 
 [RequireComponent(typeof(Renderer))]
 public class MetalDisplayer : OutlineTarget
 {

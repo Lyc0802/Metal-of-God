@@ -3,11 +3,11 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>
+/// 
 /// 左上角的「METALS」面板：每個金屬一個開關按鈕，顯示目前的開 / 關與剩餘量，狀態直接讀玩家的 PlayerMetalInventory。
 /// （原本驅動這個面板的腳本遺失了，面板只剩建立時烘進去的靜態文字，所以顯示的開關狀態與實際不符。）
 /// 面板的子物件命名為「Iron Toggle」「Tin Toggle」… 每個底下有 Label（文字）、State Bar（狀態條）。
-/// </summary>
+/// 
 public class MetalInventoryOverlay : MonoBehaviour
 {
     private static readonly Color OnBackground = new Color(.12f, .32f, .26f, 1f);

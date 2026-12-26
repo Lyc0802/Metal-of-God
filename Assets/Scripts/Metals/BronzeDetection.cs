@@ -4,9 +4,9 @@ using UnityEngine;
 using SimpleOutline;
 
 // Shared by Player and Enemy. No raycasts, collision changes, damage or AI state writes.
-/// <summary>
+/// 
 /// 查詢附近活躍金屬訊號並維護偵測事件與 X-Ray Outline，不直接改寫 AI 狀態。
-/// </summary>
+/// 
 [DisallowMultipleComponent, DefaultExecutionOrder(100)]
 public sealed class BronzeDetection : MonoBehaviour, IEnemyDetectionSource
 {

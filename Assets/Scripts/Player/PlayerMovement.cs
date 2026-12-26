@@ -1,8 +1,8 @@
 using UnityEngine;
 
-/// <summary>
+/// 
 /// 在物理更新中處理移動、跳躍、牆面滑動，以及金屬能力留下的慣性。
-/// </summary>
+/// 
 [RequireComponent(typeof(Rigidbody), typeof(CapsuleCollider))]
 [DefaultExecutionOrder(100)]
 public class PlayerMovement : MonoBehaviour

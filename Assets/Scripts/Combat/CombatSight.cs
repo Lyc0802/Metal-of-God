@@ -1,9 +1,9 @@
 using System;
 using UnityEngine;
 
-/// <summary>
+/// 
 /// 共用的戰鬥視線檢查，略過攻擊者及目標自身的碰撞器。
-/// </summary>
+/// 
 public static class CombatSight
 {
     public static bool Clear(Vector3 origin, Vector3 point, Transform source, Transform target)

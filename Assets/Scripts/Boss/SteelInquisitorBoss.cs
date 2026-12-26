@@ -2,13 +2,13 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>
+/// 
 /// 鋼鐵審判者 Boss。開局 Boss 靜止準備（玩家可自由行動），之後緩慢逼近玩家。
 /// 近距離：旋轉斬（圓形、後擊退）、直劈（直線、側擊退）。
 /// 遠距離：踩地召喚金屬雨（扇形落下後往外射出）、跳砸（地面噴出金屬 + 全場落石）。
 /// 視覺結構：Boss > Spinner(旋轉/上升) > Body(蹲下縮放)；Spinner > Axe Pivot(斧頭骨架)。
 /// 斧頭本體 AxeRoot 獨立於 Boss 階層外（否則會被選取系統當成敵人而不是金屬），每幀跟隨 Axe Pivot。
-/// </summary>
+/// 
 [RequireComponent(typeof(Enemy))]
 public partial class SteelInquisitorBoss : MonoBehaviour
 {
@@ -107,7 +107,7 @@ public partial class SteelInquisitorBoss : MonoBehaviour
     private const float GripX = 1.9f, GripY = 3.6f, GripZ = .9f, CrouchAmount = .28f;
     // 斧頭從握把到矛尖的長度（BossModelBuilder 的斧頭網格：矛尖在 z = 6.25）。
     private const float AxeTipLength = 6.25f;
-    /// <summary>旋轉斬時斧頭尖端離 Boss 中心軸的水平距離：斧指向側面，握把在 (GripX, GripZ)。</summary>
+    /// 旋轉斬時斧頭尖端離 Boss 中心軸的水平距離：斧指向側面，握把在 (GripX, GripZ)。
     private static float SpinReach => Mathf.Sqrt((GripX + AxeTipLength) * (GripX + AxeTipLength) + GripZ * GripZ);
 
     private void Awake()
@@ -563,7 +563,7 @@ public partial class SteelInquisitorBoss : MonoBehaviour
         Destroy(g, life);
     }
 
-    /// <summary>從高度 height 以初速 downSpeed 向下拋出，落地所需時間。</summary>
+    /// 從高度 height 以初速 downSpeed 向下拋出，落地所需時間。
     private static float FallTime(float height, float downSpeed)
     {
         float g = Mathf.Abs(Physics.gravity.y);
@@ -699,7 +699,7 @@ public partial class SteelInquisitorBoss : MonoBehaviour
         yield return Recover(.6f, .7f, SwingAxe);
     }
 
-    /// <summary>把金屬全數往外射出，並回傳各自的方向（與 shots 一一對應）。</summary>
+    /// 把金屬全數往外射出，並回傳各自的方向（與 shots 一一對應）。
     private List<Vector3> LaunchOutward(List<BossProjectile> shots, Vector3 origin, float speed)
     {
         var directions = new List<Vector3>();

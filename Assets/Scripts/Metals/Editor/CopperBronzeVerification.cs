@@ -13,9 +13,9 @@ using Object = UnityEngine.Object;
 
 // Project-local Editor test entry point. The request file permits running the same
 // checks when the MCP editor session is temporarily unavailable; no UI automation.
-/// <summary>
+/// 
 /// 在實際場景與 Play Mode 驗證金屬偵測、Outline、AI 及 Inspector 事件整合。
-/// </summary>
+/// 
 public static class CopperBronzeVerification
 {
     private const string Folder = "Temp/CopperBronze";

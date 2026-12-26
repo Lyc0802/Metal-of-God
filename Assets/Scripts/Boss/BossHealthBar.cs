@@ -1,11 +1,11 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>
+/// 
 /// 畫面上方的 Boss 血條。直接讀取 Enemy 的生命值，因此玩家的普攻與推回的金屬造成的傷害都會反映出來：
 /// 紅色為現有血量，後方的黃色殘影延遲後緩慢追上，用來顯示剛受到的傷害。
 /// UI 由程式在執行時建立，不需要場景設定。
-/// </summary>
+/// 
 [RequireComponent(typeof(Enemy))]
 public class BossHealthBar : MonoBehaviour
 {

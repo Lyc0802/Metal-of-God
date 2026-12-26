@@ -1,8 +1,8 @@
 using UnityEngine;
 
-/// <summary>
+/// 
 /// 管理玩家生命值與死亡事件，供戰鬥及其他能力查詢。
-/// </summary>
+/// 
 public class PlayerHealth : MonoBehaviour
 {
     [Min(1)]
@@ -11,7 +11,7 @@ public class PlayerHealth : MonoBehaviour
     public float CurrentHealth = 100;
     public bool IsDead { get; private set; }
     public event System.Action Died;
-    /// <summary>玩家實際受到傷害時觸發，參數為本次傷害量。</summary>
+    /// 玩家實際受到傷害時觸發，參數為本次傷害量。
     public event System.Action<float> Damaged;
 
     private void Awake()

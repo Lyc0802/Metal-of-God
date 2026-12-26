@@ -1,9 +1,9 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>
+/// 
 /// 依照 Tin 開關調整夜視參數與音效感知，並在停用時還原設定。
-/// </summary>
+/// 
 [RequireComponent(typeof(PlayerMetalInventory), typeof(PlayerHealth))]
 public class PlayerTinAbility : MonoBehaviour
 {

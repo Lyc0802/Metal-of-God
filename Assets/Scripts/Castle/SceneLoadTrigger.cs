@@ -3,10 +3,10 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-/// <summary>
+/// 
 /// 玩家走進這個觸發區就淡出到黑畫面並載入指定場景（例如城堡入口 → Boss 房）。
 /// 目標場景必須在 Build Profiles / Build Settings 的場景清單中。新場景載入後會自動淡入。
-/// </summary>
+/// 
 [RequireComponent(typeof(Collider))]
 public class SceneLoadTrigger : MonoBehaviour
 {
@@ -55,7 +55,7 @@ public class SceneLoadTrigger : MonoBehaviour
         SceneManager.LoadScene(SceneName);
     }
 
-    /// <summary>全螢幕黑色遮罩（用不受 timeScale 影響的時間淡入 / 淡出）。</summary>
+    /// 全螢幕黑色遮罩（用不受 timeScale 影響的時間淡入 / 淡出）。
     private class Fader : MonoBehaviour
     {
         private Image image;

@@ -1,11 +1,11 @@
 using UnityEngine;
 
-/// <summary>
+/// 
 /// Boss 戰專用音效。素材是 Resources/Sfx/Boss_*.wav（小森平音效降調、疊層後做成的重型聲音）。
 /// 用法：BossAudio.Play(BossAudio.Kind.JumpSlam, 位置)。
 /// 3D 音效（離越遠越小聲），用固定數量的音源輪流播放；同一種音效有最短間隔，避免一堆碎石同時落地變成噪音。
 /// 找不到對應的檔案就靜默略過，不會報錯。
-/// </summary>
+/// 
 public static class BossAudio
 {
     // 順序必須和下面的 Specs 一致。

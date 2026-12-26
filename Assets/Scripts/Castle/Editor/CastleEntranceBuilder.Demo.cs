@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Rendering;
 
-/// <summary>
+/// 
 /// 進度展示場景（Assets/Scenes/ShowcaseDemo.unity）。選單 Castle/Build Showcase Demo Scene 只在場景還不存在時建立；
 /// 之後的修改請直接在場景裡改（或用程式就地修改），不要重建——重建會蓋掉所有手動調整（Castle/Rebuild … 會先備份）。
 /// 沿用城堡入口的材質、道具、敵人 Prefab 與工具函式，所以展示的就是正式遊戲裡的東西。沒有任何文字看板或說明 UI。
@@ -16,7 +16,7 @@ using UnityEngine.Rendering;
 ///   z=132 懷疑值（長廊，四站各自傳送 F3~F6；只有「目前這一站」的敵人會在玩家走近時啟動，見 ShowcaseDemo）：
 ///         視覺（巡邏）、光線（亮處 vs 暗處）、聲響（金幣 / Stoic）、Zinc / Brass（含埋伏者）
 /// 無限金屬、無敵、傳送鍵（1~3）、敵人頭上的懷疑值標籤都由 ShowcaseDemo 提供。
-/// </summary>
+/// 
 public static partial class CastleEntranceBuilder
 {
     private const string DemoScenePath = "Assets/Scenes/ShowcaseDemo.unity";
@@ -25,7 +25,7 @@ public static partial class CastleEntranceBuilder
 
     private static Material markerMat;
 
-    /// <summary>第一次建立。場景已經存在時不會動它（裡面可能有手動調整過的東西，例如對話區）。</summary>
+    /// 第一次建立。場景已經存在時不會動它（裡面可能有手動調整過的東西，例如對話區）。
     [MenuItem("Castle/Build Showcase Demo Scene")]
     public static void BuildShowcaseDemo()
     {
@@ -38,7 +38,7 @@ public static partial class CastleEntranceBuilder
         BuildShowcaseDemoInternal();
     }
 
-    /// <summary>整個重建，會蓋掉場景裡所有手動調整；蓋掉之前會把現在的場景備份到專案資料夾外的 ShowcaseDemo_Backups。</summary>
+    /// 整個重建，會蓋掉場景裡所有手動調整；蓋掉之前會把現在的場景備份到專案資料夾外的 ShowcaseDemo_Backups。
     [MenuItem("Castle/Rebuild Showcase Demo Scene (overwrites manual edits)")]
     public static void RebuildShowcaseDemo()
     {
@@ -176,7 +176,7 @@ public static partial class CastleEntranceBuilder
         disc.GetComponent<Renderer>().sharedMaterial = markerMat;
     }
 
-    /// <summary>展示用的頂燈（比城堡亮，道具看得清楚）。懷疑值區的光線區不用，那裡的明暗是展示內容。</summary>
+    /// 展示用的頂燈（比城堡亮，道具看得清楚）。懷疑值區的光線區不用，那裡的明暗是展示內容。
     private static void HallLights(float z0, float z1, float spacing = 10f)
     {
         for (float z = z0; z <= z1; z += spacing)
@@ -358,7 +358,7 @@ public static partial class CastleEntranceBuilder
         PointLight("Zinc Area Light", new Vector3(0, 6.5f, 224), new Color(1f, .8f, .55f), 3.5f, 20f, false);
     }
 
-    /// <summary>展示用：守衛血量調到玩家一刀（攻擊力 25）就會死，方便現場示範擊殺。只影響這個場景，不動 Guard Prefab。</summary>
+    /// 展示用：守衛血量調到玩家一刀（攻擊力 25）就會死，方便現場示範擊殺。只影響這個場景，不動 Guard Prefab。
     private static GameObject OneHit(GameObject guard)
     {
         var enemy = guard.GetComponent<Enemy>();

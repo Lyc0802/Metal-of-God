@@ -1,11 +1,11 @@
 using UnityEngine;
 
-/// <summary>
+/// 
 /// 掛在牆上的擺飾刀：平時固定在牆上，玩家對它發動推 / 拉的瞬間它就脫離牆面。
 /// 脫離後在撞到任何東西之前不受重力影響（直線飛行），刀尖永遠朝著飛行方向；撞到東西或速度掉到很低才開始下墜。
 /// 用 Iron 把它拉向自己，飛行路徑上的敵人會被刺中；從背後命中（敵人面向玩家、刀從他身後的牆飛來）傷害倍增。
 /// PlayerMetalSelector 允許選取被敵人擋在前面的飾刀（穿過敵人瞄準牆上的刀）。
-/// </summary>
+/// 
 [RequireComponent(typeof(Rigidbody), typeof(MetalDisplayer), typeof(LooseMetalProp))]
 public class WallBlade : MonoBehaviour
 {
@@ -15,7 +15,7 @@ public class WallBlade : MonoBehaviour
     [Min(0)] public float ImpactGrace = .15f;
 
     public bool IsFree { get; private set; }
-    /// <summary>脫離牆面後、還沒撞到東西：直線飛行中。</summary>
+    /// 脫離牆面後、還沒撞到東西：直線飛行中。
     public bool IsFlying { get; private set; }
 
     private MetalDisplayer metal;
@@ -101,7 +101,7 @@ public class WallBlade : MonoBehaviour
         }
     }
 
-    /// <summary>刀損壞：碎成幾片金屬碎片四散，發出聲響後消失。</summary>
+    /// 刀損壞：碎成幾片金屬碎片四散，發出聲響後消失。
     public void Break()
     {
         if (broken)
@@ -140,7 +140,7 @@ public class WallBlade : MonoBehaviour
         Destroy(gameObject);
     }
 
-    /// <summary>玩家把攜帶的刀射出去（或任何時候以指定速度直線射出）：直線飛行，撞到東西之前不受重力，刀尖朝飛行方向。</summary>
+    /// 玩家把攜帶的刀射出去（或任何時候以指定速度直線射出）：直線飛行，撞到東西之前不受重力，刀尖朝飛行方向。
     public void Launch(Vector3 velocity)
     {
         IsFree = true;
@@ -201,7 +201,7 @@ public class WallBlade : MonoBehaviour
         }
     }
 
-    /// <summary>脫離牆面，變成可推拉的金屬；撞到東西之前直線飛行。</summary>
+    /// 脫離牆面，變成可推拉的金屬；撞到東西之前直線飛行。
     public void Free()
     {
         if (IsFree)

@@ -1,10 +1,10 @@
 using UnityEngine;
 
-/// <summary>
+/// 
 /// 沒有攻擊 / 受傷 / 死亡動畫的模型用的程式動作：以腳底為軸整個身體前傾後仰、彈跳、搖擺。
 /// 沒有骨架的靜態模型連走路 / 待機也由這裡做（上下彈跳 + 左右搖擺 + 呼吸）。
 /// 掛在以腳底為原點的容器上，Pivot 指到它自己（或其他以腳底為軸的物件）。
-/// </summary>
+/// 
 public class EnemyProceduralMotion : MonoBehaviour
 {
     public Transform Pivot;

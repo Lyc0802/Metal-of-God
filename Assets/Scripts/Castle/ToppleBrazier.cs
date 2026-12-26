@@ -1,8 +1,8 @@
 using UnityEngine;
 
-/// <summary>
+/// 
 /// 金屬火盆：被推倒（傾斜）或被重重撞擊時火就熄滅，那一帶會變暗，敵人更難發現你。
-/// </summary>
+/// 
 [RequireComponent(typeof(Rigidbody))]
 public class ToppleBrazier : MonoBehaviour
 {

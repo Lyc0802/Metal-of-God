@@ -1,9 +1,9 @@
 using UnityEngine;
 
-/// <summary>以場景中所有 StealthLight 計算某個位置被光照到的程度（0~1）。</summary>
+/// 以場景中所有 StealthLight 計算某個位置被光照到的程度（0~1）。
 public static class StealthLighting
 {
-    /// <summary>環境光的基本曝光（完全黑暗的地方也不是 0）。</summary>
+    /// 環境光的基本曝光（完全黑暗的地方也不是 0）。
     public const float Ambient = .1f;
 
     public static float Exposure(Vector3 point)

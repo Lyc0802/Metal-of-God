@@ -4,7 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>一句台詞。Duration 為 0 時依字數自動決定顯示時間。</summary>
+/// 一句台詞。Duration 為 0 時依字數自動決定顯示時間。
 [System.Serializable]
 public class DialogueLine
 {
@@ -13,7 +13,7 @@ public class DialogueLine
     [Min(0)] public float Duration;
 }
 
-/// <summary>字幕外觀設定（每個對話觸發點可以各自設定）。</summary>
+/// 字幕外觀設定（每個對話觸發點可以各自設定）。
 [System.Serializable]
 public class DialogueStyle
 {
@@ -44,11 +44,11 @@ public class DialogueStyle
     [Min(0)] public float FadeTime = .35f;
 }
 
-/// <summary>
+/// 
 /// 畫面下方的字幕式對話。第一次呼叫 DialogueUI.Show 時自動在場景中建立（不需要預先擺在場景裡），
 /// 依序顯示每一句台詞：淡入 → 停留 → 淡出，全部播完自動消失。
 /// 字型：優先使用 Resources/Fonts/DialogueFont（支援中文的動態 TMP 字型），找不到就用 TMP 預設字型。
-/// </summary>
+/// 
 public class DialogueUI : MonoBehaviour
 {
     private const float LineGap = .35f;
@@ -68,7 +68,7 @@ public class DialogueUI : MonoBehaviour
     private TMP_Text speakerText, bodyText;
     private Coroutine runner;
 
-    /// <summary>目前是否正在顯示 / 等待播放對話。</summary>
+    /// 目前是否正在顯示 / 等待播放對話。
     public static bool IsPlaying => instance && (instance.runner != null || instance.queue.Count > 0);
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -92,7 +92,7 @@ public class DialogueUI : MonoBehaviour
         }
     }
 
-    /// <summary>顯示一組台詞。interrupt 為 true 時立刻取代目前正在播的對話，否則排在後面。</summary>
+    /// 顯示一組台詞。interrupt 為 true 時立刻取代目前正在播的對話，否則排在後面。
     public static void Show(IList<DialogueLine> lines, string speaker, DialogueStyle style, bool interrupt)
     {
         if (lines == null || lines.Count == 0)
@@ -103,13 +103,13 @@ public class DialogueUI : MonoBehaviour
         Instance.Enqueue(lines, speaker, style ?? new DialogueStyle(), interrupt);
     }
 
-    /// <summary>程式用的快捷：顯示單一句台詞（seconds = 0 自動決定時間）。</summary>
+    /// 程式用的快捷：顯示單一句台詞（seconds = 0 自動決定時間）。
     public static void Say(string text, float seconds = 0, string speaker = null)
     {
         Show(new[] { new DialogueLine { Text = text, Duration = seconds } }, speaker, null, false);
     }
 
-    /// <summary>立刻清掉目前與排隊中的對話。</summary>
+    /// 立刻清掉目前與排隊中的對話。
     public static void Clear()
     {
         if (instance)

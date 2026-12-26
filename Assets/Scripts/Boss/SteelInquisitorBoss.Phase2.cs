@@ -2,9 +2,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>
+/// 
 /// 鋼鐵審判者的二階段（血量降到門檻以下）：狂暴強化、鋼拉鉤連段、奪回金屬（跳砸後）、投斧飛撲。
-/// </summary>
+/// 
 public partial class SteelInquisitorBoss
 {
     [Header("Phase 2 (HP below threshold)")]
@@ -302,10 +302,10 @@ public partial class SteelInquisitorBoss
         line.endColor = c;
     }
 
-    /// <summary>
+    /// 
     /// 鋼拉鉤連段：左手舉起、紅線連向玩家（前搖）→ 握拳把玩家拉到面前 → 接縮短前搖的旋轉斬。
     /// 紅線被柱子或牆擋住時拉扯失敗，可以躲在掩體後閃避。
-    /// </summary>
+    /// 
     private IEnumerator HookCombo()
     {
         CurrentAttack = "Hook";
@@ -408,16 +408,16 @@ public partial class SteelInquisitorBoss
 
     // ------------------------------------------------------------------ reclaim metals
 
-    /// <summary>
+    /// 
     /// 金屬還在空中時，Boss 左手水平伸出，以鋼推拉（紅線）把它們全數奪回身邊，再射出（再揮一次斧頭）。
     /// 射出方式見 ReclaimLaunch。射出的金屬在第一次碰到地面時會反彈（不消失）。
     /// 被玩家推拉接管的金屬不受 Boss 控制。
-    /// </summary>
+    /// 
     private enum ReclaimLaunch
     {
-        /// <summary>朝各自原本的方向。</summary>
+        /// 朝各自原本的方向。
         Original,
-        /// <summary>朝玩家的方向散射（不必水平，可斜下），其中一顆必定直接瞄準玩家。</summary>
+        /// 朝玩家的方向散射（不必水平，可斜下），其中一顆必定直接瞄準玩家。
         ScatterAtPlayer
     }
 
@@ -582,7 +582,7 @@ public partial class SteelInquisitorBoss
         }
     }
 
-    /// <summary>監看被奪回的金屬：玩家一旦接管其中一顆，就恢復那一顆與其他金屬的碰撞。</summary>
+    /// 監看被奪回的金屬：玩家一旦接管其中一顆，就恢復那一顆與其他金屬的碰撞。
     private IEnumerator WatchShotCollisions(List<BossProjectile> shots, bool[] restored)
     {
         for (float t = 0; t < 20f; t += Time.deltaTime)
@@ -709,11 +709,11 @@ public partial class SteelInquisitorBoss
 
     // ------------------------------------------------------------------ axe throw
 
-    /// <summary>
+    /// 
     /// 投斧：斧頭直線飛向玩家，擊中牆或柱子後插在那裡。接著 Boss 伸直手臂、整個人直線朝斧頭飛去
     /// （飛行中身體有碰撞傷害），碰到斧頭的瞬間站穩、拔回斧頭並立刻接下一個攻擊。
     /// 斧頭插住期間仍是可拉的金屬，玩家可以把自己拉過去。
-    /// </summary>
+    /// 
     private IEnumerator AxeThrow()
     {
         CurrentAttack = "Throw";
@@ -861,10 +861,10 @@ public partial class SteelInquisitorBoss
         axeStuck = true;
     }
 
-    /// <summary>
+    /// 
     /// Boss 手臂伸直，整個人（身體前傾成水平）沿直線飛向插住的斧頭；碰到斧頭的瞬間站穩並拔回。
     /// 飛行中身體撞到玩家會造成傷害與擊退。
-    /// </summary>
+    /// 
     private IEnumerator DiveToAxe()
     {
         Vector3 grip = AxeRoot.position;

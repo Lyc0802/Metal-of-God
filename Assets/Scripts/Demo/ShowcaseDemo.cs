@@ -4,12 +4,12 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
-/// <summary>
+/// 
 /// 進度展示場景（ShowcaseDemo）的控制器。沒有任何說明 UI。場景分成三個區域，用 F1~F3 直接傳送過去：
 ///   1 音效　2 對話　3 懷疑值
 /// 其他按鍵：Esc 暫停 / 繼續（單純停住時間，不顯示畫面）、R 重置目前這一區（重新載入場景並回到這一區）、G 無敵開關、T 敵人頭上的懷疑值標籤開關。
 /// 展示用的設定都在這裡，不會影響正式關卡：無限金屬（PlayerMetalInventory.Infinite）、預設無敵。
-/// </summary>
+/// 
 public class ShowcaseDemo : MonoBehaviour
 {
     [Tooltip("每一區的傳送點（玩家出現的位置，面向 +Z）。")]
@@ -41,7 +41,7 @@ public class ShowcaseDemo : MonoBehaviour
     {
         public Transform Root;
         public Behaviour[] Parts;
-        /// <summary>這個敵人屬於哪一站（以位置判斷）。只有玩家目前所在的那一站的敵人才會啟動。</summary>
+        /// 這個敵人屬於哪一站（以位置判斷）。只有玩家目前所在的那一站的敵人才會啟動。
         public int Station;
     }
 
@@ -96,10 +96,10 @@ public class ShowcaseDemo : MonoBehaviour
         current = Mathf.Max(0, resumeStation);
     }
 
-    /// <summary>
+    /// 
     /// 把場景裡有 AI 的敵人先「凍結」：關掉 AI 與感知元件，玩家走近才打開（ActivateRange）。
     /// 假人（AI 本來就關掉）、埋伏者（自己的觸發邏輯）不受影響。
-    /// </summary>
+    /// 
     private void FreezeEnemies()
     {
         foreach (var enemy in FindObjectsByType<Enemy>(FindObjectsSortMode.None))
@@ -134,7 +134,7 @@ public class ShowcaseDemo : MonoBehaviour
         }
     }
 
-    /// <summary>位置（Z）屬於哪一站：最後一個「起點 - 5 公尺」不超過這個 Z 的傳送點。</summary>
+    /// 位置（Z）屬於哪一站：最後一個「起點 - 5 公尺」不超過這個 Z 的傳送點。
     private int StationOf(float z)
     {
         int found = 0;
@@ -241,10 +241,10 @@ public class ShowcaseDemo : MonoBehaviour
 
     // ------------------------------------------------------------------ pause
 
-    /// <summary>
+    /// 
     /// 暫停期間：瞄準的慢動作、金屬輪盤都會自己改 Time.timeScale，所以每幀把它壓回 0，
     /// 同時記下它們「想要的」時間倍率，繼續時還原成那個值（不是暫停前的舊值，免得暫停中放開瞄準後卡在慢動作）。
-    /// </summary>
+    /// 
     private void LateUpdate()
     {
         if (!paused)
@@ -314,7 +314,7 @@ public class ShowcaseDemo : MonoBehaviour
         resumeStation = index;
     }
 
-    /// <summary>依玩家的 Z 位置判斷目前在哪一區（自己走過去也會更新，R 重置才會回到正確的區）。</summary>
+    /// 依玩家的 Z 位置判斷目前在哪一區（自己走過去也會更新，R 重置才會回到正確的區）。
     private void TrackStation()
     {
         if (!health || StationPoints == null)

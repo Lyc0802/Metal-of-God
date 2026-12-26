@@ -7,9 +7,9 @@ using UnityEngine;
 
 // Offline retargeting from the two user-provided FBXs. The gameplay avatar, skin,
 // bind poses and bone lengths are preserved. Only ordinary transform clips are baked.
-/// <summary>
+/// 
 /// Editor 工具：產生角色動畫曲線，並將參考步行與跑步重定向到既有骨架。
-/// </summary>
+/// 
 public static partial class AssassinMotionAuthoring
 {
     private const string WalkSource = "Assets/assassin-character-model/Standard Walk.fbx";

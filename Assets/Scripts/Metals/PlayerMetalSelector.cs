@@ -1,9 +1,9 @@
 using System;
 using UnityEngine;
 
-/// <summary>
+/// 
 /// 以碰撞器的局部座標保存接觸面，讓目標移動或旋轉後仍能還原作用點。
-/// </summary>
+/// 
 [Serializable]
 public struct MetalSurface
 {
@@ -24,9 +24,9 @@ public struct MetalSurface
     };
 }
 
-/// <summary>
+/// 
 /// 從鏡頭射線取得第一個可見目標，另以玩家位置檢查能力距離。
-/// </summary>
+/// 
 public class PlayerMetalSelector : MonoBehaviour
 {
     public float SelectionDistance = 30;

@@ -1,18 +1,19 @@
 using UnityEngine;
 using UnityEngine.Serialization;
 
-/// <summary>
+/// 
 /// 金屬藥水／酒瓶：玩家碰到就補充指定金屬的存量（還沒解鎖的會先解鎖），然後消失。
 ///   關卡開頭的酒瓶：第 1 關 Iron、Steel；第 2 關 Zinc、Brass；第 3 關 Tin、Pewter；第 4 關 Copper、Bronze
 ///   關卡中的補給（例如第 3 關探索撿到的 Iron／Steel／Zinc／Brass）也用同一個元件
 /// 酒瓶本身不存檔：撿了之後死掉會回到關卡開頭（還沒撿的狀態），酒瓶也會重新出現。
+/// respawnDelay > 0：撿走後過這麼多秒，酒瓶會在原地重新出現，可以再撿一次（避免金屬用完卡關）。
 ///
 /// 用法 A（有藥水模型）：把這個元件掛在藥水 prefab 的最上層物件，存成 prefab 後直接拖進場景。
 /// 用法 B（沒有模型）：GameObject ▸ Create Empty，掛上這個元件（會自動加 Sphere Collider 並設成 Trigger），選好金屬。
 ///   - 物件底下沒有任何模型時，進遊戲會自動做一個簡易酒瓶：
 ///     瓶身是這幾種金屬顏色的發光液體（兩種金屬就上下各半）、瓶頸、木塞，外加一點光暈
 ///   - 之後有酒瓶模型時，把模型放成這個物件的子物件即可，就不會再產生簡易酒瓶
-/// </summary>
+/// 
 [RequireComponent(typeof(SphereCollider))]
 public class MetalVial : MonoBehaviour
 {
@@ -35,6 +36,10 @@ public class MetalVial : MonoBehaviour
     public bool buildPlaceholder = true;
     [Tooltip("簡易酒瓶的高度（公尺）")]
     public float placeholderHeight = 0.45f;
+    [Tooltip("撿走後幾秒重新出現（可以再撿一次）；0 = 不重新出現，撿了就消失")]
+    [Min(0)] public float respawnDelay = 0f;
+    [Tooltip("重新出現時從小變大的時間（秒）")]
+    [Min(0)] public float respawnPopTime = 0.3f;
 
     Transform visual;
     Vector3 visualBase;
@@ -83,7 +88,37 @@ public class MetalVial : MonoBehaviour
             foreach (var m in metals) Refill(inv, m);
         SoundFx.Play(SoundFx.Kind.Pickup);
         Debug.Log($"[MetalVial] 解鎖：{string.Join(", ", metals)}");
-        gameObject.SetActive(false);
+        if (respawnDelay > 0f) StartCoroutine(Respawn());
+        else gameObject.SetActive(false);
+    }
+
+    /// 撿走後先藏起來（不能停用整個物件，否則協程會停），等 respawnDelay 秒後在原地重新出現
+    System.Collections.IEnumerator Respawn()
+    {
+        SetShown(false);
+        yield return new WaitForSeconds(respawnDelay);
+
+        // 重新出現：模型從 0 放大回原本的大小
+        var target = visual ? visual : transform;
+        Vector3 fullScale = target.localScale;
+        target.localScale = Vector3.zero;
+        SetShown(true);
+        taken = false;
+        for (float t = 0f; t < respawnPopTime; t += Time.deltaTime)
+        {
+            float k = 1f - Mathf.Pow(1f - t / respawnPopTime, 3f);      // 先快後慢
+            target.localScale = fullScale * k;
+            yield return null;
+        }
+        target.localScale = fullScale;
+    }
+
+    /// 顯示／隱藏酒瓶：模型、光暈、觸發範圍一起開關（物件本身保持啟用）
+    void SetShown(bool shown)
+    {
+        foreach (var r in GetComponentsInChildren<Renderer>(true)) r.enabled = shown;
+        foreach (var l in GetComponentsInChildren<Light>(true)) l.enabled = shown;
+        GetComponent<SphereCollider>().enabled = shown;
     }
 
     void Refill(PlayerMetalInventory inv, MetalType metal)

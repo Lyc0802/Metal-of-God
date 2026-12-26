@@ -2,21 +2,21 @@ using UnityEngine;
 
 namespace MetalOfGod.IK
 {
-    /// <summary>
+    /// 
     /// 解析式兩節 IK（上臂 / 前臂 / 手，或大腿 / 小腿 / 腳）。
     /// 取代 MetalAbilityReachIK 原本使用的 Final IK IKSolverLimb 子集：
     /// 目標位置 + 權重、彎曲目標點（手肘 / 膝蓋方向）。末端骨骼的區域旋轉不變（跟隨上一節）。
     /// 在動畫之後（LateUpdate）每幀呼叫 Update()。
-    /// </summary>
+    /// 
     public sealed class TwoBoneIK
     {
         public Transform Upper { get; private set; }
         public Transform Lower { get; private set; }
         public Transform End { get; private set; }
 
-        /// <summary>末端（手 / 腳）的目標世界座標。</summary>
+        /// 末端（手 / 腳）的目標世界座標。
         public Vector3 IKPosition;
-        /// <summary>0 = 維持動畫，1 = 完全到達目標。</summary>
+        /// 0 = 維持動畫，1 = 完全到達目標。
         public float IKPositionWeight = 1;
 
         private Vector3 bendGoal;
@@ -32,10 +32,10 @@ namespace MetalOfGod.IK
             return Initiated;
         }
 
-        /// <summary>
+        /// 
         /// 中間關節（手肘 / 膝蓋）朝向的世界座標點。weight 決定相對動畫彎曲方向的偏移程度。
         /// 只作用於下一次 Update()。
-        /// </summary>
+        /// 
         public void SetBendGoalPosition(Vector3 goalPosition, float weight)
         {
             bendGoal = goalPosition;

@@ -3,10 +3,10 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-/// <summary>
+/// 
 /// 玩家死亡後：畫面慢慢淡出成全黑，然後重新載入目前的場景，新場景再從黑畫面淡入。
 /// （沒有這個的話，死亡瞬間畫面暗掉、重新載入後又突然變亮，轉換很突兀。）
-/// </summary>
+/// 
 [RequireComponent(typeof(PlayerHealth))]
 public class DeathReload : MonoBehaviour
 {
@@ -67,7 +67,7 @@ public class DeathReload : MonoBehaviour
         yield return fader.Fade(0f, FadeIn, true);
     }
 
-    /// <summary>全螢幕黑色遮罩（用不受 timeScale 影響的時間淡入 / 淡出）。</summary>
+    /// 全螢幕黑色遮罩（用不受 timeScale 影響的時間淡入 / 淡出）。
     private class Fader : MonoBehaviour
     {
         private Image image;

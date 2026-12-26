@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 
-/// <summary>
+/// 
 /// 以程式生成鋼鐵審判者、巨斧、石頭與鋼塊的低多邊形模型，存成 Assets/Boss/Models 下的 Mesh 資產。
 /// 全部使用平面著色（每個三角形各自的頂點）以呈現稜角分明的風格。
-/// </summary>
+/// 
 public static class BossModelBuilder
 {
     private const string ModelFolder = "Assets/Boss/Models";
@@ -19,7 +19,7 @@ public static class BossModelBuilder
         private readonly List<Vector3> v = new List<Vector3>();
         private readonly List<int> t = new List<int>();
 
-        /// <summary>加入三角形，並翻轉繞序使法線朝向 outward。</summary>
+        /// 加入三角形，並翻轉繞序使法線朝向 outward。
         public void Tri(Vector3 a, Vector3 b, Vector3 c, Vector3 outward)
         {
             if (Vector3.Dot(Vector3.Cross(b - a, c - a), outward) < 0)
@@ -70,7 +70,7 @@ public static class BossModelBuilder
         w = Vector3.Cross(axis, u).normalized;
     }
 
-    /// <summary>圓管（可錐形），沿 p0→p1。</summary>
+    /// 圓管（可錐形），沿 p0→p1。
     private static void Tube(MB mb, Vector3 p0, Vector3 p1, float r0, float r1, int seg, bool caps = true)
     {
         Vector3 axis = (p1 - p0).normalized;
@@ -103,7 +103,7 @@ public static class BossModelBuilder
         }
     }
 
-    /// <summary>橢球（UV 球），可加粗糙度。</summary>
+    /// 橢球（UV 球），可加粗糙度。
     private static void Blob(MB mb, Vector3 center, Vector3 scale, int rings, int seg, float noise = 0, int seed = 0)
     {
         var grid = new Vector3[rings + 1, seg];
@@ -157,7 +157,7 @@ public static class BossModelBuilder
         }
     }
 
-    /// <summary>沿 Y 軸的橢圓放樣（長袍）。</summary>
+    /// 沿 Y 軸的橢圓放樣（長袍）。
     private static void Robe(MB mb, float[] y, float[] rx, float[] rz, float[] cz, int seg)
     {
         int n = y.Length;
@@ -195,7 +195,7 @@ public static class BossModelBuilder
         }
     }
 
-    /// <summary>二十面體石塊：細分後對各頂點做半徑擾動，形成稜角岩石。</summary>
+    /// 二十面體石塊：細分後對各頂點做半徑擾動，形成稜角岩石。
     private static Mesh Ico(string name, int subdivisions, float radius, Vector3 scale, float noise, int seed)
     {
         float tt = (1 + Mathf.Sqrt(5)) / 2;
@@ -532,7 +532,7 @@ public static class BossModelBuilder
         return g;
     }
 
-    /// <summary>產生所有 Mesh 與材質資產，回傳 Boss 身體與斧頭用的網格。</summary>
+    /// 產生所有 Mesh 與材質資產，回傳 Boss 身體與斧頭用的網格。
     [MenuItem("Boss/Build Models")]
     public static void BuildAssets()
     {
@@ -569,7 +569,7 @@ public static class BossModelBuilder
 
     private static Material LoadMat(string name) => AssetDatabase.LoadAssetAtPath<Material>(MaterialFolder + "/" + name + ".mat");
 
-    /// <summary>清掉 Body 底下舊的方塊身體，換成新模型。</summary>
+    /// 清掉 Body 底下舊的方塊身體，換成新模型。
     public static void PopulateBody(Transform body)
     {
         for (int i = body.childCount - 1; i >= 0; i--)
@@ -605,7 +605,7 @@ public static class BossModelBuilder
         rightTip.localPosition = R(1.9f, 3.6f, .9f);
     }
 
-    /// <summary>把斧頭的兩個可推拉部件（已掛 MetalDisplayer）換成新模型並更新碰撞器。</summary>
+    /// 把斧頭的兩個可推拉部件（已掛 MetalDisplayer）換成新模型並更新碰撞器。
     public static void SkinAxe(Transform shaft, Transform head)
     {
         Skin(shaft, Load("AxeShaft"), LoadMat("BossSteel"));
@@ -627,7 +627,7 @@ public static class BossModelBuilder
         }
     }
 
-    /// <summary>更新投射物預製物的外觀。</summary>
+    /// 更新投射物預製物的外觀。
     public static void SkinProjectilePrefabs()
     {
         SkinPrefab("Assets/Boss/Prefabs/Boss Projectile Stone.prefab", Load("RockProjectile"), LoadMat("StoneProjectile"), 1.1f);

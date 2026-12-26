@@ -3,12 +3,12 @@ using System.Linq;
 using MetalOfGod.IK;
 using UnityEngine;
 
-/// <summary>
+/// 
 /// 使用指向性金屬能力（Iron/Steel 推拉、Zinc/Brass 情緒操控）時，
 /// 上半身轉向目標（有角度上限），並以兩節 IK（Scripts/IK/TwoBoneIK）讓手伸向目標點。
 /// Auto 模式在施放瞬間依目標在身體哪一側選手；每隻手只在自己那一側活動（可略微跨到身前，不會跨到背後）。
 /// 動畫之後執行；只疊加在既有動畫上，能力結束後平滑淡出。
-/// </summary>
+/// 
 [DefaultExecutionOrder(30)]
 [RequireComponent(typeof(PlayerCharacterAnimation))]
 public sealed class MetalAbilityReachIK : MonoBehaviour
@@ -87,7 +87,7 @@ public sealed class MetalAbilityReachIK : MonoBehaviour
     public float Weight { get; private set; }
     public bool HasTarget { get; private set; }
     public Vector3 TargetPoint { get; private set; }
-    /// <summary>目前主要伸出的手（角色自己的左右）。</summary>
+    /// 目前主要伸出的手（角色自己的左右）。
     public ReachHand ActiveHand => rightActive ? ReachHand.Right : ReachHand.Left;
 
     private static readonly string[] TorsoChain = { "Spine", "Chest", "UpperChest" };

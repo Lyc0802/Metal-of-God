@@ -8,10 +8,10 @@ using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Rendering;
 
-/// <summary>
+/// 
 /// 城堡入口（第三區）：通往 Boss 房的全黑單向走廊。
 /// 選單 Castle/Build Entrance Corridor 會重建整個場景（可重複執行）：材質、敵人 Prefab、走廊、燈光、NavMesh、敵人配置。
-/// </summary>
+/// 
 public static partial class CastleEntranceBuilder
 {
     private const string Root = "Assets/Castle";
@@ -130,7 +130,7 @@ public static partial class CastleEntranceBuilder
         return null;
     }
 
-    /// <summary>敵人共用的 Animator：待機 / 跑 / 攻擊 / 受傷 / 死亡，由 EnemyAnimationDriver 驅動。</summary>
+    /// 敵人共用的 Animator：待機 / 跑 / 攻擊 / 受傷 / 死亡，由 EnemyAnimationDriver 驅動。
     private static RuntimeAnimatorController BuildEnemyAnimator()
     {
         string path = Root + "/EnemyAnimator.controller";
@@ -210,10 +210,10 @@ public static partial class CastleEntranceBuilder
     private static readonly System.Collections.Generic.Dictionary<string, Material> tintedCache
         = new System.Collections.Generic.Dictionary<string, Material>();
 
-    /// <summary>
+    /// 
     /// 每種敵人 + 每個原始材質只建立一份染色材質。Cloth 與 Scarf、Dagger 與 Sword 共用同一個原始材質，
     /// 如果每次都刪除重建，先建好的那份會被刪掉，渲染器就變成「遺失材質」的洋紅色。
-    /// </summary>
+    /// 
     private static Material Tinted(Material source, string suffix, Color tint)
     {
         string path = Root + "/Materials/Enemy_" + suffix + "_" + source.name + ".mat";
@@ -234,7 +234,7 @@ public static partial class CastleEntranceBuilder
         return mat;
     }
 
-    /// <summary>以 TestEnemy 為底（保留 Enemy / AI / NavMeshAgent / Bronze 等元件），移除舊的方塊身體。</summary>
+    /// 以 TestEnemy 為底（保留 Enemy / AI / NavMeshAgent / Bronze 等元件），移除舊的方塊身體。
     private static GameObject NewEnemyBase()
     {
         var source = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Combat/TestEnemy.prefab");
@@ -258,7 +258,7 @@ public static partial class CastleEntranceBuilder
         return go;
     }
 
-    /// <summary>建立以腳底為原點的 "Enemy Model" 容器，並放入模型實例（Visual）。</summary>
+    /// 建立以腳底為原點的 "Enemy Model" 容器，並放入模型實例（Visual）。
     private static Transform AddModel(GameObject go, string modelPath, float scale, float yaw, out GameObject visual)
     {
         var container = new GameObject("Enemy Model").transform;
@@ -273,7 +273,7 @@ public static partial class CastleEntranceBuilder
         return container;
     }
 
-    /// <summary>RFA 女刺客（埋伏者）：有完整動畫。</summary>
+    /// RFA 女刺客（埋伏者）：有完整動畫。
     private static GameObject NewEnemyRoot(string suffix, Color tint, float modelScale, RuntimeAnimatorController controller, out Transform model)
     {
         var go = NewEnemyBase();
@@ -343,10 +343,10 @@ public static partial class CastleEntranceBuilder
         return null;
     }
 
-    /// <summary>
+    /// 
     /// 原始的走 / 跑動畫把「root」骨頭一路往前移（帶位移），沒開 Root Motion 時模型會滑離敵人本體再瞬間跳回。
     /// 複製成原地版本：刪掉 root 的位移曲線並設為循環。
-    /// </summary>
+    /// 
     private static AnimationClip InPlaceClip(string source, string name)
     {
         string path = Root + "/Clips/Juggernaut_" + name + ".anim";
@@ -426,7 +426,7 @@ public static partial class CastleEntranceBuilder
         return motion;
     }
 
-    /// <summary>埋伏者：Pewter + Tin 使用者。蹲在暗處，靠近或被打到時爆發衝刺。</summary>
+    /// 埋伏者：Pewter + Tin 使用者。蹲在暗處，靠近或被打到時爆發衝刺。
     private static GameObject BuildAmbusherPrefab(RuntimeAnimatorController controller)
     {
         var go = NewEnemyRoot("Ambusher", new Color(.42f, .45f, .6f), 1f, controller, out var model);
@@ -455,7 +455,7 @@ public static partial class CastleEntranceBuilder
         return SaveStandalone(go, "Ambusher");
     }
 
-    /// <summary>重甲衛兵：Iron 使用者。體型大、血厚、慢，攻擊前搖長但很痛。</summary>
+    /// 重甲衛兵：Iron 使用者。體型大、血厚、慢，攻擊前搖長但很痛。
     private static GameObject BuildGuardPrefab()
     {
         var controller = BuildJuggernautAnimator();
@@ -508,7 +508,7 @@ public static partial class CastleEntranceBuilder
         return SaveStandalone(go, "Guard");
     }
 
-    /// <summary>投擲兵：Steel 使用者（與埋伏者同一套 RFA 模型，只有顏色不同）。保持距離，把金屬碎片射向玩家。</summary>
+    /// 投擲兵：Steel 使用者（與埋伏者同一套 RFA 模型，只有顏色不同）。保持距離，把金屬碎片射向玩家。
     private static GameObject BuildThrowerPrefab(RuntimeAnimatorController controller)
     {
         var go = NewEnemyRoot("Thrower", new Color(.55f, .72f, 1f), 1f, controller, out _);
@@ -620,7 +620,7 @@ public static partial class CastleEntranceBuilder
         return go;
     }
 
-    /// <summary>加上金屬能力：靜態（很重，玩家會被拉過去）或動態（輕，會被推拉移動）。</summary>
+    /// 加上金屬能力：靜態（很重，玩家會被拉過去）或動態（輕，會被推拉移動）。
     private static void MakeMetal(GameObject go, float weight, bool dynamic)
     {
         var body = go.GetComponent<Rigidbody>();
@@ -665,7 +665,7 @@ public static partial class CastleEntranceBuilder
         return l;
     }
 
-    /// <summary>沒有網格的容器根物件（只為了滿足 MetalDisplayer 需要 Renderer；實際外觀由子物件提供）。</summary>
+    /// 沒有網格的容器根物件（只為了滿足 MetalDisplayer 需要 Renderer；實際外觀由子物件提供）。
     private static GameObject Holder(string name, Vector3 position)
     {
         var go = new GameObject(name);
@@ -703,10 +703,10 @@ public static partial class CastleEntranceBuilder
         return go;
     }
 
-    /// <summary>
+    /// 
     /// 圓柱基本體預設是膠囊碰撞器：壓扁的圓盤（火盆底座、吊燈環、金幣）會變成一顆圓球，站不穩、會亂滾。
     /// 換成凸多邊形網格碰撞器，形狀才會跟外觀一致。
-    /// </summary>
+    /// 
     private static void FixCylinderCollider(GameObject go)
     {
         var capsule = go.GetComponent<CapsuleCollider>();
@@ -749,10 +749,10 @@ public static partial class CastleEntranceBuilder
         return prop;
     }
 
-    /// <summary>
+    /// 
     /// 讓敵人尋路時繞過這個可移動的物體：NavMeshObstacle 只在物體靜止時雕刻 NavMesh（被推動中不會一直重算）。
     /// radius / height 是物件本地座標（會乘上物件的縮放）。
-    /// </summary>
+    /// 
     private static void AddNavObstacle(GameObject go, float radius, float height)
     {
         var obstacle = go.AddComponent<NavMeshObstacle>();
@@ -765,7 +765,7 @@ public static partial class CastleEntranceBuilder
         obstacle.carvingTimeToStationary = .6f;
     }
 
-    /// <summary>金幣袋：很輕，Steel 推出去撞到牆會發出清脆聲響，把敵人引開。</summary>
+    /// 金幣袋：很輕，Steel 推出去撞到牆會發出清脆聲響，把敵人引開。
     private static void CoinPurse(Vector3 position)
     {
         var go = Part(PrimitiveType.Cylinder, "Coin Purse", interactives, Vector3.zero, new Vector3(.44f, .08f, .44f), gold, true);
@@ -774,7 +774,7 @@ public static partial class CastleEntranceBuilder
         MakeProp(go, 3, 0, 20, .8f, 1.7f);
     }
 
-    /// <summary>鐵箍桶：中等重量，推出去撞到敵人會造成傷害與擊退，聲響很大；撞到玩家也會受傷。</summary>
+    /// 鐵箍桶：中等重量，推出去撞到敵人會造成傷害與擊退，聲響很大；撞到玩家也會受傷。
     private static void Barrel(Vector3 position)
     {
         var go = Part(PrimitiveType.Cylinder, "Iron Barrel", interactives, Vector3.zero, new Vector3(.9f, .5f, .9f), barrelMat, true);
@@ -786,11 +786,11 @@ public static partial class CastleEntranceBuilder
         AddNavObstacle(go, .5f, 2f);
     }
 
-    /// <summary>
+    /// 
     /// 牆上的擺飾刀（一塊木板 + 兩把匕首）：平時固定在牆上，玩家用 Iron 拉它就會脫離牆面飛向自己；
     /// 站在牆前的敵人若剛好在刀與玩家之間，會被從背後刺中（傷害 ×3，一擊斃命）。
     /// side：-1 左牆、+1 右牆；half：牆的內側 |x|；z：沿走道的位置；y：高度。
-    /// </summary>
+    /// 
     private static void BladeDisplay(float side, float half, float z, float y = 2f)
     {
         // 圓形木盾底板（圓柱的軸轉成朝向房間）。
@@ -823,7 +823,7 @@ public static partial class CastleEntranceBuilder
 
     private static Mesh daggerBlade;
 
-    /// <summary>匕首：兩面開刃的尖刀身 + 護手 + 刀柄 + 圓柄頭。長軸為 +Z（刀尖朝 +Z），平面貼著牆（法線為 X）。</summary>
+    /// 匕首：兩面開刃的尖刀身 + 護手 + 刀柄 + 圓柄頭。長軸為 +Z（刀尖朝 +Z），平面貼著牆（法線為 X）。
     private static GameObject Dagger(Vector3 position, float tiltDegrees)
     {
         if (!daggerBlade)
@@ -871,7 +871,7 @@ public static partial class CastleEntranceBuilder
         return root;
     }
 
-    /// <summary>刀身網格：寬（Y 方向）漸縮成尖，厚（X 方向）很薄、中間有稜，平直著色。</summary>
+    /// 刀身網格：寬（Y 方向）漸縮成尖，厚（X 方向）很薄、中間有稜，平直著色。
     private static Mesh MakeDaggerBladeMesh()
     {
         const float length = .86f, shoulder = .22f, halfWidth = .07f, halfThick = .012f;
@@ -936,7 +936,7 @@ public static partial class CastleEntranceBuilder
         PointLight("Torch Light", position + new Vector3(-side * .5f, 1.1f, 0), new Color(1f, .55f, .25f), 3.2f, 11f, true);
     }
 
-    /// <summary>金屬火盆：玩家可以推倒（Steel）或拉倒（Iron），火熄滅後那一帶變暗，敵人更難發現你。</summary>
+    /// 金屬火盆：玩家可以推倒（Steel）或拉倒（Iron），火熄滅後那一帶變暗，敵人更難發現你。
     private static void MetalBrazier(Vector3 floorPosition)
     {
         var root = Holder("Metal Brazier", floorPosition);
@@ -955,10 +955,10 @@ public static partial class CastleEntranceBuilder
         topple.Flames = new[] { fire };
     }
 
-    /// <summary>
+    /// 
     /// 金屬柱子：整根（柱基、柱身、柱頭）是一個很重的金屬目標。玩家用 Iron 拉它，會被吸向柱子（很重，不會被拉動）；
     /// Steel 推它則把自己推開。是中庭裡拉著自己快速移動、翻越敵人視線的錨點。
-    /// </summary>
+    /// 
     private static void Pillar(Vector3 floorPosition, float width = 1.4f)
     {
         float shaft = H - 1.2f;
@@ -974,10 +974,10 @@ public static partial class CastleEntranceBuilder
         MakeMetal(root, 10000, false);
     }
 
-    /// <summary>
+    /// 
     /// 吊燈：對它發動推 / 拉，鎖鏈會斷、吊燈垂直砸下，範圍傷害 + 巨大聲響 + 蠟燭熄滅。
     /// 把它掛在敵人巡邏 / 站崗的路徑上方就是陷阱。
-    /// </summary>
+    /// 
     private static void Chandelier(Vector3 center, float areaRadius)
     {
         var root = Holder("Chandelier", center);
@@ -1100,7 +1100,7 @@ public static partial class CastleEntranceBuilder
         AddBossRoomTrigger();
     }
 
-    /// <summary>在前室盡頭放切換場景的觸發區，並確保兩個場景都在 Build Settings 中。</summary>
+    /// 在前室盡頭放切換場景的觸發區，並確保兩個場景都在 Build Settings 中。
     public static void AddBossRoomTrigger()
     {
         var existing = GameObject.Find("Boss Room Trigger");
@@ -1132,7 +1132,7 @@ public static partial class CastleEntranceBuilder
         EditorBuildSettings.scenes = scenes.ToArray();
     }
 
-    /// <summary>關卡存檔點（LevelScene）：進入關卡時依 testUnlocked 解鎖金屬並存檔。已存在就不重複建立。</summary>
+    /// 關卡存檔點（LevelScene）：進入關卡時依 testUnlocked 解鎖金屬並存檔。已存在就不重複建立。
     public static void AddSaveSetup(MetalType[] unlocked)
     {
         var existing = GameObject.Find("SaveSetup");
@@ -1149,7 +1149,7 @@ public static partial class CastleEntranceBuilder
         level.testAmount = 1f;
     }
 
-    /// <summary>入口附近的兩瓶金屬藥水（錫、鉑），撿起來補滿該金屬存量。</summary>
+    /// 入口附近的兩瓶金屬藥水（錫、鉑），撿起來補滿該金屬存量。
     public static void AddMetalPotions()
     {
         string prefabPath = AssetDatabase.GUIDToAssetPath("f50fd651b837173498737f9ed34ba927");
@@ -1295,13 +1295,13 @@ public static partial class CastleEntranceBuilder
         return route;
     }
 
-    /// <summary>
+    /// 
     /// 敵人配置（17 個）。多條路線、各有不同的難題；任何一個敵人親眼發現玩家，附近的敵人都會一起圍上來（警報）：
     /// - 中庭（樞紐）：兩組守衛各沿自己的路線繞圈巡邏（內圈繞光池、外圈沿著暗處外牆），巡邏週期不同，要抓空檔；四個埋伏者守在各出口兩側的暗處。
     /// - 西翼兵器庫：兩個 Stoic 哨兵（不理聲響）站牆邊，投擲兵守側門。解法：Zinc 哨兵引到吊燈下、或拉他們背後牆上的飾刀。
     /// - 東翼迴廊：高台上的投擲兵俯瞰全場、兩個埋伏者、一組巡邏守衛。解法：躲高台視線、金幣引開、吊燈。
     /// - 中央走道：最短但最危險——前半段有巡邏守衛，後半段是典獄長 + 兩個投擲兵。翼樓側門（z=70）可以繞過前半段。
-    /// </summary>
+    /// 
     private static void PlaceEnemies(GameObject ambusher, GameObject guard, GameObject thrower)
     {
         var enemies = new GameObject("Castle Enemies").transform;

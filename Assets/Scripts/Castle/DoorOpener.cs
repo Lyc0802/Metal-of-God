@@ -1,10 +1,10 @@
 using UnityEngine;
 
-/// <summary>
+/// 
 /// 大門的開啟動畫：兩扇門板繞外側門軸往門後（+Z）轉開。
 /// 玩家每攻擊一次（門的血量下降），門縫就開得更大一點（最多 CrackAngle）；被打破時整個打開（FullAngle）。
 /// 搭配 BreakableObstacle（DestroyOnBreak = false）：打破後碰撞與導航障礙被關掉，玩家就能走過去。
-/// </summary>
+/// 
 [RequireComponent(typeof(BreakableObstacle))]
 public class DoorOpener : MonoBehaviour
 {

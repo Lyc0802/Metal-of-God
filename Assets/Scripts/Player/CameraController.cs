@@ -1,6 +1,6 @@
 using UnityEngine;
 
-/// <summary>Owns player camera framing, orbit, collision and speed field of view.</summary>
+/// Owns player camera framing, orbit, collision and speed field of view.
 [DisallowMultipleComponent]
 public sealed class CameraController : MonoBehaviour
 {

@@ -1,8 +1,8 @@
 using UnityEngine;
 
-/// <summary>
+/// 
 /// Selects targets and supplies facing to PlayerMovement; CameraController handles the view.
-/// </summary>
+/// 
 [RequireComponent(typeof(Rigidbody))]
 public class PlayerTargetLockOn : MonoBehaviour
 {

@@ -5,9 +5,9 @@ using UnityEngine.Rendering.Universal;
 using UnityEngine.Experimental.Rendering;
 
 // Adds only missing surface lighting. Does not change exposure, scene lights or the other renderer features.
-/// <summary>
+/// 
 /// 使用材質緩衝重建 Tin 夜視補光，保留場景原有較亮的表面與特效。
-/// </summary>
+/// 
 public sealed class TinNightVisionRendererFeature : ScriptableRendererFeature
 {
     [SerializeField]

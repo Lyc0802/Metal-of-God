@@ -2,11 +2,11 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>
+/// 
 /// 瞄準金屬時，從玩家到範圍內每個金屬畫出淺藍色細線（被選取的那條較亮較粗）。
 /// 推 / 拉發出時，一道訊號極快地沿著線射向目標，線在訊號經過處變色；
 /// 實際施力由 PlayerMetalManipulator 延遲到訊號抵達目標時才開始。
-/// </summary>
+/// 
 [RequireComponent(typeof(PlayerController), typeof(PlayerMetalManipulator), typeof(PlayerMetalSelector))]
 public class MetalAimLines : MonoBehaviour
 {
@@ -176,7 +176,7 @@ public class MetalAimLines : MonoBehaviour
         StartCoroutine(Pulse(target, pull, delay));
     }
 
-    /// <summary>撞擊點的擴散光環（貼在目標表面）。</summary>
+    /// 撞擊點的擴散光環（貼在目標表面）。
     private IEnumerator Ring(Vector3 point, Vector3 normal, Color color)
     {
         var line = NewLine("Metal Impact Ring");
@@ -207,7 +207,7 @@ public class MetalAimLines : MonoBehaviour
         Destroy(line.gameObject);
     }
 
-    /// <summary>訊號沿線飛向目標：線在訊號經過處變色（亮白頭），抵達後淡出。</summary>
+    /// 訊號沿線飛向目標：線在訊號經過處變色（亮白頭），抵達後淡出。
     private IEnumerator Pulse(MetalSurface target, bool pull, float delay)
     {
         var line = NewLine("Metal Fire Pulse");

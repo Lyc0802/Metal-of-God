@@ -9,9 +9,9 @@ using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
 
 // Repeatable checks against the real assets and gameplay scene, without saved test objects.
-/// <summary>
+/// 
 /// 驗證角色動畫資產與遊戲整合；驗證與影像輸出入口分開呼叫。
-/// </summary>
+/// 
 public static class PlayerAnimationVerification
 {
     private const string Output = "Temp/AnimationRework";

@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>
+/// 
 /// 城堡入口的多路線結構（取代舊的單一長廊）：
 ///
 ///   z=104 ┌──────────┐ 前室 → Boss 房
@@ -19,7 +19,7 @@ using UnityEngine;
 ///
 /// 路線：中庭有三個出口——西通道（→兵器庫）、東通道（→迴廊）、中央大門（→中央走道，最短但最危險）。
 /// 兩翼都有側門連到中央走道的後半段，所以可以走翼樓繞過中央的巡邏，直接面對大門前的典獄長。
-/// </summary>
+/// 
 public static partial class CastleEntranceBuilder
 {
     private const float DoorHeight = 5.5f;
@@ -38,13 +38,13 @@ public static partial class CastleEntranceBuilder
         }
     }
 
-    /// <summary>沿 Z 方向的牆（固定 x）。gaps 是 (中心 z, 寬度) 成對的開口（門洞），門洞上方有牆楣。</summary>
+    /// 沿 Z 方向的牆（固定 x）。gaps 是 (中心 z, 寬度) 成對的開口（門洞），門洞上方有牆楣。
     private static void WallX(float x, float z0, float z1, params float[] gaps)
     {
         BuildWall(true, x, z0, z1, gaps);
     }
 
-    /// <summary>沿 X 方向的牆（固定 z）。gaps 是 (中心 x, 寬度) 成對的開口。</summary>
+    /// 沿 X 方向的牆（固定 z）。gaps 是 (中心 x, 寬度) 成對的開口。
     private static void WallZ(float z, float x0, float x1, params float[] gaps)
     {
         BuildWall(false, z, x0, x1, gaps);
@@ -109,19 +109,19 @@ public static partial class CastleEntranceBuilder
         WallZ(76.5f, 5, 23, new float[0]);
     }
 
-    /// <summary>沿 z 方向的火把（牆在 x = side*W，面向房間內側）：side=+1 右牆、-1 左牆；W 是牆內側離中線的距離。</summary>
+    /// 沿 z 方向的火把（牆在 x = side*W，面向房間內側）：side=+1 右牆、-1 左牆；W 是牆內側離中線的距離。
     private static void WallTorch(float side, float wallX, float z, float y = 3.2f)
     {
         Torch(new Vector3(side * (wallX - .4f), y, z), side);
     }
 
-    /// <summary>牆在 x = wallX、房間在牆的 +x 側（翼樓靠近中央走道的那面牆）的火把。</summary>
+    /// 牆在 x = wallX、房間在牆的 +x 側（翼樓靠近中央走道的那面牆）的火把。
     private static void WallTorchFacingEast(float wallX, float z, float y = 3.2f)
     {
         Torch(new Vector3(wallX + .4f, y, z), -1);
     }
 
-    /// <summary>牆在 x = wallX、房間在牆的 -x 側的火把。</summary>
+    /// 牆在 x = wallX、房間在牆的 -x 側的火把。
     private static void WallTorchFacingWest(float wallX, float z, float y = 3.2f)
     {
         Torch(new Vector3(wallX - .4f, y, z), 1);
@@ -316,7 +316,7 @@ public static partial class CastleEntranceBuilder
 
     // ------------------------------------------------------------------ patrol routes
 
-    /// <summary>建立一條巡邏路線（循環）。路徑點放在場景根目錄的 "Patrol Routes" 底下（不會被烘進 NavMesh）。</summary>
+    /// 建立一條巡邏路線（循環）。路徑點放在場景根目錄的 "Patrol Routes" 底下（不會被烘進 NavMesh）。
     private static Transform[] Route(string name, params Vector3[] points)
     {
         if (!routes)

@@ -1,8 +1,8 @@
 using UnityEngine;
 
-/// <summary>
+/// 
 /// 撞擊點的小粉塵特效。粒子系統與貼圖在第一次使用時由程式建立，不需要任何資產或場景設定。
-/// </summary>
+/// 
 public static class DustPuff
 {
     private static GameObject template;
@@ -102,7 +102,7 @@ public static class DustPuff
         return template;
     }
 
-    /// <summary>在撞擊點噴出小粉塵，沿撞擊面的法線方向擴散。speed 越大粉塵越多。</summary>
+    /// 在撞擊點噴出小粉塵，沿撞擊面的法線方向擴散。speed 越大粉塵越多。
     public static void Play(Vector3 point, Vector3 normal, float speed)
     {
         var puff = Object.Instantiate(Template());

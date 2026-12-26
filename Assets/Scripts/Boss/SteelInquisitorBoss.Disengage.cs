@@ -1,9 +1,9 @@
 using System.Collections;
 using UnityEngine;
 
-/// <summary>
+/// 
 /// 鋼鐵審判者的「拉開距離」：玩家一直貼身近戰時，Boss 會後躍到遠處，並立刻接遠程技能。
-/// </summary>
+/// 
 public partial class SteelInquisitorBoss
 {
     [Header("Disengage (back-leap to open distance)")]
@@ -104,7 +104,7 @@ public partial class SteelInquisitorBoss
         CurrentAttack = "";
     }
 
-    /// <summary>在場內挑一個離玩家夠遠、沒有擋住的落點；挑不到時回傳目前位置。</summary>
+    /// 在場內挑一個離玩家夠遠、沒有擋住的落點；挑不到時回傳目前位置。
     private Vector3 PickRetreatSpot()
     {
         Vector3 here = transform.position;

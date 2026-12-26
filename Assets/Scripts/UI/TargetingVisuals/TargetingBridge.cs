@@ -4,13 +4,13 @@ using UnityEngine.InputSystem;
 
 public enum TargetKind { None, Metal, Emotion }
 
-/// <summary>
+/// 
 /// 把組員的瞄準與推拉狀態，整理成 TargetUI 需要的資料。只讀不寫，不會影響推拉本身。
 ///   選目標：PlayerMetalSelector（按住右鍵時，畫面中央射線打到的金屬或敵人）
 ///   推拉金屬：PlayerMetalManipulator（滾輪往上 = 鋼推、往下 = 鐵拉）
 ///   操控敵人：PlayerEnemyManipulator（滾輪往上 = 鋅、往下 = 黃銅）
 /// 掛在 Player 上（TargetingSetup 會自動加上）。
-/// </summary>
+/// 
 [DefaultExecutionOrder(100)]   // 在 PlayerController 之後執行，讀到的是這一幀已更新的狀態
 public class TargetingBridge : MonoBehaviour
 {

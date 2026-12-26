@@ -1,9 +1,9 @@
 using System;
 using UnityEngine;
 
-/// <summary>
+/// 
 /// 保存音源與聲音參數，讓 Tin 等感知能力套用統一的音效調整。
-/// </summary>
+/// 
 [RequireComponent(typeof(AudioSource))]
 public class SoundEmitter : MonoBehaviour
 {

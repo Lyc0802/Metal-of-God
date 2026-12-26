@@ -3,12 +3,12 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-/// <summary>
+/// 
 /// 接續下一關：玩家走進觸發區 → 記下目前的狀態（金屬解鎖、存量、角色）→ 淡出 → 載入下一關 → 淡入。
 /// 下一關的 LevelScene 收到狀態後，會在關卡開頭存檔。
 /// 下一關的場景必須加進 Build Profiles / Build Settings 的場景清單。
 /// 用法：放一個有 Collider 的物件（勾 Is Trigger），掛上這個元件，填 Next Scene。
-/// </summary>
+/// 
 [RequireComponent(typeof(Collider))]
 public class LevelExitTrigger : MonoBehaviour
 {

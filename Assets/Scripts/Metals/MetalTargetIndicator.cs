@@ -1,8 +1,8 @@
 using UnityEngine;
 
-/// <summary>
+/// 
 /// 顯示目前金屬接觸面的選取提示，不負責選取或施力。
-/// </summary>
+/// 
 public class MetalTargetIndicator : MonoBehaviour
 {
     [Min(.01f)]

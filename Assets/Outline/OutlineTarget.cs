@@ -3,9 +3,9 @@ using UnityEngine;
 
 namespace SimpleOutline
 {
-    /// <summary>
+    /// 
     /// 一般 Outline 的目標與顏色設定，透過每個 Renderer 的屬性區塊控制顯示。
-    /// </summary>
+    /// 
     [DisallowMultipleComponent]
     public class OutlineTarget : MonoBehaviour
     {

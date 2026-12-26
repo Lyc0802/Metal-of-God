@@ -2,11 +2,11 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
 
-/// <summary>
+/// 
 /// 投擲型敵人（Steel 使用者）：與玩家保持距離，蓄力後把金屬碎片射向玩家。
 /// 碎片是可被玩家推 / 拉的金屬：玩家把它推回去就能傷害敵人。
 /// Zinc 讓它連續快速射擊，Brass 讓它安靜下來不再攻擊。
-/// </summary>
+/// 
 [RequireComponent(typeof(Enemy))]
 public class EnemyShooter : MonoBehaviour
 {
@@ -53,14 +53,14 @@ public class EnemyShooter : MonoBehaviour
 
     private const float FollowThrough = .25f;
 
-    /// <summary>親眼看到玩家（有視線、在偵測範圍內）。</summary>
+    /// 親眼看到玩家（有視線、在偵測範圍內）。
     public bool SeesPlayer { get; private set; }
-    /// <summary>被 Brass 安撫中。</summary>
+    /// 被 Brass 安撫中。
     public bool IsCalmed => Sus ? Sus.RecentlyBrassed : IsBrass;
 
     private EnemySuspicion suspicion;
     private bool suspicionResolved;
-    /// <summary>懷疑值系統（沒有這個元件時維持舊的 Zinc / Brass 計時效果）。</summary>
+    /// 懷疑值系統（沒有這個元件時維持舊的 Zinc / Brass 計時效果）。
     public EnemySuspicion Sus
     {
         get
@@ -75,23 +75,23 @@ public class EnemyShooter : MonoBehaviour
         }
     }
 
-    /// <summary>被 Brass 安撫 / 懷疑值不夠高：不攻擊。</summary>
+    /// 被 Brass 安撫 / 懷疑值不夠高：不攻擊。
     private bool Subdued => Sus ? !Sus.IsAggressive : IsBrass;
-    /// <summary>正在走向聲響來源（由 EnemySenses 設定）；此時不會把路徑清掉。</summary>
+    /// 正在走向聲響來源（由 EnemySenses 設定）；此時不會把路徑清掉。
     public bool Investigating { get; set; }
     private float alertedUntil;
 
-    /// <summary>同伴發出警報：這段時間內視為發現玩家。</summary>
+    /// 同伴發出警報：這段時間內視為發現玩家。
     public void Alert(float seconds)
     {
         alertedUntil = Mathf.Max(alertedUntil, Time.time + seconds);
     }
 
-    /// <summary>正在蓄力 / 投擲中（給動畫用）。</summary>
+    /// 正在蓄力 / 投擲中（給動畫用）。
     public bool IsThrowing => throwing;
-    /// <summary>整段投擲動作的時間（蓄力 + 收招）。</summary>
+    /// 整段投擲動作的時間（蓄力 + 收招）。
     public float AttackAnimationTime => Windup + FollowThrough;
-    /// <summary>碎片射出的時間點佔整段動作的比例。</summary>
+    /// 碎片射出的時間點佔整段動作的比例。
     public float FireFraction => Windup / (Windup + FollowThrough);
 
     private bool IsZinc => effect == EnemyActionType.Zinc && Time.time < effectEndsAt;
@@ -292,7 +292,7 @@ public class EnemyShooter : MonoBehaviour
         }
     }
 
-    /// <summary>找一個可以推向玩家的金屬道具：夠輕、離自己夠近、能看到、道具到玩家之間沒有東西擋住、撞到會傷人。</summary>
+    /// 找一個可以推向玩家的金屬道具：夠輕、離自己夠近、能看到、道具到玩家之間沒有東西擋住、撞到會傷人。
     private LooseMetalProp FindPushTarget(Vector3 playerPoint)
     {
         LooseMetalProp best = null;
@@ -336,7 +336,7 @@ public class EnemyShooter : MonoBehaviour
         return best;
     }
 
-    /// <summary>道具已經浮在空中：直接瞄準玩家砸過去（直線飛行，撞到東西才下墜），標記成敵人推的：只傷玩家，不傷敵人。</summary>
+    /// 道具已經浮在空中：直接瞄準玩家砸過去（直線飛行，撞到東西才下墜），標記成敵人推的：只傷玩家，不傷敵人。
     private void PushProp(LooseMetalProp prop)
     {
         if (!prop || !FindPlayer())
@@ -358,7 +358,7 @@ public class EnemyShooter : MonoBehaviour
         prop.Arm(time + 2.5f, true);
     }
 
-    /// <summary>浮在頭頂的碎片：蓄力時從手升到頭上，射出時直接瞄準玩家。</summary>
+    /// 浮在頭頂的碎片：蓄力時從手升到頭上，射出時直接瞄準玩家。
     private BossProjectile heldShard;
 
     private void DropHeldShard()
@@ -370,7 +370,7 @@ public class EnemyShooter : MonoBehaviour
         }
     }
 
-    /// <summary>蓄力時從手到道具的藍色細線（Steel 的視覺提示）。</summary>
+    /// 蓄力時從手到道具的藍色細線（Steel 的視覺提示）。
     private void ShowPushLine(Vector3 hand, Vector3 propPosition)
     {
         if (!pushLine)

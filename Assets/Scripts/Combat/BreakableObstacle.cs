@@ -1,8 +1,8 @@
 using UnityEngine;
 
-/// <summary>
+/// 
 /// 處理可破壞障礙物的生命與破壞反應，劍擊破壞須符合 Pewter 條件。
-/// </summary>
+/// 
 public class BreakableObstacle : MonoBehaviour
 {
     [Min(1)]
@@ -12,7 +12,7 @@ public class BreakableObstacle : MonoBehaviour
     public bool IsBroken { get; private set; }
     [Tooltip("打破後是否直接把物件銷毀。關閉時物件保留（碰撞與導航障礙會關掉），給大門等有開啟動畫的物件使用。")]
     public bool DestroyOnBreak = true;
-    /// <summary>被打破的瞬間觸發（物件保留時才有意義）。</summary>
+    /// 被打破的瞬間觸發（物件保留時才有意義）。
     public event System.Action Broken;
 
     public Vector3 TargetPoint
@@ -24,10 +24,10 @@ public class BreakableObstacle : MonoBehaviour
         }
     }
 
-    /// <summary>
+    /// 
     /// 距離 from 最近的表面點。大型障礙（整面門）的碰撞箱中心離玩家很遠，
     /// 用中心點算揮劍距離會永遠打不到，所以近戰判定要用表面最近點。
-    /// </summary>
+    /// 
     public Vector3 ClosestPointTo(Vector3 from)
     {
         bool found = false;

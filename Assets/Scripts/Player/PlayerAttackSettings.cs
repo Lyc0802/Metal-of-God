@@ -1,6 +1,6 @@
 using UnityEngine;
 
-/// <summary>Shared settings for one attack, consumed by combat, movement, animation and effects.</summary>
+/// Shared settings for one attack, consumed by combat, movement, animation and effects.
 [System.Serializable]
 public sealed class PlayerAttackSettings
 {

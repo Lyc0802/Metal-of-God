@@ -1,12 +1,12 @@
 using System.Linq;
 using UnityEngine;
 
-/// <summary>
+/// 
 /// 地形高度適應（Generic rig，動畫之後執行；不寫入 root）。
 /// 只依「腳下地面」與「身體下方地面」的高度差調整每隻腳的高度，需要時骨盆下沉讓腳搆到地，
 /// 腳掌順著斜坡傾斜。水平位置完全保留動畫、不鎖腳，因此不會出現拉扯或瞬移；
 /// 防滑步由動畫播放速度（WalkRate）與移動速度的匹配處理。
-/// </summary>
+/// 
 [DefaultExecutionOrder(20)]
 public sealed class ActionFootPlacement : MonoBehaviour
 {
