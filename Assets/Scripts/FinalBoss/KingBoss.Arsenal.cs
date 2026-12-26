@@ -28,12 +28,12 @@ public sealed partial class KingBoss
         }
         if (recall) pool.Sort((a,b) => RecallScore(b).CompareTo(RecallScore(a)));
         else pool.Sort((a,b) => Vector3.Distance(a.Position,Target).CompareTo(Vector3.Distance(b.Position,Target)));
-        int n = Mathf.Min(pool.Count,Random.Range(3,6));
+        int n = Mathf.Min(pool.Count,Random.Range(5,9));
         if (n == 0) { countsAsAttack=false; yield break; }
         ActivateMetal(recall ? Iron : Steel);
         Cue(recall ? Color.magenta : Color.cyan,
             recall ? BossAudio.Kind.Reclaim : BossAudio.Kind.SpinWindup);
-        motion.PlayAttack(1.3f,.62f);
+        StartGesture(recall ? Move.Recall : Move.Volley, .8f);
         var offsets = new Vector3[n];
         for (int i=0;i<n;i++)
         {
@@ -55,6 +55,7 @@ public sealed partial class KingBoss
             if (!p.Primed || !Eligible(p)) continue;
             Vector3 direction=(recall ? Chest : aim+offsets[i])-p.Position;
             if (direction.sqrMagnitude < .1f) { p.Unprime(); continue; }
+            ReleaseGesture();
             p.Fire(transform,direction.normalized*(recall ? 23 : 29),recall);
             BossAudio.Play(BossAudio.Kind.AxeThrow,p.Position,.66f);
             yield return new WaitForSeconds(.2f);
@@ -64,8 +65,9 @@ public sealed partial class KingBoss
     IEnumerator Burst(bool pull)
     {
         Cue(pull ? new Color(.25f,.12f,1) : new Color(.02f,.43f,1),BossAudio.Kind.SpinWindup);
-        motion.PlayAttack(1,.6f);
+        StartGesture(pull ? Move.Pull : Move.Push, .6f);
         yield return new WaitForSeconds(.6f);
+        ReleaseGesture();
         bool fired=false;
         foreach (var p in props)
         {
@@ -96,8 +98,9 @@ public sealed partial class KingBoss
     {
         ActivateMetal(Zinc);
         Cue(new Color(.58f,1,.02f),BossAudio.Kind.ShoutBlast);
-        motion.PlayAttack(.95f,.5f);
+        StartGesture(Move.Rally, .45f);
         yield return new WaitForSeconds(.45f);
+        ReleaseGesture();
         Rally(false);
     }
 
@@ -328,9 +331,10 @@ public sealed partial class KingBoss
         }
     }
 
-    // Opening rally has its own short flash above the crown.
+    // Opening rally has its own short flash above the king.
     IEnumerator SummonFlash()
     {
+        summonStarted = Time.time;
         var beacon = new GameObject("Summon Flash").AddComponent<Light>();
         beacon.transform.SetParent(transform,false);
         beacon.transform.localPosition = Vector3.up * 3;
@@ -381,16 +385,14 @@ public sealed partial class KingBoss
         heldBottle=Instantiate(healingBottle,transform);
         heldBottle.transform.localScale=Vector3.one*2.6f;
         float hp=self.CurrentHealth;
-        Vector3 hand=leftHand ? transform.InverseTransformPoint(leftHand.position) : new Vector3(-.6f,1.1f,.25f);
+        StartGesture(Move.Drink, drinkTime * .65f);
         for (float t=0;t<drinkTime && self.CurrentHealth>=hp;t+=Time.deltaTime)
         {
-            float f=Mathf.SmoothStep(0,1,t/Mathf.Max(.01f,drinkTime*.65f));
-            heldBottle.transform.localPosition=Vector3.Lerp(hand,new Vector3(-.13f,2.03f,.43f),f);
-            heldBottle.transform.localRotation=Quaternion.Euler(-115*f,0,18);
             yield return null;
         }
         if (self.CurrentHealth < hp)
         {
+            EndGesture();
             drinkBlockedRounds=Random.Range(2,4);
             var pickup = new GameObject("Dropped All");
             Vector3 drop=transform.position+transform.right*.88f;
@@ -428,13 +430,7 @@ public sealed partial class KingBoss
 
     void Equip()
     {
-        Transform head=null;
-        foreach (var bone in motion.GetComponentsInChildren<Transform>())
-        {
-            if (bone.name=="head") head=bone;
-            if (bone.name=="hand_l") leftHand=bone;
-        }
-        if (head) crown.SetParent(head,true);
+        BindGestureBones();
         signal=new GameObject("Metal Tell").AddComponent<Light>();
         signal.transform.SetParent(transform,false);
         signal.transform.localPosition=new Vector3(0,1.7f,.8f);

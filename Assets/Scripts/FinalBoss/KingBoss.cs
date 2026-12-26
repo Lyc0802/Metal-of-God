@@ -9,7 +9,7 @@ public sealed partial class KingBoss : MonoBehaviour
 {
     [Header("Throne hall")]
     public Transform arsenal, garrison;
-    public Transform crown, stairWalkway;
+    public Transform stairWalkway;
     [SerializeField] GameObject throneExit;
     [Header("Reinforcement Prefabs / 援軍預製物")]
     [Tooltip("Castle/Prefabs 下的 Guard、Thrower、Ambusher")]
@@ -18,6 +18,7 @@ public sealed partial class KingBoss : MonoBehaviour
     public float weight = 150;
     [Header("Spacing and reinforcements")]
     [Min(5)] public float retreatRange = 9f;
+    [Range(0f, 1f)] public float anchorEscapeChance = .75f;
     [Min(1)] public float guardSpeedMultiplier = 2.5f;
     [Min(1)] public float rallyCooldown = 9f;
     [Min(0)] public float teleportAfter = 10f;
@@ -37,18 +38,18 @@ public sealed partial class KingBoss : MonoBehaviour
     [SerializeField] RoyalChandelier[] chandeliers;
     RoyalChandelier castingLamp;
     int drops;
-    enum Move { None, Volley, Recall, Push, Pull, Rise, Grapple, Rally, Drop, Drag }
+    enum Move { None, Volley, Recall, Push, Pull, Rise, Grapple, Rally, Drop, Drag, Drink, Summon }
     static readonly MetalType[] Metals = { Steel, Iron, Zinc, Pewter };
     int drinkBlockedRounds;
     readonly Dictionary<Move,float> ready = new();
     Enemy self;
+    Collider kingBody;
     PlayerHealth player;
     EnemyProceduralMotion motion;
     NavMeshAgent agent;
     RoyalMetal[] props;
     MetalDisplayer[] anchors;
     Light signal;
-    Transform leftHand;
     Vector3 home;
     bool active, busy, phaseTwo, drank;
     bool countsAsAttack;
@@ -64,6 +65,7 @@ public sealed partial class KingBoss : MonoBehaviour
     void Start()
     {
         self = GetComponent<Enemy>();
+        kingBody = GetComponent<Collider>();
         if (!garrison)
         {
             var existing = GameObject.Find("Garrison");
@@ -91,12 +93,18 @@ public sealed partial class KingBoss : MonoBehaviour
     void OnDestroy()
     {
         if (self) self.Died -= Die;
+        if (ashSurface) Destroy(ashSurface);
+        if (ashTexture) Destroy(ashTexture);
+        if (ashMaterial) Destroy(ashMaterial);
     }
 
     void Die(Enemy dead)
     {
+        RestorePose();
         active = false;
-        if (throneExit) throneExit.SetActive(true);
+        BossMusic.Stop();
+        // The finale owns the lifetime, including the last subtitle.
+        dead.DestroyDelay = -1;
         foreach (var order in garrison.GetComponentsInChildren<KingOrders>()) order.enabled = false;
         StopAllCoroutines();
         if (castingLamp)
@@ -108,19 +116,22 @@ public sealed partial class KingBoss : MonoBehaviour
         if (heldBottle) Destroy(heldBottle);
         signal.enabled = false;
         agent.enabled = false;
-        GetComponent<Collider>().enabled = false;
+        kingBody.enabled = false;
         BossAudio.Play(BossAudio.Kind.Death, transform.position);
+        StartCoroutine(Finale());
     }
 
     void ActivateMetal(MetalType type) => self.GetMetal(type).IsEnabled = true;
 
     void Update()
     {
+        RestorePose();
         if (!player || self.IsDead || player.IsDead || Time.timeScale == 0) return;
         if (!active)
         {
             if (Ratio >= 1 && (Target.y < home.y - 1 || Target.z < 22 || Distance > 34)) return;
             active = true;
+            BossMusic.Begin();
             summonRemaining = checkHallAfter;
             Debug.Log($"[KingBoss] 開戰，援軍 Prefab {reinforcementPrefabs.Length} 種，{checkHallAfter} 秒後檢查王座廳。", this);
             StartCoroutine(BringGuardsToStairs());
@@ -135,6 +146,7 @@ public sealed partial class KingBoss : MonoBehaviour
         if (!phaseTwo && Ratio <= phaseThreshold)
         {
             phaseTwo = true;
+            BossMusic.EnterPhase2();
             ready.Remove(Move.Drop);
             nextDecision = Mathf.Max(nextDecision, Time.time + .9f);
             BossAudio.Play(BossAudio.Kind.PhaseRoar, Chest);
@@ -215,7 +227,8 @@ public sealed partial class KingBoss : MonoBehaviour
         if (Target.y < home.y - 1 || Target.z < 21) return false;
         float d = Distance;
         float horizontal = Flat(Target - Chest).magnitude;
-        if (horizontal < retreatRange && Ready(Move.Grapple))
+        // One roll covers both the Iron escape and its Steel fallback.
+        if (horizontal < retreatRange && Ready(Move.Grapple) && Random.value < anchorEscapeChance)
         {
             if (PlanFlight(true, out var retreat))
             {
@@ -264,7 +277,7 @@ public sealed partial class KingBoss : MonoBehaviour
             foreach (var item in chandeliers)
             {
                 if (!item || !item.Landed) allDown = false;
-                if (!item || !item.Hanging) continue;
+                if (!item || !item.Hanging || item.IsAbove(kingBody)) continue;
                 float gap = Flat(item.transform.position - Target).magnitude;
                 if (gap >= closest) continue;
                 closest = gap;
@@ -315,20 +328,25 @@ public sealed partial class KingBoss : MonoBehaviour
         ActivateMetal(Iron);
         Cue(drag ? new Color(.7f,.1f,1) : new Color(1,.12f,.02f), BossAudio.Kind.SpinWindup);
         float windup = drag ? .85f : 1.1f;
-        motion.PlayAttack(windup, .5f);
+        StartGesture(drag ? Move.Drag : Move.Drop, windup);
         for (float t = 0; t < windup; t += Time.deltaTime)
         {
             lamp.Warn(t / windup);
             yield return null;
         }
         float strength = self.GetMetal(Pewter).IsEnabled ? weight * 2 : weight;
-        if (!self.GetMetal(Pewter).IsEnabled || strength <= lamp.Weight)
+        // The king can retreat into the drop zone during the warning.
+        if (!self.GetMetal(Pewter).IsEnabled || strength <= lamp.Weight ||
+            (!drag && lamp.IsAbove(kingBody)))
         {
+            if (!drag) ready.Remove(Move.Drop);
+            countsAsAttack = false;
             lamp.CancelWarning();
             castingLamp = null;
             yield break;
         }
-        lamp.Release(player, Chest);
+        ReleaseGesture();
+        lamp.Release(player, Chest, garrison);
         if (drag)
         {
             Vector3 direction = Flat(Chest - lamp.transform.position).normalized;
@@ -359,6 +377,7 @@ public sealed partial class KingBoss : MonoBehaviour
     IEnumerator Perform(IEnumerator action)
     {
         yield return action;
+        EndGesture();
         if (countsAsAttack)
         {
             drank = false;

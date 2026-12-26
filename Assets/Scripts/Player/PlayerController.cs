@@ -217,6 +217,14 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
+        var keyboard = Keyboard.current;
+        if (keyboard != null && keyboard.cKey.isPressed && keyboard.tKey.isPressed &&
+            (keyboard.cKey.wasPressedThisFrame || keyboard.tKey.wasPressedThisFrame))
+        {
+            combat.AttackDamage = 100f;
+            Debug.Log("[Cheat] Sword damage set to 100.", this);
+        }
+
         if (sprintAction.WasPressedThisFrame())
         {
             movement.ToggleSprint();

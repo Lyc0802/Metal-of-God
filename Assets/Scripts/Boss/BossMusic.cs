@@ -17,6 +17,7 @@ public class BossMusic : MonoBehaviour
     public const float FadeOutSeconds = 3f;
 
     private static BossMusic instance;
+    public static bool IsActive => instance && (instance.target1 > 0f || instance.target2 > 0f);
 
     private AudioSource phase1, phase2;
     private float target1, target2;

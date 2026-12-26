@@ -122,7 +122,7 @@ public class EnemyRenderCuller : MonoBehaviour
         foreach (var enemy in FindObjectsByType<Enemy>(FindObjectsSortMode.None))
         {
             // Boss 又大又重要，一直繪製；已經登記過的不重複。
-            if (known.Contains(enemy) || enemy.GetComponent<SteelInquisitorBoss>())
+            if (known.Contains(enemy) || enemy.GetComponent<SteelInquisitorBoss>() || enemy.GetComponent<KingBoss>())
             {
                 continue;
             }

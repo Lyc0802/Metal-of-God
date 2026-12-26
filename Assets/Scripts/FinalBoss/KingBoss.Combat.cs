@@ -69,16 +69,18 @@ public sealed partial class KingBoss
         Vector3 from=transform.position;
         Face(landing-from);
         agent.enabled=false;
-        motion.PlayAttack(.9f,.48f);
+        StartGesture(type == Iron ? Move.Grapple : Move.Rise, .26f);
         for (float t=0;t<1;)
         {
             t=Mathf.Min(1,t+Time.deltaTime/.92f);
+            if (t >= .28f && !gestureReleased) ReleaseGesture();
             transform.position=Arc(from,landing,height,t);
             yield return null;
         }
         agent.enabled=true;
         agent.Warp(landing);
         agent.isStopped=true;
+        EndGesture();
         yield return new WaitForSeconds(.48f);
     }
 }

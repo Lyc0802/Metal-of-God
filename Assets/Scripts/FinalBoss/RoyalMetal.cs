@@ -5,6 +5,7 @@ using UnityEngine;
 public sealed class RoyalMetal : MonoBehaviour
 {
     public bool sword;
+    [SerializeField] Vector3 swordHitSize = new(.48f, .44f, 1.65f);
     public float Weight => metal.weight;
     public bool Available => !Held && Time.time >= protectedUntil && !hostile;
     public bool Held => player && player.IsLocked && player.Target.Metal == metal;
@@ -14,7 +15,7 @@ public sealed class RoyalMetal : MonoBehaviour
     Rigidbody body;
     MetalDisplayer metal;
     PlayerMetalManipulator player;
-    Vector3 home, liftStart, pinNormal, homeNormal;
+    Vector3 home, liftStart;
     Quaternion homeRotation;
     bool hostile, playerShot, returning;
     float protectedUntil, expires;
@@ -34,7 +35,6 @@ public sealed class RoyalMetal : MonoBehaviour
         homeRotation = body.rotation;
         if (sword)
         {
-            if (body.isKinematic) homeNormal = pinNormal = -(homeRotation * Vector3.forward);
             cue = gameObject.AddComponent<Light>();
             cue.type = LightType.Point;
             cue.range = 2.8f;
@@ -60,11 +60,11 @@ public sealed class RoyalMetal : MonoBehaviour
     void OnManipulated(MetalSurface target, bool pull, float pulse)
     {
         if (target.Metal != metal || Weight >= player.Weight) return;
-        ExtractSword();
         Unprime();
         EndFlight();
         Dynamic();
         playerShot = true;
+        previousCenter = body.worldCenterOfMass;
         protectedUntil = Time.time + 1.1f;
     }
 
@@ -72,6 +72,7 @@ public sealed class RoyalMetal : MonoBehaviour
     {
         if (thrown != body || hostile) return;
         playerShot = true;
+        previousCenter = body.worldCenterOfMass;
         protectedUntil = Time.time + 1.2f;
     }
 
@@ -80,23 +81,6 @@ public sealed class RoyalMetal : MonoBehaviour
         body.isKinematic = false;
         body.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
         body.useGravity = true;
-    }
-
-    void Pin()
-    {
-        body.collisionDetectionMode = CollisionDetectionMode.Discrete;
-        body.isKinematic = true;
-        body.useGravity = false;
-    }
-
-    // A stuck blade has its tip inside the surface. Withdraw along the contact
-    // normal before sweeping or rotating, including when the player takes it.
-    void ExtractSword()
-    {
-        if (!sword || pinNormal == Vector3.zero) return;
-        body.position += pinNormal * .42f;
-        pinNormal = Vector3.zero;
-        ClearSurface(body.rotation);
     }
 
     void ClearSurface(Quaternion rotation)
@@ -125,8 +109,10 @@ public sealed class RoyalMetal : MonoBehaviour
 
     public void Prime(bool recall)
     {
-        Pin();
-        ExtractSword();
+        playerShot = false;
+        body.collisionDetectionMode = CollisionDetectionMode.Discrete;
+        body.isKinematic = true;
+        body.useGravity = false;
         liftStart = Position;
         Primed = true;
         cue.color = recall ? new Color(1,.38f,.06f) : new Color(.28f,.65f,1);
@@ -158,7 +144,6 @@ public sealed class RoyalMetal : MonoBehaviour
     {
         if (sword)
         {
-            ExtractSword();
             var rotation = Quaternion.LookRotation(velocity);
             ClearSurface(rotation);
             body.rotation = rotation;
@@ -194,11 +179,11 @@ public sealed class RoyalMetal : MonoBehaviour
             if (Held) player.Release();
             Unprime();
             EndFlight();
-            Pin();
+            Dynamic();
+            body.linearVelocity = Vector3.zero;
+            body.angularVelocity = Vector3.zero;
             body.position = home;
             body.rotation = homeRotation;
-            pinNormal = homeNormal;
-            if (!sword) Dynamic();
             return;
         }
         CheckSwordPath();
@@ -213,19 +198,36 @@ public sealed class RoyalMetal : MonoBehaviour
         if (!Held && playerShot && body.linearVelocity.sqrMagnitude < .1f) playerShot = false;
     }
 
-    bool BlocksSword(Collider other) =>
-        other.attachedRigidbody != body && other != kingShape &&
-        !Physics.GetIgnoreLayerCollision(gameObject.layer, other.gameObject.layer) &&
-        !Physics.GetIgnoreCollision(shape, other);
+    bool SwordTarget(Collider other, Vector3 origin)
+    {
+        if (other.attachedRigidbody == body || other == kingShape) return false;
+        Component target = hostile ? (Component)other.GetComponentInParent<PlayerHealth>()
+                                   : other.GetComponentInParent<Enemy>();
+        // A wider damage box may graze the floor. Only check cover toward the victim.
+        return target && !Physics.GetIgnoreLayerCollision(gameObject.layer, other.gameObject.layer)
+            && !Physics.GetIgnoreCollision(shape, other)
+            && CombatSight.Clear(origin, other.ClosestPoint(origin), transform, target.transform);
+    }
+
+    void HitSwordTarget(Collider other)
+    {
+        if (hostile) HitPlayer(other.GetComponentInParent<PlayerHealth>());
+        else HitEnemy(other.GetComponentInParent<Enemy>());
+    }
 
     // Sweep only the distance already travelled, so a last-moment parry still works.
     void CheckSwordPath()
     {
-        if (!hostile || !sword || !(shape is BoxCollider box)) return;
+        if (!sword || (!hostile && !playerShot)) return;
         Vector3 center = body.worldCenterOfMass;
         Vector3 travel = center - previousCenter;
+        if (playerShot && (Held || body.linearVelocity.sqrMagnitude < 16f))
+        {
+            previousCenter = center;
+            return;
+        }
         float distance = travel.magnitude;
-        Vector3 half = Vector3.Scale(box.size, box.transform.lossyScale) * .5f;
+        Vector3 half = Vector3.Scale(swordHitSize, shape.transform.lossyScale) * .5f;
         if (distance > .0001f)
         {
             int count = Physics.BoxCastNonAlloc(previousCenter, half, travel / distance,
@@ -235,14 +237,14 @@ public sealed class RoyalMetal : MonoBehaviour
             for (int i = 0; i < count; i++)
             {
                 var hit = sweepHits[i];
-                if (hit.distance >= nearest || !BlocksSword(hit.collider)) continue;
+                if (hit.distance >= nearest || !SwordTarget(hit.collider, previousCenter)) continue;
                 nearest = hit.distance;
                 first = hit.collider;
             }
             previousCenter = center;
             if (first)
             {
-                HitPlayer(first.GetComponentInParent<PlayerHealth>());
+                HitSwordTarget(first);
                 return;
             }
         }
@@ -253,10 +255,8 @@ public sealed class RoyalMetal : MonoBehaviour
         for (int i = 0; i < contacts; i++)
         {
             var other = overlaps[i];
-            if (!BlocksSword(other)) continue;
-            var victim = other.GetComponentInParent<PlayerHealth>();
-            if (!victim) continue;
-            HitPlayer(victim);
+            if (!SwordTarget(other, center)) continue;
+            HitSwordTarget(other);
             return;
         }
     }
@@ -267,6 +267,15 @@ public sealed class RoyalMetal : MonoBehaviour
         body.linearVelocity *= .12f;
         EndFlight();
         victim.TakeDamage(sword ? 9 : 14);
+        BossAudio.Play(BossAudio.Kind.ProjectileHit, Position);
+    }
+
+    void HitEnemy(Enemy enemy)
+    {
+        if (!playerShot || !enemy) return;
+        body.linearVelocity *= .12f;
+        EndFlight();
+        enemy.TakeDamage(sword ? 32 : 45);
         BossAudio.Play(BossAudio.Kind.ProjectileHit, Position);
     }
 
@@ -284,26 +293,12 @@ public sealed class RoyalMetal : MonoBehaviour
                 return;
             }
             if (!playerShot || !enemy || speed < 4) return;
-            enemy.TakeDamage(sword ? 32 : 45);
-            body.linearVelocity *= .12f;
-            EndFlight();
-            BossAudio.Play(BossAudio.Kind.ProjectileHit, Position);
+            HitEnemy(enemy);
             return;
         }
         if (hit.collider.attachedRigidbody || Held || hit.contactCount == 0) return;
-        if (hostile && sword)
-        {
-            CheckSwordPath();
-            if (!hostile) return;
-        }
-        bool stick = sword && (hostile || playerShot) && speed >= 3;
+        if (!hostile && !playerShot) return;
+        CheckSwordPath();
         EndFlight();
-        if (!stick) return;
-        ContactPoint contact = hit.GetContact(0);
-        Pin();
-        pinNormal = contact.normal;
-        body.rotation = Quaternion.LookRotation(-contact.normal);
-        body.position = contact.point + contact.normal * .61f;
-        BossAudio.Play(BossAudio.Kind.AxeStick, Position, .6f);
     }
 }

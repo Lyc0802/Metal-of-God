@@ -1615,8 +1615,8 @@ MonoBehaviour:
   AnimateSwordPivot: 0
   FirstAttack:
     AttackDamage: 25
-    AttackRange: 2.5
-    AttackAngle: 65
+    AttackRange: 4.2
+    AttackAngle: 105
     AttackCooldown: 0.38
     SwingDuration: 0.38
     LeftSwingAngle: 105
@@ -2744,8 +2744,8 @@ MonoBehaviour:
       m_RotationOrder: 4
   ReturnAttack:
     AttackDamage: 25
-    AttackRange: 2.5
-    AttackAngle: 65
+    AttackRange: 4.2
+    AttackAngle: 105
     AttackCooldown: 0.38
     SwingDuration: 0.38
     LeftSwingAngle: 105

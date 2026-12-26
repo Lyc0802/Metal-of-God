@@ -1170,7 +1170,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.48, g: 0.69, b: 1, a: 1}
-  m_Intensity: 2.5
+  m_Intensity: 1.5
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -1282,7 +1282,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.48, g: 0.69, b: 1, a: 1}
-  m_Intensity: 2.5
+  m_Intensity: 1.5
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -1394,7 +1394,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.48, g: 0.69, b: 1, a: 1}
-  m_Intensity: 2.5
+  m_Intensity: 1.5
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -1506,7 +1506,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.48, g: 0.69, b: 1, a: 1}
-  m_Intensity: 2.5
+  m_Intensity: 1.5
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -1618,7 +1618,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.48, g: 0.69, b: 1, a: 1}
-  m_Intensity: 2.5
+  m_Intensity: 1.5
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -1730,7 +1730,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.48, g: 0.69, b: 1, a: 1}
-  m_Intensity: 2.5
+  m_Intensity: 1.5
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -1884,7 +1884,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.48, g: 0.69, b: 1, a: 1}
-  m_Intensity: 2.5
+  m_Intensity: 1.5
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -1996,7 +1996,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.48, g: 0.69, b: 1, a: 1}
-  m_Intensity: 2.5
+  m_Intensity: 1.5
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -2108,7 +2108,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.48, g: 0.69, b: 1, a: 1}
-  m_Intensity: 2.5
+  m_Intensity: 1.5
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -2220,7 +2220,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.48, g: 0.69, b: 1, a: 1}
-  m_Intensity: 2.5
+  m_Intensity: 1.5
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -2332,7 +2332,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.48, g: 0.69, b: 1, a: 1}
-  m_Intensity: 2.5
+  m_Intensity: 1.5
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -2444,7 +2444,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.48, g: 0.69, b: 1, a: 1}
-  m_Intensity: 2.5
+  m_Intensity: 1.5
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -6256,7 +6256,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.48, g: 0.69, b: 1, a: 1}
-  m_Intensity: 4
+  m_Intensity: 3
   m_Range: 15
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -6368,7 +6368,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.48, g: 0.69, b: 1, a: 1}
-  m_Intensity: 4
+  m_Intensity: 3
   m_Range: 15
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -6480,7 +6480,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.48, g: 0.69, b: 1, a: 1}
-  m_Intensity: 4
+  m_Intensity: 3
   m_Range: 15
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -7615,7 +7615,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.48, g: 0.69, b: 1, a: 1}
-  m_Intensity: 2.5
+  m_Intensity: 1.5
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -7727,7 +7727,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.48, g: 0.69, b: 1, a: 1}
-  m_Intensity: 2.5
+  m_Intensity: 3
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -7839,7 +7839,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.48, g: 0.69, b: 1, a: 1}
-  m_Intensity: 2.5
+  m_Intensity: 1.5
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -7951,7 +7951,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.48, g: 0.69, b: 1, a: 1}
-  m_Intensity: 2.5
+  m_Intensity: 1.5
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -8063,7 +8063,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.48, g: 0.69, b: 1, a: 1}
-  m_Intensity: 2.5
+  m_Intensity: 1.5
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -8175,7 +8175,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.48, g: 0.69, b: 1, a: 1}
-  m_Intensity: 2.5
+  m_Intensity: 1.5
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -8329,7 +8329,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.48, g: 0.69, b: 1, a: 1}
-  m_Intensity: 2.5
+  m_Intensity: 1.5
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -8441,7 +8441,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.48, g: 0.69, b: 1, a: 1}
-  m_Intensity: 2.5
+  m_Intensity: 1.5
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -8553,7 +8553,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.48, g: 0.69, b: 1, a: 1}
-  m_Intensity: 2.5
+  m_Intensity: 1.5
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -8665,7 +8665,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.48, g: 0.69, b: 1, a: 1}
-  m_Intensity: 2.5
+  m_Intensity: 1.5
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -8777,7 +8777,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.48, g: 0.69, b: 1, a: 1}
-  m_Intensity: 2.5
+  m_Intensity: 1.5
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -8889,7 +8889,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.48, g: 0.69, b: 1, a: 1}
-  m_Intensity: 2.5
+  m_Intensity: 1.5
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -12050,7 +12050,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.48, g: 0.69, b: 1, a: 1}
-  m_Intensity: 4
+  m_Intensity: 3
   m_Range: 15
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -12162,7 +12162,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.48, g: 0.69, b: 1, a: 1}
-  m_Intensity: 4
+  m_Intensity: 3
   m_Range: 15
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -12274,7 +12274,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.48, g: 0.69, b: 1, a: 1}
-  m_Intensity: 4
+  m_Intensity: 3
   m_Range: 15
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -13231,7 +13231,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.48, g: 0.69, b: 1, a: 1}
-  m_Intensity: 5
+  m_Intensity: 3
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -13343,7 +13343,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.48, g: 0.69, b: 1, a: 1}
-  m_Intensity: 5
+  m_Intensity: 3
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -13455,7 +13455,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.48, g: 0.69, b: 1, a: 1}
-  m_Intensity: 5
+  m_Intensity: 3
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -13567,7 +13567,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.48, g: 0.69, b: 1, a: 1}
-  m_Intensity: 5
+  m_Intensity: 3
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -13679,7 +13679,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.48, g: 0.69, b: 1, a: 1}
-  m_Intensity: 5
+  m_Intensity: 3
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -13791,7 +13791,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.48, g: 0.69, b: 1, a: 1}
-  m_Intensity: 5
+  m_Intensity: 3
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -13945,7 +13945,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.48, g: 0.69, b: 1, a: 1}
-  m_Intensity: 5
+  m_Intensity: 3
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -14057,7 +14057,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.48, g: 0.69, b: 1, a: 1}
-  m_Intensity: 5
+  m_Intensity: 3
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -14169,7 +14169,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.48, g: 0.69, b: 1, a: 1}
-  m_Intensity: 5
+  m_Intensity: 3
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -14281,7 +14281,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.48, g: 0.69, b: 1, a: 1}
-  m_Intensity: 5
+  m_Intensity: 3
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -14393,7 +14393,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.48, g: 0.69, b: 1, a: 1}
-  m_Intensity: 5
+  m_Intensity: 3
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -14505,7 +14505,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.48, g: 0.69, b: 1, a: 1}
-  m_Intensity: 5
+  m_Intensity: 3
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -15751,7 +15751,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.48, g: 0.69, b: 1, a: 1}
-  m_Intensity: 10
+  m_Intensity: 6
   m_Range: 15
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -15863,7 +15863,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.48, g: 0.69, b: 1, a: 1}
-  m_Intensity: 10
+  m_Intensity: 6
   m_Range: 15
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -15975,7 +15975,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.48, g: 0.69, b: 1, a: 1}
-  m_Intensity: 10
+  m_Intensity: 6
   m_Range: 15
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -16087,7 +16087,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.48, g: 0.69, b: 1, a: 1}
-  m_Intensity: 10
+  m_Intensity: 6
   m_Range: 15
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -17207,7 +17207,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.48, g: 0.69, b: 1, a: 1}
-  m_Intensity: 10
+  m_Intensity: 6
   m_Range: 15
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -17319,7 +17319,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.48, g: 0.69, b: 1, a: 1}
-  m_Intensity: 10
+  m_Intensity: 6
   m_Range: 15
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -17431,7 +17431,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.48, g: 0.69, b: 1, a: 1}
-  m_Intensity: 10
+  m_Intensity: 6
   m_Range: 15
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -17543,7 +17543,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.48, g: 0.69, b: 1, a: 1}
-  m_Intensity: 10
+  m_Intensity: 6
   m_Range: 15
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -32105,6 +32105,12 @@ Transform:
   - {fileID: 47100091}
   - {fileID: 47100099}
   - {fileID: 47100107}
+  - {fileID: 47200001}
+  - {fileID: 47200009}
+  - {fileID: 47200017}
+  - {fileID: 47200025}
+  - {fileID: 47200033}
+  - {fileID: 47200041}
   - {fileID: 47100115}
   - {fileID: 47100123}
   - {fileID: 47100131}
@@ -32166,9 +32172,113 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3160017345195725857}
-  - {fileID: 47100010}
+  - {fileID: 49793001}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &49793000
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 49793001}
+  - component: {fileID: 49793002}
+  - component: {fileID: 49793003}
+  m_Layer: 0
+  m_Name: Rashel - Death Ash
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &49793001
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 49793000}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 47100003}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!198 &49793002
+ParticleSystem:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 49793000}
+  serializedVersion: 8
+  lengthInSec: 8
+  simulationSpeed: 1
+  stopAction: 0
+  cullingMode: 3
+  ringBufferMode: 0
+  looping: 0
+  prewarm: 0
+  playOnAwake: 0
+  useUnscaledTime: 0
+  autoRandomSeed: 1
+  moveWithTransform: 0
+  scalingMode: 1
+  InitialModule:
+    serializedVersion: 3
+    enabled: 1
+    startLifetime:
+      serializedVersion: 2
+      minMaxState: 0
+      scalar: 10
+    startSpeed:
+      serializedVersion: 2
+      minMaxState: 0
+      scalar: 0
+    startSize:
+      serializedVersion: 2
+      minMaxState: 0
+      scalar: 0.075
+    maxNumParticles: 24000
+  ShapeModule:
+    serializedVersion: 6
+    enabled: 0
+  EmissionModule:
+    enabled: 0
+--- !u!199 &49793003
+ParticleSystemRenderer:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 49793000}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 0
+  m_LightProbeUsage: 0
+  m_ReflectionProbeUsage: 0
+  m_RenderingLayerMask: 1
+  m_Materials:
+  - {fileID: 2100000, guid: a7ebc1b7928c40cf9c959fcafeb081aa, type: 2}
+  m_SortingLayerID: 0
+  m_SortingOrder: 0
+  m_RenderMode: 0
+  m_SortMode: 0
+  m_MinParticleSize: 0
+  m_MaxParticleSize: 0.5
+  m_LengthScale: 1
+  m_NormalDirection: 1
+  m_RenderAlignment: 0
+  m_ApplyActiveColorSpace: 1
+  m_AllowRoll: 1
+  m_UseCustomVertexStreams: 0
+  m_VertexStreams: 00010304
 --- !u!136 &47100004
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -32261,8 +32371,8 @@ MonoBehaviour:
   OnBrassAffected:
     m_PersistentCalls:
       m_Calls: []
-  MaxHealth: 800
-  CurrentHealth: 800
+  MaxHealth: 900
+  CurrentHealth: 900
   DestroyDelay: 3
   TargetHeight: 1.28
   MeleeReachBonus: 0.28
@@ -32283,96 +32393,6 @@ MonoBehaviour:
   Procedural: {fileID: 2685299637810781335}
   WalkReferenceSpeed: 3.0036628
   RunReferenceSpeed: 6.6447372
---- !u!1 &47100009
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 47100010}
-  - component: {fileID: 47100011}
-  - component: {fileID: 47100012}
-  m_Layer: 0
-  m_Name: Eightfold Crown
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &47100010
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 47100009}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 2.38, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 47100003}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &47100011
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 47100009}
-  m_Mesh: {fileID: 4300000, guid: 482dc740c3674ed6b6743c0a806602a3, type: 2}
---- !u!23 &47100012
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 47100009}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 941f197110cd27c4498203c1954a6547, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 1
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_AdditionalVertexStreams: {fileID: 0}
 --- !u!114 &47100017
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32387,9 +32407,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::KingBoss
   arsenal: {fileID: 47100001}
   garrison: {fileID: 30100022}
-  crown: {fileID: 47100010}
   stairWalkway: {fileID: 30100427}
   throneExit: {fileID: 58400000}
+  ashParticles: {fileID: 49793002}
   reinforcementPrefabs:
   - {fileID: 5342373218861904655, guid: 7fbac739f074edb4db819b350ffddd3c, type: 3}
   - {fileID: 2980954321170062162, guid: a4da8a89f74300c40aeff4903450fb00, type: 3}
@@ -32397,11 +32417,12 @@ MonoBehaviour:
   healingBottle: {fileID: 7859597006823311159, guid: 56833051b158585489a0fbf1c3ac64c2, type: 3}
   weight: 150
   retreatRange: 5
+  anchorEscapeChance: 0.75
   guardSpeedMultiplier: 2.5
-  rallyCooldown: 20
+  rallyCooldown: 30
   teleportAfter: 10
   checkHallAfter: 30
-  reinforcementDelay: {x: 6, y: 10}
+  reinforcementDelay: {x: 15, y: 30}
   burstSpeedMultiplier: 1.5
   drinkTime: 2
   healCooldown: 18
@@ -32442,8 +32463,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 47100018}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.62932, y: 0, z: -0, w: 0.777146}
-  m_LocalPosition: {x: -4, y: 0.68, z: 51}
+  m_LocalRotation: {x: 0, y: 0.1045285, z: 0, w: 0.9945219}
+  m_LocalPosition: {x: -4, y: 0.12, z: 51}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -32525,8 +32546,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.22, y: 0.18, z: 1.48}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.14, y: 0.12, z: 1.2}
+  m_Center: {x: 0, y: 0, z: -0.17}
 --- !u!114 &47100023
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32575,11 +32596,11 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 0
-  m_IsKinematic: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!114 &47100025
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32593,6 +32614,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoyalMetal
   sword: 1
+  swordHitSize: {x: 0.48, y: 0.44, z: 1.65}
 --- !u!1 &47100026
 GameObject:
   m_ObjectHideFlags: 0
@@ -32623,8 +32645,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 47100026}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.577125, y: 0.309886, z: -0.250941, w: 0.71269}
-  m_LocalPosition: {x: 4, y: 0.68, z: 51}
+  m_LocalRotation: {x: 0, y: 0.4924236, z: 0, w: 0.8703557}
+  m_LocalPosition: {x: 4, y: 0.12, z: 51}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -32706,8 +32728,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.22, y: 0.18, z: 1.48}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.14, y: 0.12, z: 1.2}
+  m_Center: {x: 0, y: 0, z: -0.17}
 --- !u!114 &47100031
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32756,11 +32778,11 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 0
-  m_IsKinematic: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!114 &47100033
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32774,6 +32796,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoyalMetal
   sword: 1
+  swordHitSize: {x: 0.48, y: 0.44, z: 1.65}
 --- !u!1 &47100034
 GameObject:
   m_ObjectHideFlags: 0
@@ -32804,8 +32827,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 47100034}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.429195, y: 0.568369, z: -0.460256, w: 0.530012}
-  m_LocalPosition: {x: -6, y: 0.68, z: 56}
+  m_LocalRotation: {x: 0, y: 0.7986355, z: 0, w: 0.601815}
+  m_LocalPosition: {x: -6.8, y: 0.12, z: 56}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -32887,8 +32910,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.22, y: 0.18, z: 1.48}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.14, y: 0.12, z: 1.2}
+  m_Center: {x: 0, y: 0, z: -0.17}
 --- !u!114 &47100039
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32937,11 +32960,11 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 0
-  m_IsKinematic: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!114 &47100041
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32955,6 +32978,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoyalMetal
   sword: 1
+  swordHitSize: {x: 0.48, y: 0.44, z: 1.65}
 --- !u!1 &47100042
 GameObject:
   m_ObjectHideFlags: 0
@@ -32985,8 +33009,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 47100042}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.210071, y: 0.73257, z: -0.593224, w: 0.259417}
-  m_LocalPosition: {x: 6, y: 0.68, z: 56}
+  m_LocalRotation: {x: 0, y: 0.9723699, z: 0, w: 0.2334454}
+  m_LocalPosition: {x: 6.8, y: 0.12, z: 56}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -33068,8 +33092,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.22, y: 0.18, z: 1.48}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.14, y: 0.12, z: 1.2}
+  m_Center: {x: 0, y: 0, z: -0.17}
 --- !u!114 &47100047
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33118,11 +33142,11 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 0
-  m_IsKinematic: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!114 &47100049
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33136,6 +33160,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoyalMetal
   sword: 1
+  swordHitSize: {x: 0.48, y: 0.44, z: 1.65}
 --- !u!1 &47100050
 GameObject:
   m_ObjectHideFlags: 0
@@ -33166,8 +33191,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 47100050}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.043899, y: 0.775253, z: -0.627787, w: -0.054211}
-  m_LocalPosition: {x: -2, y: 0.68, z: 46}
+  m_LocalRotation: {x: 0, y: 0.9848078, z: 0, w: -0.1736482}
+  m_LocalPosition: {x: -2, y: 0.12, z: 46}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -33249,8 +33274,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.22, y: 0.18, z: 1.48}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.14, y: 0.12, z: 1.2}
+  m_Center: {x: 0, y: 0, z: -0.17}
 --- !u!114 &47100055
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33299,11 +33324,11 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 0
-  m_IsKinematic: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!114 &47100057
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33317,6 +33342,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoyalMetal
   sword: 1
+  swordHitSize: {x: 0.48, y: 0.44, z: 1.65}
 --- !u!1 &47100058
 GameObject:
   m_ObjectHideFlags: 0
@@ -33347,8 +33373,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 47100058}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.290588, y: 0.689337, z: -0.558214, w: -0.358846}
-  m_LocalPosition: {x: 2, y: 0.68, z: 46}
+  m_LocalRotation: {x: 0, y: 0.8338858, z: 0, w: -0.551937}
+  m_LocalPosition: {x: 2, y: 0.12, z: 46}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -33430,8 +33456,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.22, y: 0.18, z: 1.48}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.14, y: 0.12, z: 1.2}
+  m_Center: {x: 0, y: 0, z: -0.17}
 --- !u!114 &47100063
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33480,11 +33506,11 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 0
-  m_IsKinematic: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!114 &47100065
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33498,6 +33524,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoyalMetal
   sword: 1
+  swordHitSize: {x: 0.48, y: 0.44, z: 1.65}
 --- !u!1 &47100066
 GameObject:
   m_ObjectHideFlags: 0
@@ -33528,8 +33555,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 47100066}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.489074, y: 0.489074, z: -0.396044, w: -0.603956}
-  m_LocalPosition: {x: -10, y: 0.68, z: 40}
+  m_LocalRotation: {x: 0, y: 0.544639, z: 0, w: -0.8386706}
+  m_LocalPosition: {x: -10, y: 0.12, z: 40}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -33611,8 +33638,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.22, y: 0.18, z: 1.48}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.14, y: 0.12, z: 1.2}
+  m_Center: {x: 0, y: 0, z: -0.17}
 --- !u!114 &47100071
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33661,11 +33688,11 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 0
-  m_IsKinematic: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!114 &47100073
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33679,6 +33706,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoyalMetal
   sword: 1
+  swordHitSize: {x: 0.48, y: 0.44, z: 1.65}
 --- !u!1 &47100074
 GameObject:
   m_ObjectHideFlags: 0
@@ -33709,8 +33737,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 47100074}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.606432, y: 0.207683, z: -0.168179, w: -0.748882}
-  m_LocalPosition: {x: 10, y: 0.68, z: 40}
+  m_LocalRotation: {x: 0, y: 0.1650476, z: 0, w: -0.9862856}
+  m_LocalPosition: {x: 10, y: 0.12, z: 40}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -33792,8 +33820,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.22, y: 0.18, z: 1.48}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.14, y: 0.12, z: 1.2}
+  m_Center: {x: 0, y: 0, z: -0.17}
 --- !u!114 &47100079
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33842,11 +33870,11 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 0
-  m_IsKinematic: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!114 &47100081
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33860,6 +33888,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoyalMetal
   sword: 1
+  swordHitSize: {x: 0.48, y: 0.44, z: 1.65}
 --- !u!1 &47100082
 GameObject:
   m_ObjectHideFlags: 0
@@ -33890,8 +33919,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 47100082}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.623196, y: -0.108158, z: 0.087584, w: -0.769583}
-  m_LocalPosition: {x: -6, y: 0.68, z: 31}
+  m_LocalRotation: {x: 0, y: -0.2419219, z: 0, w: -0.9702957}
+  m_LocalPosition: {x: -6, y: 0.12, z: 31}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -33973,8 +34002,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.22, y: 0.18, z: 1.48}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.14, y: 0.12, z: 1.2}
+  m_Center: {x: 0, y: 0, z: -0.17}
 --- !u!114 &47100087
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34023,11 +34052,11 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 0
-  m_IsKinematic: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!114 &47100089
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34041,6 +34070,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoyalMetal
   sword: 1
+  swordHitSize: {x: 0.48, y: 0.44, z: 1.65}
 --- !u!1 &47100090
 GameObject:
   m_ObjectHideFlags: 0
@@ -34071,8 +34101,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 47100090}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.536584, y: -0.406058, z: 0.328819, w: -0.662626}
-  m_LocalPosition: {x: 6, y: 0.68, z: 31}
+  m_LocalRotation: {x: 0, y: -0.6087614, z: 0, w: -0.7933533}
+  m_LocalPosition: {x: 6, y: 0.12, z: 31}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -34154,8 +34184,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.22, y: 0.18, z: 1.48}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.14, y: 0.12, z: 1.2}
+  m_Center: {x: 0, y: 0, z: -0.17}
 --- !u!114 &47100095
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34204,11 +34234,11 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 0
-  m_IsKinematic: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!114 &47100097
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34222,6 +34252,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoyalMetal
   sword: 1
+  swordHitSize: {x: 0.48, y: 0.44, z: 1.65}
 --- !u!1 &47100098
 GameObject:
   m_ObjectHideFlags: 0
@@ -34252,8 +34283,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 47100098}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.360963, y: -0.636601, z: 0.515509, w: -0.445753}
-  m_LocalPosition: {x: -13, y: 0.68, z: 54}
+  m_LocalRotation: {x: 0, y: -0.8746197, z: 0, w: -0.4848096}
+  m_LocalPosition: {x: -13, y: 0.12, z: 54}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -34335,8 +34366,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.22, y: 0.18, z: 1.48}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.14, y: 0.12, z: 1.2}
+  m_Center: {x: 0, y: 0, z: -0.17}
 --- !u!114 &47100103
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34385,11 +34416,11 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 0
-  m_IsKinematic: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!114 &47100105
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34403,6 +34434,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoyalMetal
   sword: 1
+  swordHitSize: {x: 0.48, y: 0.44, z: 1.65}
 --- !u!1 &47100106
 GameObject:
   m_ObjectHideFlags: 0
@@ -34433,8 +34465,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 47100106}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.125466, y: -0.761545, z: 0.616687, w: -0.154938}
-  m_LocalPosition: {x: 13, y: 0.68, z: 54}
+  m_LocalRotation: {x: 0, y: -0.9953962, z: 0, w: -0.0958458}
+  m_LocalPosition: {x: 13, y: 0.12, z: 54}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -34516,8 +34548,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.22, y: 0.18, z: 1.48}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.14, y: 0.12, z: 1.2}
+  m_Center: {x: 0, y: 0, z: -0.17}
 --- !u!114 &47100111
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34566,11 +34598,11 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 0
-  m_IsKinematic: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!114 &47100113
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34584,6 +34616,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoyalMetal
   sword: 1
+  swordHitSize: {x: 0.48, y: 0.44, z: 1.65}
 --- !u!1 &47100114
 GameObject:
   m_ObjectHideFlags: 0
@@ -34765,6 +34798,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoyalMetal
   sword: 0
+  swordHitSize: {x: 0.48, y: 0.44, z: 1.65}
 --- !u!1 &47100122
 GameObject:
   m_ObjectHideFlags: 0
@@ -34946,6 +34980,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoyalMetal
   sword: 0
+  swordHitSize: {x: 0.48, y: 0.44, z: 1.65}
 --- !u!1 &47100130
 GameObject:
   m_ObjectHideFlags: 0
@@ -35127,6 +35162,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoyalMetal
   sword: 0
+  swordHitSize: {x: 0.48, y: 0.44, z: 1.65}
 --- !u!1 &47100138
 GameObject:
   m_ObjectHideFlags: 0
@@ -36281,6 +36317,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoyalMetal
   sword: 0
+  swordHitSize: {x: 0.48, y: 0.44, z: 1.65}
 --- !u!1 &47100188
 GameObject:
   m_ObjectHideFlags: 0
@@ -36462,6 +36499,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoyalMetal
   sword: 0
+  swordHitSize: {x: 0.48, y: 0.44, z: 1.65}
 --- !u!1 &47100196
 GameObject:
   m_ObjectHideFlags: 0
@@ -36643,6 +36681,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoyalMetal
   sword: 0
+  swordHitSize: {x: 0.48, y: 0.44, z: 1.65}
 --- !u!1 &47100204
 GameObject:
   m_ObjectHideFlags: 0
@@ -37616,6 +37655,1098 @@ MonoBehaviour:
   registrationCheckInterval: 0.1
   pushForce: 5
   pullForce: 5
+--- !u!1 &47200000
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 47200001}
+  - component: {fileID: 47200002}
+  - component: {fileID: 47200003}
+  - component: {fileID: 47200004}
+  - component: {fileID: 47200005}
+  - component: {fileID: 47200006}
+  - component: {fileID: 47200007}
+  m_Layer: 0
+  m_Name: Royal Sword 13
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &47200001
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47200000}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: -0.9510565, z: 0, w: 0.309017}
+  m_LocalPosition: {x: -3, y: 0.12, z: 37}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 47100001}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!33 &47200002
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47200000}
+  m_Mesh: {fileID: 4300000, guid: 74102e0f1780499c885020bdead74f34, type: 2}
+--- !u!23 &47200003
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47200000}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 7291ba0d3d653a64aa567d844a41eb62, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 1
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &47200004
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47200000}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.14, y: 0.12, z: 1.2}
+  m_Center: {x: 0, y: 0, z: -0.17}
+--- !u!114 &47200005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47200000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d6137250a968614ba61cf30deaaa265, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MetalDisplayer
+  UseCustomOutlineColor: 0
+  OutlineColor: {r: 1, g: 1, b: 1, a: 1}
+  player: {fileID: 0}
+  weight: 10
+  UseWeightOutlineColors: 1
+  LighterOutlineColor: {r: 0.1, g: 0.5, b: 1, a: 1}
+  HeavierOutlineColor: {r: 1, g: 0.45, b: 0.08, a: 1}
+  EqualOutlineColor: {r: 0.6, g: 0.6, b: 0.6, a: 1}
+  SelectedOutlineBrightness: 1.6
+  registerDistance: 30
+  unregisterDistance: 32
+  registrationCheckInterval: 0.1
+  pushForce: 5
+  pullForce: 5
+--- !u!54 &47200006
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47200000}
+  serializedVersion: 5
+  m_Mass: 10
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 2
+--- !u!114 &47200007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47200000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5de0285aaf234739b6b57cf5ebc340c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoyalMetal
+  sword: 1
+  swordHitSize: {x: 0.48, y: 0.44, z: 1.65}
+--- !u!1 &47200008
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 47200009}
+  - component: {fileID: 47200010}
+  - component: {fileID: 47200011}
+  - component: {fileID: 47200012}
+  - component: {fileID: 47200013}
+  - component: {fileID: 47200014}
+  - component: {fileID: 47200015}
+  m_Layer: 0
+  m_Name: Royal Sword 14
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &47200009
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47200008}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: -0.7489557, z: 0, w: 0.66262}
+  m_LocalPosition: {x: 3, y: 0.12, z: 37}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 47100001}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!33 &47200010
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47200008}
+  m_Mesh: {fileID: 4300000, guid: 74102e0f1780499c885020bdead74f34, type: 2}
+--- !u!23 &47200011
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47200008}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 7291ba0d3d653a64aa567d844a41eb62, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 1
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &47200012
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47200008}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.14, y: 0.12, z: 1.2}
+  m_Center: {x: 0, y: 0, z: -0.17}
+--- !u!114 &47200013
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47200008}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d6137250a968614ba61cf30deaaa265, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MetalDisplayer
+  UseCustomOutlineColor: 0
+  OutlineColor: {r: 1, g: 1, b: 1, a: 1}
+  player: {fileID: 0}
+  weight: 10
+  UseWeightOutlineColors: 1
+  LighterOutlineColor: {r: 0.1, g: 0.5, b: 1, a: 1}
+  HeavierOutlineColor: {r: 1, g: 0.45, b: 0.08, a: 1}
+  EqualOutlineColor: {r: 0.6, g: 0.6, b: 0.6, a: 1}
+  SelectedOutlineBrightness: 1.6
+  registerDistance: 30
+  unregisterDistance: 32
+  registrationCheckInterval: 0.1
+  pushForce: 5
+  pullForce: 5
+--- !u!54 &47200014
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47200008}
+  serializedVersion: 5
+  m_Mass: 10
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 2
+--- !u!114 &47200015
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47200008}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5de0285aaf234739b6b57cf5ebc340c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoyalMetal
+  sword: 1
+  swordHitSize: {x: 0.48, y: 0.44, z: 1.65}
+--- !u!1 &47200016
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 47200017}
+  - component: {fileID: 47200018}
+  - component: {fileID: 47200019}
+  - component: {fileID: 47200020}
+  - component: {fileID: 47200021}
+  - component: {fileID: 47200022}
+  - component: {fileID: 47200023}
+  m_Layer: 0
+  m_Name: Royal Sword 15
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &47200017
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47200016}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: -0.4226183, z: 0, w: 0.9063078}
+  m_LocalPosition: {x: -7, y: 0.12, z: 45}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 47100001}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!33 &47200018
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47200016}
+  m_Mesh: {fileID: 4300000, guid: 74102e0f1780499c885020bdead74f34, type: 2}
+--- !u!23 &47200019
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47200016}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 7291ba0d3d653a64aa567d844a41eb62, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 1
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &47200020
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47200016}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.14, y: 0.12, z: 1.2}
+  m_Center: {x: 0, y: 0, z: -0.17}
+--- !u!114 &47200021
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47200016}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d6137250a968614ba61cf30deaaa265, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MetalDisplayer
+  UseCustomOutlineColor: 0
+  OutlineColor: {r: 1, g: 1, b: 1, a: 1}
+  player: {fileID: 0}
+  weight: 10
+  UseWeightOutlineColors: 1
+  LighterOutlineColor: {r: 0.1, g: 0.5, b: 1, a: 1}
+  HeavierOutlineColor: {r: 1, g: 0.45, b: 0.08, a: 1}
+  EqualOutlineColor: {r: 0.6, g: 0.6, b: 0.6, a: 1}
+  SelectedOutlineBrightness: 1.6
+  registerDistance: 30
+  unregisterDistance: 32
+  registrationCheckInterval: 0.1
+  pushForce: 5
+  pullForce: 5
+--- !u!54 &47200022
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47200016}
+  serializedVersion: 5
+  m_Mass: 10
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 2
+--- !u!114 &47200023
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47200016}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5de0285aaf234739b6b57cf5ebc340c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoyalMetal
+  sword: 1
+  swordHitSize: {x: 0.48, y: 0.44, z: 1.65}
+--- !u!1 &47200024
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 47200025}
+  - component: {fileID: 47200026}
+  - component: {fileID: 47200027}
+  - component: {fileID: 47200028}
+  - component: {fileID: 47200029}
+  - component: {fileID: 47200030}
+  - component: {fileID: 47200031}
+  m_Layer: 0
+  m_Name: Royal Sword 16
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &47200025
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47200024}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: -0.0261769, z: 0, w: 0.9996573}
+  m_LocalPosition: {x: 7, y: 0.12, z: 45}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 47100001}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!33 &47200026
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47200024}
+  m_Mesh: {fileID: 4300000, guid: 74102e0f1780499c885020bdead74f34, type: 2}
+--- !u!23 &47200027
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47200024}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 7291ba0d3d653a64aa567d844a41eb62, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 1
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &47200028
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47200024}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.14, y: 0.12, z: 1.2}
+  m_Center: {x: 0, y: 0, z: -0.17}
+--- !u!114 &47200029
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47200024}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d6137250a968614ba61cf30deaaa265, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MetalDisplayer
+  UseCustomOutlineColor: 0
+  OutlineColor: {r: 1, g: 1, b: 1, a: 1}
+  player: {fileID: 0}
+  weight: 10
+  UseWeightOutlineColors: 1
+  LighterOutlineColor: {r: 0.1, g: 0.5, b: 1, a: 1}
+  HeavierOutlineColor: {r: 1, g: 0.45, b: 0.08, a: 1}
+  EqualOutlineColor: {r: 0.6, g: 0.6, b: 0.6, a: 1}
+  SelectedOutlineBrightness: 1.6
+  registerDistance: 30
+  unregisterDistance: 32
+  registrationCheckInterval: 0.1
+  pushForce: 5
+  pullForce: 5
+--- !u!54 &47200030
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47200024}
+  serializedVersion: 5
+  m_Mass: 10
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 2
+--- !u!114 &47200031
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47200024}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5de0285aaf234739b6b57cf5ebc340c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoyalMetal
+  sword: 1
+  swordHitSize: {x: 0.48, y: 0.44, z: 1.65}
+--- !u!1 &47200032
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 47200033}
+  - component: {fileID: 47200034}
+  - component: {fileID: 47200035}
+  - component: {fileID: 47200036}
+  - component: {fileID: 47200037}
+  - component: {fileID: 47200038}
+  - component: {fileID: 47200039}
+  m_Layer: 0
+  m_Name: Royal Sword 17
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &47200033
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47200032}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0.3746066, z: 0, w: 0.9271839}
+  m_LocalPosition: {x: -2.6, y: 0.12, z: 58}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 47100001}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!33 &47200034
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47200032}
+  m_Mesh: {fileID: 4300000, guid: 74102e0f1780499c885020bdead74f34, type: 2}
+--- !u!23 &47200035
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47200032}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 7291ba0d3d653a64aa567d844a41eb62, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 1
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &47200036
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47200032}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.14, y: 0.12, z: 1.2}
+  m_Center: {x: 0, y: 0, z: -0.17}
+--- !u!114 &47200037
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47200032}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d6137250a968614ba61cf30deaaa265, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MetalDisplayer
+  UseCustomOutlineColor: 0
+  OutlineColor: {r: 1, g: 1, b: 1, a: 1}
+  player: {fileID: 0}
+  weight: 10
+  UseWeightOutlineColors: 1
+  LighterOutlineColor: {r: 0.1, g: 0.5, b: 1, a: 1}
+  HeavierOutlineColor: {r: 1, g: 0.45, b: 0.08, a: 1}
+  EqualOutlineColor: {r: 0.6, g: 0.6, b: 0.6, a: 1}
+  SelectedOutlineBrightness: 1.6
+  registerDistance: 30
+  unregisterDistance: 32
+  registrationCheckInterval: 0.1
+  pushForce: 5
+  pullForce: 5
+--- !u!54 &47200038
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47200032}
+  serializedVersion: 5
+  m_Mass: 10
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 2
+--- !u!114 &47200039
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47200032}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5de0285aaf234739b6b57cf5ebc340c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoyalMetal
+  sword: 1
+  swordHitSize: {x: 0.48, y: 0.44, z: 1.65}
+--- !u!1 &47200040
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 47200041}
+  - component: {fileID: 47200042}
+  - component: {fileID: 47200043}
+  - component: {fileID: 47200044}
+  - component: {fileID: 47200045}
+  - component: {fileID: 47200046}
+  - component: {fileID: 47200047}
+  m_Layer: 0
+  m_Name: Royal Sword 18
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &47200041
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47200040}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0.7132504, z: 0, w: 0.7009093}
+  m_LocalPosition: {x: 2.6, y: 0.12, z: 58}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 47100001}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!33 &47200042
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47200040}
+  m_Mesh: {fileID: 4300000, guid: 74102e0f1780499c885020bdead74f34, type: 2}
+--- !u!23 &47200043
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47200040}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 7291ba0d3d653a64aa567d844a41eb62, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 1
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &47200044
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47200040}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.14, y: 0.12, z: 1.2}
+  m_Center: {x: 0, y: 0, z: -0.17}
+--- !u!114 &47200045
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47200040}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d6137250a968614ba61cf30deaaa265, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MetalDisplayer
+  UseCustomOutlineColor: 0
+  OutlineColor: {r: 1, g: 1, b: 1, a: 1}
+  player: {fileID: 0}
+  weight: 10
+  UseWeightOutlineColors: 1
+  LighterOutlineColor: {r: 0.1, g: 0.5, b: 1, a: 1}
+  HeavierOutlineColor: {r: 1, g: 0.45, b: 0.08, a: 1}
+  EqualOutlineColor: {r: 0.6, g: 0.6, b: 0.6, a: 1}
+  SelectedOutlineBrightness: 1.6
+  registerDistance: 30
+  unregisterDistance: 32
+  registrationCheckInterval: 0.1
+  pushForce: 5
+  pullForce: 5
+--- !u!54 &47200046
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47200040}
+  serializedVersion: 5
+  m_Mass: 10
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 2
+--- !u!114 &47200047
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47200040}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5de0285aaf234739b6b57cf5ebc340c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoyalMetal
+  sword: 1
+  swordHitSize: {x: 0.48, y: 0.44, z: 1.65}
 --- !u!1 &49100000
 GameObject:
   m_ObjectHideFlags: 0
@@ -37631,6 +38762,7 @@ GameObject:
   - component: {fileID: 49100005}
   - component: {fileID: 49100006}
   - component: {fileID: 49100007}
+  - component: {fileID: 49100008}
   m_Layer: 0
   m_Name: Royal Chandelier 01
   m_TagString: Untagged
@@ -37787,7 +38919,7 @@ Rigidbody:
   m_UseGravity: 0
   m_IsKinematic: 1
   m_Interpolate: 0
-  m_Constraints: 112
+  m_Constraints: 0
   m_CollisionDetection: 0
 --- !u!114 &49100007
 MonoBehaviour:
@@ -37804,6 +38936,104 @@ MonoBehaviour:
   chains: {fileID: 49100020}
   flame: {fileID: 49100030}
   firelight: {fileID: 30100666}
+  releaseClip: {fileID: 8300000, guid: 1dbfc46a25b8eb547a4132d9d4adb546, type: 3}
+--- !u!82 &49100008
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 49100000}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: af2f62f0befc4594a550341e9cfdc9cd, type: 3}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 0
+  MinDistance: 10
+  MaxDistance: 90
+  Pan2D: 0
+  rolloffMode: 1
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &49100010
 GameObject:
   m_ObjectHideFlags: 0
@@ -38089,6 +39319,7 @@ GameObject:
   - component: {fileID: 49100105}
   - component: {fileID: 49100106}
   - component: {fileID: 49100107}
+  - component: {fileID: 49100108}
   m_Layer: 0
   m_Name: Royal Chandelier 02
   m_TagString: Untagged
@@ -38245,7 +39476,7 @@ Rigidbody:
   m_UseGravity: 0
   m_IsKinematic: 1
   m_Interpolate: 0
-  m_Constraints: 112
+  m_Constraints: 0
   m_CollisionDetection: 0
 --- !u!114 &49100107
 MonoBehaviour:
@@ -38262,6 +39493,104 @@ MonoBehaviour:
   chains: {fileID: 49100120}
   flame: {fileID: 49100130}
   firelight: {fileID: 30100670}
+  releaseClip: {fileID: 8300000, guid: 1dbfc46a25b8eb547a4132d9d4adb546, type: 3}
+--- !u!82 &49100108
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 49100100}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: af2f62f0befc4594a550341e9cfdc9cd, type: 3}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 0
+  MinDistance: 10
+  MaxDistance: 90
+  Pan2D: 0
+  rolloffMode: 1
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &49100110
 GameObject:
   m_ObjectHideFlags: 0
@@ -38547,6 +39876,7 @@ GameObject:
   - component: {fileID: 49100205}
   - component: {fileID: 49100206}
   - component: {fileID: 49100207}
+  - component: {fileID: 49100208}
   m_Layer: 0
   m_Name: Royal Chandelier 03
   m_TagString: Untagged
@@ -38703,7 +40033,7 @@ Rigidbody:
   m_UseGravity: 0
   m_IsKinematic: 1
   m_Interpolate: 0
-  m_Constraints: 112
+  m_Constraints: 0
   m_CollisionDetection: 0
 --- !u!114 &49100207
 MonoBehaviour:
@@ -38720,6 +40050,104 @@ MonoBehaviour:
   chains: {fileID: 49100220}
   flame: {fileID: 49100230}
   firelight: {fileID: 30100674}
+  releaseClip: {fileID: 8300000, guid: 1dbfc46a25b8eb547a4132d9d4adb546, type: 3}
+--- !u!82 &49100208
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 49100200}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: af2f62f0befc4594a550341e9cfdc9cd, type: 3}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 0
+  MinDistance: 10
+  MaxDistance: 90
+  Pan2D: 0
+  rolloffMode: 1
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &49100210
 GameObject:
   m_ObjectHideFlags: 0
@@ -38990,6 +40418,149 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &49750000
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 49750001}
+  - component: {fileID: 49750002}
+  - component: {fileID: 49750003}
+  m_Layer: 0
+  m_Name: Stage Music
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &49750001
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 49750000}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!82 &49750002
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 49750000}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 38dfefbf3a5f93e4a8b2b4ed77290bca, type: 3}
+  m_PlayOnAwake: 0
+  m_Volume: 0
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 0
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &49750003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 49750000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c291d768abd54bf5a8994cd82b7f1ada, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StageMusic
+  volume: 0.082
 --- !u!114 &50888265
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -57535,7 +59106,7 @@ Light:
   serializedVersion: 12
   m_Type: 1
   m_Color: {r: 0.74, g: 0.83, b: 1, a: 1}
-  m_Intensity: 0.27
+  m_Intensity: 0.05
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -57699,17 +59270,17 @@ Animator:
   m_WriteDefaultValuesOnDisable: 0
 --- !u!4 &7661107532583264013 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: -6962757643806011377, guid: 0deeedb6d2b730143bd9226333c2078d, type: 3}
+  m_CorrespondingSourceObject: {fileID: -6962757643806011377, guid: 060a19fa648647b38959807a4af1f880, type: 3}
   m_PrefabInstance: {fileID: 8434934675931090690}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &8044079876551419694 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: -7301258162600384468, guid: 0deeedb6d2b730143bd9226333c2078d, type: 3}
+  m_CorrespondingSourceObject: {fileID: -7301258162600384468, guid: 060a19fa648647b38959807a4af1f880, type: 3}
   m_PrefabInstance: {fileID: 8434934675931090690}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &8251809583870388457 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0deeedb6d2b730143bd9226333c2078d, type: 3}
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 060a19fa648647b38959807a4af1f880, type: 3}
   m_PrefabInstance: {fileID: 8434934675931090690}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &8434934675931090690
@@ -57720,59 +59291,59 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3160017345195725857}
     m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: 0deeedb6d2b730143bd9226333c2078d, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 060a19fa648647b38959807a4af1f880, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.25
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 0deeedb6d2b730143bd9226333c2078d, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 060a19fa648647b38959807a4af1f880, type: 3}
       propertyPath: m_LocalScale.y
       value: 1.25
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 0deeedb6d2b730143bd9226333c2078d, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 060a19fa648647b38959807a4af1f880, type: 3}
       propertyPath: m_LocalScale.z
       value: 1.25
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 0deeedb6d2b730143bd9226333c2078d, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 060a19fa648647b38959807a4af1f880, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 0deeedb6d2b730143bd9226333c2078d, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 060a19fa648647b38959807a4af1f880, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 0deeedb6d2b730143bd9226333c2078d, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 060a19fa648647b38959807a4af1f880, type: 3}
       propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 0deeedb6d2b730143bd9226333c2078d, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 060a19fa648647b38959807a4af1f880, type: 3}
       propertyPath: m_LocalRotation.w
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 0deeedb6d2b730143bd9226333c2078d, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 060a19fa648647b38959807a4af1f880, type: 3}
       propertyPath: m_LocalRotation.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 0deeedb6d2b730143bd9226333c2078d, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 060a19fa648647b38959807a4af1f880, type: 3}
       propertyPath: m_LocalRotation.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 0deeedb6d2b730143bd9226333c2078d, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 060a19fa648647b38959807a4af1f880, type: 3}
       propertyPath: m_LocalRotation.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 0deeedb6d2b730143bd9226333c2078d, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 060a19fa648647b38959807a4af1f880, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 0deeedb6d2b730143bd9226333c2078d, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 060a19fa648647b38959807a4af1f880, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 0deeedb6d2b730143bd9226333c2078d, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 060a19fa648647b38959807a4af1f880, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 0deeedb6d2b730143bd9226333c2078d, type: 3}
+    - target: {fileID: 919132149155446097, guid: 060a19fa648647b38959807a4af1f880, type: 3}
       propertyPath: m_Name
       value: Visual
       objectReference: {fileID: 0}
@@ -57780,10 +59351,10 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 0deeedb6d2b730143bd9226333c2078d, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 060a19fa648647b38959807a4af1f880, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3544152876226627321}
-  m_SourcePrefab: {fileID: 100100000, guid: 0deeedb6d2b730143bd9226333c2078d, type: 3}
+  m_SourcePrefab: {fileID: 100100000, guid: 060a19fa648647b38959807a4af1f880, type: 3}
 --- !u!1 &8666513653988567541
 GameObject:
   m_ObjectHideFlags: 0
@@ -57795,7 +59366,7 @@ GameObject:
   - component: {fileID: 3160017345195725857}
   - component: {fileID: 2685299637810781335}
   m_Layer: 0
-  m_Name: Royal Armour
+  m_Name: Royal Regalia
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -57803,13 +59374,14 @@ GameObject:
   m_IsActive: 1
 --- !u!1 &8777376809440408147 stripped
 GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 0deeedb6d2b730143bd9226333c2078d, type: 3}
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 060a19fa648647b38959807a4af1f880, type: 3}
   m_PrefabInstance: {fileID: 8434934675931090690}
   m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
+  - {fileID: 49750001}
   - {fileID: 2144443843}
   - {fileID: 30100000}
   - {fileID: 30100001}
