@@ -48745,7 +48745,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 579662058}
   serializedVersion: 5
-  m_Mass: 10
+  m_Mass: 45.01
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -48779,7 +48779,7 @@ MonoBehaviour:
   UseCustomOutlineColor: 0
   OutlineColor: {r: 1, g: 1, b: 1, a: 1}
   player: {fileID: 0}
-  weight: 10
+  weight: 45
   UseWeightOutlineColors: 1
   LighterOutlineColor: {r: 0.1, g: 0.5, b: 1, a: 1}
   HeavierOutlineColor: {r: 1, g: 0.45, b: 0.08, a: 1}

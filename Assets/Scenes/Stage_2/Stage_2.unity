@@ -241576,6 +241576,78 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 482384fcec4a3fb4b99e14c116201d29, type: 3}
+--- !u!1 &1470380730
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1470380732}
+  - component: {fileID: 1470380731}
+  m_Layer: 0
+  m_Name: CombatVFXManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1470380731
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1470380730}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96947533974ccf043a4a11ef8cebd017, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CombatVFXManager
+  MetalImpact:
+    Prefab: {fileID: 1695843692722754869, guid: 78304367b39496c4a83bb3a714ba3afc, type: 3}
+    Clip: {fileID: 8300000, guid: c49583217e4491e43af2c78b79aa5f06, type: 3}
+    Volume: 0.8
+    Pitch: 1
+    MaxDistance: 30
+    Size: 1
+  SwordHit:
+    Prefab: {fileID: 6656917512725872661, guid: c69aa1f76ace8b6449dcb5df47c3992c, type: 3}
+    Clip: {fileID: 8300000, guid: 66c491e34bd06d8449458eddea94ecee, type: 3}
+    Volume: 0.8
+    Pitch: 1
+    MaxDistance: 30
+    Size: 1
+  EmotionalInfluence:
+    Prefab: {fileID: 7116574208662730357, guid: 72afa4be11a36ac4e836cb6efe47046f, type: 3}
+    Clip: {fileID: 8300000, guid: daf3a525714fc144fb73a38d50be51c9, type: 3}
+    Volume: 0.65
+    Pitch: 1
+    MaxDistance: 30
+    Size: 1
+  PlaySwordHitSound: 1
+  ZincColor: {r: 2, g: 0.18, b: 0.035, a: 1}
+  BrassColor: {r: 0.03, g: 0.8, b: 2, a: 1}
+  ZincSpeed: 1.2
+  BrassSpeed: 0.85
+  ZincPitch: 1.12
+  BrassPitch: 0.88
+--- !u!4 &1470380732
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1470380730}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -241612,3 +241684,4 @@ SceneRoots:
   - {fileID: 1087911357}
   - {fileID: 971154743}
   - {fileID: 33369376}
+  - {fileID: 1470380732}

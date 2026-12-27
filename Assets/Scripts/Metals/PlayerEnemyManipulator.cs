@@ -37,15 +37,18 @@ public class PlayerEnemyManipulator : MonoBehaviour
             return false;
         }
 
-        if (!selected.TryExecuteAction(zinc ? EnemyActionType.Zinc : EnemyActionType.Brass))
+        var action = zinc ? EnemyActionType.Zinc : EnemyActionType.Brass;
+        // Bosses display the effect at the aimed surface without changing their AI.
+        bool feedbackOnly = selected.TryGetComponent<SteelInquisitorBoss>(out _)
+            || selected.TryGetComponent<KingBoss>(out _);
+        if (!feedbackOnly && !selected.TryExecuteAction(action))
         {
             return false;
         }
 
         Target = selected;
         HasActivatedThisHold = true;
-        CombatFeedbackEvents.PublishEmotionalInfluence(selected.TargetPoint,
-            zinc ? EnemyActionType.Zinc : EnemyActionType.Brass);
+        CombatFeedbackEvents.PublishEmotionalInfluence(feedbackOnly ? hitPoint : selected.TargetPoint, action);
         return true;
     }
 
